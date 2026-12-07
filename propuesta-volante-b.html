@@ -648,34 +648,54 @@ play();})();
 <a class="b" href="https://wa.me/573204202079?text=Hola%2C%20tengo%20un%20curso%20b%C3%ADblico%20que%20quisiera%20compartir%20en%20Recursos%20Misioneros." target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 01-13.5 7.8L3 21l1.3-4.3A9 9 0 1121 12z"/></svg>Envíalo por WhatsApp</a>
 </section>
 
-<section id="volante-rescate" style="background: #ebe8e1">
-<style id="rm-volante">
-.rvr{max-width:1200px;margin:0 auto;padding:80px 28px;display:flex;flex-wrap:wrap;align-items:center;gap:48px}
-.rvr .tx{flex:1 1 380px}
-.rvr .kick{margin:0 0 6px;font-family:'Covered By Your Grace',cursive;font-size:30px;color:#2b4c9b}
-.rvr h2{margin:0;font-size:40px;line-height:1.05;font-weight:500;letter-spacing:-1px}
-.rvr p.d{margin:16px 0 0;font-size:17px;line-height:1.6;color:#4a556b;font-weight:300;max-width:520px}
-.rvr ul{margin:18px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
-.rvr li{font-size:13px;font-weight:600;letter-spacing:.04em;border:1px solid #cfcbbf;border-radius:999px;padding:6px 14px;color:#0d1830}
-.rvr .bt{display:inline-flex;align-items:center;gap:10px;margin-top:30px;background:#F5C518;color:#0d1830;text-decoration:none;font-size:13px;font-weight:800;letter-spacing:.14em;padding:17px 34px;border-radius:999px;transition:transform .2s,background .2s}
-.rvr .bt:hover{transform:translateY(-2px);background:#ffd43b;color:#0d1830}
-.rvr .bt svg{width:18px;height:18px}
-.rvr .im{flex:1 1 380px;display:flex;justify-content:center}
-.rvr .im img{width:100%;max-width:520px;height:auto;filter:drop-shadow(0 22px 34px rgba(13,24,48,.25))}
-@media (max-width:760px){.rvr{padding:56px 20px;gap:28px}.rvr h2{font-size:32px}.rvr .im{order:-1}.rvr .im img{max-width:340px}.rvr .bt{width:100%;justify-content:center}}
-@media (prefers-reduced-motion:reduce){.rvr .bt{transition:none}.rvr .bt:hover{transform:none}}
+<section id="volante-rescate" class="vrb" aria-labelledby="vrb-t">
+<style>
+.vrb{background:#ffffff;color:#0d1830;font-family:Outfit,system-ui,sans-serif;padding:88px 28px}
+.vrb .card{position:relative;max-width:1200px;margin:0 auto;border-radius:32px;overflow:visible;background:linear-gradient(120deg,#fff9ea 0%,#fdf1cf 38%,#dbe6fb 100%);display:grid;grid-template-columns:1.1fr .9fr;align-items:center;box-shadow:0 40px 80px -40px rgba(13,24,48,.35)}
+.vrb .card:before{content:"";position:absolute;inset:0;border-radius:32px;background:radial-gradient(circle at 78% 30%,rgba(255,255,255,.9),transparent 45%);pointer-events:none}
+.vrb .tx{position:relative;padding:64px 56px}
+.vrb .ey{margin:0;font-size:12px;font-weight:800;letter-spacing:.22em;color:#2b4c9b}
+.vrb .ey b{background:#0d1830;color:#F5C518;padding:4px 9px;border-radius:6px;margin-right:10px}
+.vrb h2{margin:18px 0 0;font-family:Montserrat,Outfit,sans-serif;font-weight:800;font-size:clamp(38px,4.6vw,58px);line-height:1.02;letter-spacing:-.015em}
+.vrb h2 em{font-style:normal;background:linear-gradient(transparent 60%,#F5C518 60%)}
+.vrb .d{margin:18px 0 0;font-size:17px;line-height:1.65;color:#3c4760;max-width:520px}
+.vrb .steps{margin:28px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;counter-reset:s}
+.vrb .steps li{counter-increment:s;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.85);border:1px solid rgba(13,24,48,.08);border-radius:999px;padding:7px 14px 7px 7px;font-size:13.5px;font-weight:600;color:#0d1830}
+.vrb .steps li:before{content:counter(s);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#0d1830;color:#F5C518;font-size:12px;font-weight:800}
+.vrb .acts{margin-top:34px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.vrb .bt{display:inline-flex;align-items:center;gap:10px;background:#0d1830;color:#fff;text-decoration:none;font-size:14px;font-weight:800;letter-spacing:.14em;padding:19px 34px;border-radius:999px;transition:transform .2s,background .2s}
+.vrb .bt:hover{transform:translateY(-3px);background:#1d3263;color:#fff}
+.vrb .bt i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#F5C518;color:#0d1830;margin-left:4px}
+.vrb .bt svg{width:16px;height:16px}
+.vrb .meta{font-size:13.5px;line-height:1.45;color:#5a6478}
+.vrb .meta b{display:block;color:#0d1830}
+.vrb .im{position:relative;align-self:stretch;display:flex;align-items:center;justify-content:center}
+.vrb .im img{position:relative;width:118%;max-width:600px;height:auto;margin:-60px -40px -60px 0;filter:drop-shadow(0 40px 50px rgba(13,24,48,.35))}
+.vrb .seal{position:absolute;right:28px;top:28px;width:108px;height:108px;border-radius:50%;background:#F5C518;color:#0d1830;display:grid;place-items:center;text-align:center;font-weight:800;font-size:12px;letter-spacing:.08em;line-height:1.2;transform:rotate(12deg);box-shadow:0 14px 30px -8px rgba(201,147,12,.7);z-index:2}
+.vrb .seal span{display:block;font-size:24px;letter-spacing:0}
+@media (max-width:900px){.vrb{padding:56px 16px}.vrb .card{grid-template-columns:1fr}.vrb .im{order:-1;padding-top:28px}.vrb .im img{width:100%;max-width:340px;margin:0}.vrb .tx{padding:30px 22px 36px}.vrb .seal{width:84px;height:84px;font-size:10px;right:14px;top:14px}.vrb .seal span{font-size:19px}.vrb .bt{width:100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.vrb .bt{transition:none}.vrb .bt:hover{transform:none}}
 </style>
-<div class="rvr">
+<div class="card">
 <div class="tx">
-<p class="kick">Nuevo material</p>
-<h2>Volante Misionero Rescate</h2>
-<p class="d">«El gran Rescate: esperanza, propósito y vida». Un volante para presentar el plan de salvación en pocos segundos. Descarga gratis los volantes en PDF y la presentación en PowerPoint para aprender a usarlo.</p>
-<ul aria-label="Incluye"><li>2 volantes en PDF</li><li>Presentación en PowerPoint</li></ul>
-<a class="bt" href="volante-rescate.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>DESCARGAR<span style="position:absolute;left:-9999px"> (se abre en otra pestaña)</span></a>
+<p class="ey"><b>NUEVO</b>MATERIAL MISIONERO GRATUITO</p>
+<h2 id="vrb-t">Volante Misionero <em>Rescate</em></h2>
+<p class="d">«El gran Rescate: esperanza, propósito y vida». Un volante que lleva a la persona, paso a paso, del problema del pecado a la decisión de seguir a Jesús.</p>
+<ol class="steps" aria-label="El volante en 6 pasos">
+<li>Situación</li><li>Causa</li><li>Efecto</li><li>Solución</li><li>Decisión</li><li>Llamado</li>
+</ol>
+<div class="acts">
+<a class="bt" href="volante-rescate.html" target="_blank" rel="noopener">DESCARGAR<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg></i><span style="position:absolute;left:-9999px"> (se abre en otra pestaña)</span></a>
+<p class="meta"><b>2 volantes en PDF + PowerPoint</b>Listos para imprimir y enseñar</p>
 </div>
-<div class="im"><a href="volante-rescate.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/img/volante-rescate-mockup.webp" width="900" height="805" loading="lazy" alt=""></a></div>
+</div>
+<div class="im">
+<div class="seal" aria-hidden="true"><div><span>100%</span>GRATIS</div></div>
+<img src="/img/volante-rescate-mockup.webp" width="900" height="805" loading="lazy" alt="Volante impreso «El gran Rescate» con un faro en medio de la tormenta">
+</div>
 </div>
 </section>
+
 
 
 
@@ -692,55 +712,78 @@ play();})();
 </div>
 </section>
 
-<footer class="pfb" aria-label="Mensaje del pastor y créditos">
+<footer class="rmf">
 <style>
-.pfb{position:relative;background:linear-gradient(180deg,#ffffff 0%,#eef2fb 100%);color:#0d1830;font-family:Outfit,system-ui,sans-serif;overflow:hidden}
-.pfb .band{position:relative;background:#0d1830;color:#fff;text-align:center;padding:54px 24px 60px;overflow:hidden}
-.pfb .band:after{content:"";position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);width:120px;height:4px;background:#F5C518;border-radius:4px 4px 0 0}
-.pfb .band .mk{position:absolute;left:50%;top:-40px;transform:translateX(-50%);font-family:'Instrument Serif',Georgia,serif;font-size:260px;line-height:1;color:rgba(245,197,24,.10)}
-.pfb .band q{position:relative;display:block;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:42px;line-height:1.2;color:#fff;quotes:none}
-.pfb .band q span{color:#F5C518}
-.pfb .band small{position:relative;display:block;margin-top:12px;font-size:13px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#a9b4c8}
-.pfb .w{max-width:1100px;margin:0 auto;padding:76px 28px 0;display:grid;grid-template-columns:400px 1fr;gap:64px;align-items:center}
-.pfb .foto{position:relative;justify-self:center}
-.pfb .foto:before{content:"";position:absolute;inset:22px -22px -22px 22px;border:2px solid #F5C518;border-radius:28px}
-.pfb .foto:after{content:"";position:absolute;inset:-18px auto auto -18px;width:110px;height:110px;background-image:radial-gradient(#2b4c9b 2px,transparent 2.5px);background-size:16px 16px;opacity:.35}
-.pfb .foto img{position:relative;z-index:1;display:block;width:320px;height:380px;object-fit:cover;object-position:50% 18%;border-radius:28px;box-shadow:0 34px 60px -18px rgba(13,24,48,.45)}
-.pfb .foto .tag{position:absolute;z-index:2;left:-14px;bottom:28px;background:#F5C518;color:#0d1830;padding:12px 18px;border-radius:14px;box-shadow:0 14px 28px rgba(13,24,48,.22);font-weight:800;font-size:15px;line-height:1.2}
-.pfb .foto .tag small{display:block;font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
-.pfb .kick{margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#2b4c9b}
-.pfb h3{margin:0;font-family:Montserrat,Outfit,sans-serif;font-weight:800;font-size:46px;line-height:1.05;letter-spacing:-.01em;color:#0d1830}
-.pfb h3 span{background:linear-gradient(transparent 62%,rgba(245,197,24,.55) 62%)}
-.pfb .sal{margin:24px 0 8px;font-weight:700;font-size:17px}
-.pfb p{margin:0 0 12px;font-size:16.5px;line-height:1.7;color:#3c4760}
-.pfb .dest{margin:22px 0;display:flex;gap:14px;align-items:center;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:24px;line-height:1.3;color:#0d1830}
-.pfb .dest:before{content:"";flex:none;width:48px;height:48px;border-radius:50%;background:#F5C518 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230d1830'%3E%3Cpath d='M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 5 6.4 5c2 0 3.6 1.1 4.4 2.6C11.6 6.1 13.2 5 15.2 5 18.6 5 20.8 8.4 19.3 11.8 17.1 16.4 12 21 12 21z'/%3E%3C/svg%3E") center/24px no-repeat}
-.pfb .fir{margin:26px 0 0;padding-top:20px;border-top:1px solid #d6ddec;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.pfb .fir span{font-size:15px;color:#6b7489}
-.pfb .fir i{display:block;font-family:'Covered By Your Grace',cursive;font-style:normal;font-size:36px;line-height:1;color:#0d1830}
-.pfb .fir a{font-size:12px;font-weight:800;letter-spacing:.14em;text-decoration:none;color:#0d1830;border:2px solid #0d1830;border-radius:999px;padding:11px 20px}
-.pfb .fir a:hover{background:#0d1830;color:#fff}
-.pfb .pfb-cr{max-width:1100px;margin:72px auto 0;padding:26px 28px 34px;border-top:1px solid #d6ddec;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13.5px;line-height:1.6;color:#5a6478}
-.pfb .pfb-cr b{color:#0d1830}
-@media (max-width:900px){.pfb .band{padding:42px 18px 46px}.pfb .band q{font-size:28px}.pfb .band .mk{font-size:180px}.pfb .w{grid-template-columns:1fr;gap:44px;padding-top:56px}.pfb .foto img{width:250px;height:300px}.pfb h3{font-size:34px}.pfb .dest{font-size:20px}.pfb .pfb-cr{margin-top:52px;flex-direction:column;text-align:center}.pfb .fir{justify-content:center;text-align:center}}
+.rmf{position:relative;background:radial-gradient(ellipse at 50% 100%,#1d3263 0%,#070d1c 70%);color:#c9d2e3;border-top:1px solid rgba(216,180,74,.45)}
+.rmf .vers{max-width:900px;margin:0 auto;padding:64px 24px 0;text-align:center}
+.rmf .vers q{display:block;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:30px;line-height:1.3;color:#f0d68a;quotes:"“" "”"}
+.rmf .vers small{display:inline-flex;align-items:center;gap:12px;margin-top:12px;font-size:14px;letter-spacing:.04em;color:#a9b4c8}
+.rmf .vers small:before,.rmf .vers small:after{content:"";width:26px;height:1px;background:#d8b44a}
+.rmf .cred{max-width:900px;margin:0 auto;padding:56px 24px 96px;display:flex;align-items:flex-start;justify-content:center;gap:48px;text-align:left}
+.rmf .autor{flex:none;width:260px;text-align:center}
+.rmf .autor img{display:block;width:200px;height:222px;object-fit:cover;margin:0 auto;border-radius:14px;border:1px solid rgba(216,180,74,.7);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.rmf .autor b{display:block;margin-top:18px;font-size:20px;color:#f0d68a;font-weight:700}
+.rmf .autor small{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px;font-size:15px;color:#c9d2e3;white-space:nowrap}
+.rmf .autor small:before,.rmf .autor small:after{content:"";flex:none;width:26px;height:1px;background:#d8b44a}
+.rmf .linea{flex:none;width:1px;height:222px;background:#d8b44a;opacity:.7}
+.rmf .txt{flex:1 1 340px;min-height:222px;display:flex;flex-direction:column;justify-content:center;font-size:17px;line-height:1.6}
+.rmf .txt p{margin:0 0 12px}
+.rmf .txt b{color:#f0d68a;font-weight:700}
+.rmf .txt .copy{margin:8px 0 0;font-size:15px;color:#8796b5}
+@media (max-width:760px){.rmf .vers q{font-size:24px}.rmf .cred{flex-direction:column;align-items:center;text-align:center;gap:26px;padding:44px 20px 80px}.rmf .linea{width:120px;height:1px}.rmf .txt{flex:none;min-height:0;font-size:16px}}
 </style>
-<div class="band"><div class="mk" aria-hidden="true">“</div><q>«Id, y haced discípulos <span>a todas las naciones.</span>»</q><small>Mateo 28:19 · RVR 1909</small></div>
-<div class="w">
-<div class="foto"><img src="/img/david-morales.webp" alt="Pr. David Morales V." width="320" height="380" loading="lazy"><div class="tag"><small>Fundador</small>Pr. David Morales V.</div></div>
-<div class="pfb-tx">
-<p class="kick">Mensaje del pastor</p>
-<h3>¡Juntos, cumplamos <span>la misión!</span></h3>
+<div class="vers"><q>Id, y haced discípulos a todas las naciones.</q><small>Mateo 28:19, RVR 1909</small></div>
+<div class="rmcarta">
+<style>
+.rmcarta{max-width:760px;margin:44px auto 0;padding:0 24px}
+.rmcarta .in{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid rgba(216,180,74,.45);border-radius:18px;padding:34px 40px 30px;text-align:left}
+.rmcarta .hd{display:flex;align-items:center;gap:26px;margin-bottom:22px}
+.rmcarta .hd img{flex:none;width:190px;height:190px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:3px solid #F5C518;box-shadow:0 12px 28px rgba(0,0,0,.4)}
+.rmcarta h3{margin:0;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;font-size:36px;line-height:1.15;color:#F5C518}
+.rmcarta .sal{margin:0 0 10px;font-weight:700;color:#ffffff;font-size:16px}
+.rmcarta p{margin:0 0 12px;font-size:15.5px;line-height:1.65;color:#d5dcea}
+.rmcarta .dest{color:#f0d68a;font-style:italic}
+.rmcarta .fir{margin:18px 0 0;padding-top:14px;border-top:1px solid rgba(216,180,74,.3);font-size:15px;color:#a9b4c8}
+.rmcarta .fir b{display:block;margin-top:2px;color:#F5C518;font-size:17px}
+@media (max-width:760px){.rmcarta{margin-top:32px;padding:0 16px}.rmcarta .in{padding:26px 22px 24px}.rmcarta .hd{gap:14px}.rmcarta .hd img{width:130px;height:130px}.rmcarta h3{font-size:24px}.rmcarta p{font-size:15px}}
+</style>
+<div class="in">
+<div class="hd"><img src="/img/david-morales.webp" alt="Pr. David Morales V." width="190" height="190" loading="lazy"><h3>¡Juntos, cumplamos la misión!</h3></div>
 <p class="sal">Queridos amigos:</p>
 <p>Mi mayor deseo es que esta plataforma misionera sea una bendición para sus vidas y que encuentren aquí la inspiración, la motivación y las herramientas necesarias para compartir la Palabra de Dios con quienes les rodean.</p>
 <p>Los animo a aceptar el hermoso desafío de ser misioneros, poniendo sus dones y talentos al servicio del Señor. Permitan que Dios los utilice como instrumentos de esperanza para alcanzar corazones y llevar almas a Cristo.</p>
 <p class="dest">Recordemos que cada persona alcanzada para Jesús tiene un valor eterno.</p>
 <p>¡Que Dios los bendiga y fortalezca en el cumplimiento de esta gran misión!</p>
-<div class="fir"><div><span>Con aprecio cristiano,</span><i>David Morales V.</i></div><a href="/index.html#contacto">ESCRÍBENOS</a></div>
+<p class="fir">Con aprecio cristiano,<b>Pr. David Morales V.</b></p>
 </div>
 </div>
-<div class="pfb-cr"><div>Una iniciativa de <b>Recursos Misioneros</b> · recursosmisioneros.org<br>Equipando a quienes han sido llamados a compartir el Evangelio.</div><div>Diseño, elaboración y desarrollo web: <b>Pr. David Morales Vargas</b><br>© 2026 Recursos Misioneros. Todos los derechos reservados.</div></div>
+<div class="cred">
+<div class="txt">
+<p>Una iniciativa de <b>Recursos Misioneros</b> | recursosmisioneros.org<br>Equipando a quienes han sido llamados a compartir el Evangelio.</p>
+<p>Diseño, elaboración y desarrollo web: <b>Pr. David Morales Vargas</b> - Pasante de Ingeniería de Sistemas</p>
+<p class="copy">© 2026 Recursos Misioneros. Todos los derechos reservados.</p>
+</div>
+</div>
+<style id="pie-compacto">
+html body footer.rmf .vers{padding-top:40px !important}
+html body footer.rmf .vers q{font-size:24px !important}
+html body footer.rmf .vers small{font-size:13px !important;margin-top:8px !important}
+html body footer.rmf .cred{padding:32px 24px 52px !important}
+@media (max-width:760px){html body footer.rmf .vers q{font-size:20px !important}html body footer.rmf .cred{padding:28px 20px 48px !important}}
+html body footer .cred{max-width:780px !important;gap:32px !important}
+html body footer .autor{width:230px !important}
+html body footer .autor b{white-space:nowrap !important}
+html body footer .autor img{width:140px !important;height:156px !important;border-radius:12px !important;box-shadow:0 18px 36px rgba(0,0,0,.45) !important}
+html body footer .autor b{margin-top:12px !important;font-size:17px !important}
+html body footer .autor small{margin-top:4px !important;font-size:13px !important;gap:10px !important}
+html body footer .autor small:before,html body footer .autor small:after{width:20px !important}
+html body footer .linea{height:156px !important}
+html body footer .txt{min-height:156px !important;font-size:15px !important;line-height:1.55 !important}
+html body footer .txt p{margin:0 0 8px !important}
+html body footer .txt .copy{font-size:13px !important;margin-top:4px !important}
+@media (max-width:760px){html body footer .cred{gap:20px !important}html body footer .linea{width:100px !important;height:1px !important}html body footer .txt{min-height:0 !important;font-size:14px !important}}
+</style>
 </footer>
-
 
 </div>
 <style id="foto-flota">.autor img{cursor:pointer;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s;will-change:transform}.autor img:hover{transform:translateY(-8px)!important;box-shadow:0 18px 34px rgba(0,0,0,.45),0 0 0 1px rgba(216,180,74,.55)!important}.autor img.flota{animation:rm-flota 3.2s ease-in-out infinite;box-shadow:0 22px 40px rgba(0,0,0,.5),0 0 22px rgba(216,180,74,.35)!important}@keyframes rm-flota{0%,100%{transform:translateY(-10px)}50%{transform:translateY(-18px)}}@media (prefers-reduced-motion:reduce){.autor img.flota{animation:none;transform:translateY(-10px)}}</style>
