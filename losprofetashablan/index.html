@@ -193,69 +193,53 @@ dialog button{position:absolute;top:10px;right:10px;width:44px;height:44px;borde
 </div>
 </section>
 
-<footer class="fc">
-<div class="bg"></div>
-<div class="in">
-<div class="halo"><img src="/img/logo-rm.webp" width="128" alt="Logo de Recursos Misioneros"></div>
-<h3>Recursos Misioneros</h3>
-<p class="lema">Equipando a quienes han sido llamados a compartir el Evangelio.</p>
-<div class="verso"><p>«Porque no hará nada el Señor Jehová, sin que revele su secreto a sus siervos los profetas.»</p><span>Amós 3:7 · RVR 1909</span></div>
-<div class="cta"><a class="fwa" data-whatsapp href="#" target="_blank" rel="noopener">Contáctanos por WhatsApp</a></div>
-</div>
-<div class="rmcarta">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@400;600;700&display=swap">
+<footer class="pfb" aria-label="Mensaje del pastor y créditos">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Instrument+Serif:ital@0;1&family=Covered+By+Your+Grace&display=swap">
 <style>
-html body .rmcarta,html body .rmcarta p{font-family:Outfit,system-ui,sans-serif !important;text-transform:none !important;letter-spacing:normal !important;text-align:left !important}
-html body .rmcarta h3{font-family:'Instrument Serif',Georgia,serif !important;font-style:italic !important;font-weight:400 !important;text-transform:none !important;letter-spacing:normal !important;color:#F5C518 !important;font-size:36px !important;line-height:1.15 !important;margin:0 !important;text-align:left !important}
-@media (max-width:760px){html body .rmcarta h3{font-size:26px !important}}
+.pfb{position:relative;background:linear-gradient(180deg,#ffffff 0%,#eef2fb 100%);color:#0d1830;font-family:Outfit,system-ui,sans-serif;overflow:hidden}
+.pfb .band{position:relative;background:#0d1830;color:#fff;text-align:center;padding:54px 24px 60px;overflow:hidden}
+.pfb .band:after{content:"";position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);width:120px;height:4px;background:#F5C518;border-radius:4px 4px 0 0}
+.pfb .band .mk{position:absolute;left:50%;top:-40px;transform:translateX(-50%);font-family:'Instrument Serif',Georgia,serif;font-size:260px;line-height:1;color:rgba(245,197,24,.10)}
+.pfb .band q{position:relative;display:block;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:42px;line-height:1.2;color:#fff;quotes:none}
+.pfb .band q span{color:#F5C518}
+.pfb .band small{position:relative;display:block;margin-top:12px;font-size:13px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#a9b4c8}
+.pfb .w{max-width:1100px;margin:0 auto;padding:76px 28px 0;display:grid;grid-template-columns:400px 1fr;gap:64px;align-items:center}
+.pfb .foto{position:relative;justify-self:center}
+.pfb .foto:before{content:"";position:absolute;inset:22px -22px -22px 22px;border:2px solid #F5C518;border-radius:28px}
+.pfb .foto:after{content:"";position:absolute;inset:-18px auto auto -18px;width:110px;height:110px;background-image:radial-gradient(#2b4c9b 2px,transparent 2.5px);background-size:16px 16px;opacity:.35}
+.pfb .foto img{position:relative;z-index:1;display:block;width:320px;height:380px;object-fit:cover;object-position:50% 18%;border-radius:28px;box-shadow:0 34px 60px -18px rgba(13,24,48,.45)}
+.pfb .foto .tag{position:absolute;z-index:2;left:-14px;bottom:28px;background:#F5C518;color:#0d1830;padding:12px 18px;border-radius:14px;box-shadow:0 14px 28px rgba(13,24,48,.22);font-weight:800;font-size:15px;line-height:1.2}
+.pfb h3{margin:0;text-align:left;font-family:Montserrat,Outfit,sans-serif;font-weight:800;font-size:46px;line-height:1.05;letter-spacing:-.01em;color:#0d1830}
+.pfb h3 span{background:linear-gradient(transparent 62%,rgba(245,197,24,.55) 62%)}
+.pfb .sal{margin:24px 0 8px;font-weight:700;font-size:17px}
+.pfb p{margin:0 0 12px;font-size:16.5px;line-height:1.7;color:#3c4760}
+.pfb .dest{margin:22px 0;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:24px;line-height:1.3;color:#0d1830}
+.pfb .fir{margin:26px 0 0;padding-top:20px;border-top:1px solid #d6ddec;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.pfb .fir span{font-size:15px;color:#6b7489}
+.pfb .fir i{display:block;font-family:'Covered By Your Grace',cursive;font-style:normal;font-size:36px;line-height:1;color:#0d1830}
+.pfb .fir a{font-size:12px;font-weight:800;letter-spacing:.14em;text-decoration:none;color:#0d1830;border:2px solid #0d1830;border-radius:999px;padding:11px 20px}
+.pfb .fir a:hover{background:#0d1830;color:#fff}
+.pfb .pfb-cr{max-width:1100px;margin:72px auto 0;padding:24px 28px 32px;border-top:1px solid #d6ddec;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;font-size:12.5px;line-height:1.6;color:#5a6478}
+.pfb .pfb-cr .l{text-align:left}.pfb .pfb-cr .r{text-align:right}
+.pfb .pfb-cr b{color:#0d1830}
+@media (max-width:900px){.pfb .band{padding:42px 18px 46px}.pfb .band q{font-size:28px}.pfb .band .mk{font-size:180px}.pfb .w{grid-template-columns:1fr;gap:44px;padding-top:56px}.pfb .foto img{width:250px;height:300px}.pfb h3{font-size:34px}.pfb .dest{font-size:20px}.pfb .pfb-cr{margin-top:52px;flex-direction:column;align-items:flex-start}.pfb .pfb-cr .r{text-align:left}.pfb .fir{justify-content:flex-start;text-align:left}}
 </style>
-<style>
-.rmcarta{position:relative;z-index:1;max-width:760px;margin:44px auto 0;padding:0 24px}
-.rmcarta .in{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid rgba(216,180,74,.45);border-radius:18px;padding:34px 40px 30px;text-align:left}
-.rmcarta .hd{display:flex;align-items:center;gap:26px;margin-bottom:22px}
-.rmcarta .hd img{flex:none;width:190px;height:190px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:3px solid #F5C518;box-shadow:0 12px 28px rgba(0,0,0,.4)}
-.rmcarta h3{margin:0;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;font-size:36px;line-height:1.15;color:#F5C518}
-.rmcarta .sal{margin:0 0 10px;font-weight:700;color:#ffffff;font-size:16px}
-.rmcarta p{margin:0 0 12px;font-size:15.5px;line-height:1.65;color:#d5dcea}
-.rmcarta .dest{color:#f0d68a;font-style:italic}
-.rmcarta .fir{margin:18px 0 0;padding-top:14px;border-top:1px solid rgba(216,180,74,.3);font-size:15px;color:#a9b4c8}
-.rmcarta .fir b{display:block;margin-top:2px;color:#F5C518;font-size:17px}
-@media (max-width:760px){.rmcarta{margin-top:32px;padding:0 16px}.rmcarta .in{padding:26px 22px 24px}.rmcarta .hd{gap:14px}.rmcarta .hd img{width:130px;height:130px}.rmcarta h3{font-size:24px}.rmcarta p{font-size:15px}}
-</style>
-<div class="in">
-<div class="hd"><img src="/img/david-morales.webp" alt="Pr. David Morales V." width="190" height="190" loading="lazy"><h3>¡Juntos, cumplamos la misión!</h3></div>
+<div class="band"><div class="mk" aria-hidden="true">“</div><q>«Id, y haced discípulos <span>a todas las naciones.</span>»</q><small>Mateo 28:19 · RVR 1909</small></div>
+<div class="w">
+<div class="foto"><img src="/img/david-morales.webp" alt="Pr. David Morales V." width="320" height="380" loading="lazy"><div class="tag">Pr. David Morales V.</div></div>
+<div class="pfb-tx">
+<h3>¡Juntos, cumplamos <span>la misión!</span></h3>
 <p class="sal">Queridos amigos:</p>
 <p>Mi mayor deseo es que esta plataforma misionera sea una bendición para sus vidas y que encuentren aquí la inspiración, la motivación y las herramientas necesarias para compartir la Palabra de Dios con quienes les rodean.</p>
 <p>Los animo a aceptar el hermoso desafío de ser misioneros, poniendo sus dones y talentos al servicio del Señor. Permitan que Dios los utilice como instrumentos de esperanza para alcanzar corazones y llevar almas a Cristo.</p>
 <p class="dest">Recordemos que cada persona alcanzada para Jesús tiene un valor eterno.</p>
 <p>¡Que Dios los bendiga y fortalezca en el cumplimiento de esta gran misión!</p>
-<p class="fir">Con aprecio cristiano,<b>Pr. David Morales V.</b></p>
+<div class="fir"><div><span>Con aprecio cristiano,</span><i>David Morales V.</i></div><a href="/index.html#contacto">ESCRÍBENOS</a></div>
 </div>
 </div>
-<div class="base"><div class="cred">
-<div class="txt">
-<p>Una iniciativa de <b>Recursos Misioneros</b> | recursosmisioneros.org<br>Equipando a quienes han sido llamados a compartir el Evangelio.</p>
-<p>Diseño, elaboración y desarrollo web: <b>Pr. David Morales Vargas</b> - Pasante de Ingeniería de Sistemas</p>
-<p class="copy">© 2026 Recursos Misioneros. Todos los derechos reservados.</p>
-</div>
-</div></div>
-<style id="pie-compacto">
-html body footer .base{margin-top:48px !important;padding:48px 24px 60px !important}
-@media (max-width:760px){html body footer .base{padding:40px 20px 56px !important}}
-html body footer .cred{max-width:780px !important;gap:32px !important}
-html body footer .autor{width:230px !important}
-html body footer .autor b{white-space:nowrap !important}
-html body footer .autor img{width:140px !important;height:156px !important;border-radius:12px !important;box-shadow:0 18px 36px rgba(0,0,0,.45) !important}
-html body footer .autor b{margin-top:12px !important;font-size:17px !important}
-html body footer .autor small{margin-top:4px !important;font-size:13px !important;gap:10px !important}
-html body footer .autor small:before,html body footer .autor small:after{width:20px !important}
-html body footer .linea{height:156px !important}
-html body footer .txt{min-height:156px !important;font-size:15px !important;line-height:1.55 !important}
-html body footer .txt p{margin:0 0 8px !important}
-html body footer .txt .copy{font-size:13px !important;margin-top:4px !important}
-@media (max-width:760px){html body footer .cred{gap:20px !important}html body footer .linea{width:100px !important;height:1px !important}html body footer .txt{min-height:0 !important;font-size:14px !important}}
-</style>
+<div class="pfb-cr"><div class="l">Una iniciativa de <b>Recursos Misioneros</b> | recursosmisioneros.org<br>Equipando a quienes han sido llamados a compartir el Evangelio.</div><div class="r">Diseño, elaboración y desarrollo web: <b>Pr. David Morales Vargas</b><br>© 2026 Recursos Misioneros. Todos los derechos reservados.</div></div>
 </footer>
+
 
 <a class="wa" id="contacto" data-whatsapp href="#" target="_blank" rel="noopener" aria-label="Contáctanos por WhatsApp">
 <span>Contáctanos</span>
@@ -384,8 +368,5 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-whatsapp]"), funct
   requestAnimationFrame(paso);
 })();
 </script>
-<style id="foto-flota">.autor img{cursor:pointer;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s;will-change:transform}.autor img:hover{transform:translateY(-8px)!important;box-shadow:0 18px 34px rgba(0,0,0,.45),0 0 0 1px rgba(216,180,74,.55)!important}.autor img.flota{animation:rm-flota 3.2s ease-in-out infinite;box-shadow:0 22px 40px rgba(0,0,0,.5),0 0 22px rgba(216,180,74,.35)!important}@keyframes rm-flota{0%,100%{transform:translateY(-10px)}50%{transform:translateY(-18px)}}@media (prefers-reduced-motion:reduce){.autor img.flota{animation:none;transform:translateY(-10px)}}</style>
-<script>document.querySelectorAll(".autor img").forEach(function(i){i.addEventListener("click",function(){i.classList.toggle("flota")})});</script>
-<style id="pie-centrado">html body footer .cred{display:flex !important;justify-content:center !important;text-align:center !important;max-width:900px !important;margin-left:auto !important;margin-right:auto !important}html body footer .cred .txt{flex:none !important;min-height:0 !important;width:100% !important;align-items:center !important;text-align:center !important}</style>
 </body>
 </html>
