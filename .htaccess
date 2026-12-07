@@ -1,0 +1,24 @@
+# Correct file types so browsers save PowerPoint files as .pptx (not .zip or text)
+<IfModule mod_mime.c>
+  AddType application/vnd.openxmlformats-officedocument.presentationml.presentation .pptx
+  AddType application/vnd.ms-powerpoint .ppt
+  AddType application/pdf .pdf
+  AddType image/webp .webp
+</IfModule>
+
+# Presentations: always download, never compress or transform
+<FilesMatch "\.(pptx|ppt)$">
+  SetEnv no-gzip 1
+  SetEnv no-brotli 1
+  <IfModule mod_headers.c>
+    Header set Content-Disposition "attachment"
+    Header set Cache-Control "public, max-age=3600, no-transform"
+  </IfModule>
+</FilesMatch>
+
+# Pages: browsers must check for the latest version on every visit
+<FilesMatch "\.(html|htm)$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "no-cache, must-revalidate"
+  </IfModule>
+</FilesMatch>

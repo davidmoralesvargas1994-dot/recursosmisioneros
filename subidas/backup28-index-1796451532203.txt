@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recursos Misioneros · Cursos bíblicos, presentaciones y material de apoyo</title>
+<meta name="description" content="Cursos bíblicos, presentaciones en PowerPoint y material de apoyo para misioneros.">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="64x64" href="/img/favicon-64.png?v=2">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f7f6f1}
+a{color:#0d1830}a:hover{color:#1f3d7a}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+@media (max-width:760px){.m-h1{font-size:46px!important}.m-gal{grid-template-columns:1fr 1fr!important}.m-gal>*{grid-column:auto!important;grid-row:auto!important}.m-gal>*:first-child{grid-column:span 2!important}header nav{flex-wrap:nowrap!important;overflow-x:auto;max-width:100%}header nav a{white-space:nowrap}}
+</style>
+<style>
+.rm-hero{position:relative;max-width:1200px;margin:12px auto 40px;border-radius:20px;overflow:hidden;min-height:540px;display:flex;align-items:center}
+.rm-hero-foto{position:absolute;inset:0;background-image:linear-gradient(90deg,#0d1830 0%,rgba(13,24,48,.94) 30%,rgba(13,24,48,.55) 52%,rgba(13,24,48,0) 72%),url(img/portada-biblia.webp);background-size:cover;background-position:100% 60%}
+.rm-hero-texto{position:relative;padding:56px 48px;max-width:620px;color:#ffffff}
+@media (max-width:760px){.rm-hero{display:block;min-height:0;margin:8px 16px 32px}.rm-hero-foto{position:relative;height:260px;background-image:linear-gradient(180deg,rgba(13,24,48,0) 55%,#0d1830 100%),url(img/portada-biblia.webp);background-position:center}.rm-hero-texto{padding:24px 20px 32px;background:#0d1830}}
+</style>
+<style>*{box-sizing:border-box}img{max-width:100%}html{scroll-behavior:smooth}input,textarea{box-sizing:border-box}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800;900&family=Inter:wght@400;700&display=swap">
+<style id="contacto-form-ph">input[name=nombre]::placeholder,input[name=correo]::placeholder,textarea[name=mensaje]::placeholder{color:#8a93a8}input[name=nombre]:focus,input[name=correo]:focus,textarea[name=mensaje]:focus{outline:2px solid #d8b44a;outline-offset:1px}</style>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://recursosmisioneros.org/">
+<meta property="og:title" content="Recursos Misioneros · Material misionero gratuito para fortalecer la misión">
+<meta property="og:description" content="Una plataforma con material misionero gratuito: cursos bíblicos, presentaciones en PowerPoint y herramientas para llevar esperanza a muchas personas.">
+<meta property="og:image" content="https://recursosmisioneros.org/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Recursos Misioneros: recursos para fortalecer la misión">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Covered+By+Your+Grace&display=swap">
+</head>
+<body>
+<div style="font-family: Outfit, system-ui, sans-serif; color: #0d1830; background: #f7f6f1; min-height: 100vh">
+
+<section style="background: #0d1830; color: #f2f1ea">
+<style id="rm-hero-c">
+.rmh{position:relative;overflow:hidden;color:#fff;padding:26px 0 120px;font-family:Montserrat,Outfit,system-ui,sans-serif;background-image:linear-gradient(125deg,rgba(13,24,48,.93) 0%,rgba(24,46,100,.86) 55%,rgba(43,76,155,.8) 100%),url(/img/portada-misionera.jpg);background-size:cover;background-position:center}
+.rmh .wv{position:absolute;inset:0;pointer-events:none}
+.rmh .wv svg{position:absolute;left:0;top:0;width:200%;height:100%}
+.rmh .w1{animation:rmh-x 46s linear infinite,rmh-y 9s ease-in-out infinite alternate;opacity:.55}
+.rmh .w2{animation:rmh-x 70s linear infinite reverse,rmh-y 12s ease-in-out infinite alternate-reverse;opacity:.4}
+@keyframes rmh-x{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes rmh-y{from{margin-top:-10px}to{margin-top:12px}}
+.rmh .top{position:relative;max-width:1200px;margin:0 auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.rmh .logo{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:800;letter-spacing:.08em;font-size:15px}
+.rmh nav{display:flex;gap:26px;flex-wrap:wrap;font-size:13px;font-weight:600;letter-spacing:.08em}
+.rmh nav a{color:#fff;text-decoration:none}.rmh nav a:hover,.rmh nav a.on{color:#e8c766}
+.rmh .in{position:relative;max-width:1100px;margin:130px auto 0;padding:0 28px;text-align:center}
+.rmh .kick{margin:0 0 8px;font-family:'Covered By Your Grace',cursive;font-size:36px;color:#e8c766}
+.rmh h1{margin:0;font-size:clamp(46px,8.4vw,96px);font-weight:800;letter-spacing:.06em;line-height:1.02;color:#fff}
+.rmh .sub{margin:22px 0 0;font-size:15px;font-weight:600;letter-spacing:.55em;color:#d6dbe6}
+.rmh .sub b{color:#e8c766;font-weight:600}
+.rmh .btns{margin-top:52px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.rmh .btns a{text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.14em;padding:17px 34px;border-radius:999px;transition:transform .2s}
+.rmh .btns a:hover{transform:translateY(-2px)}
+.rmh .b1{background:#e8c766;color:#0d1830}.rmh .b2{border:2px solid #fff;color:#fff;padding:15px 32px!important}
+@media (max-width:760px){.rmh{padding-bottom:80px}.rmh .in{margin-top:70px}.rmh .kick{font-size:28px}.rmh .sub{letter-spacing:.3em;font-size:12px}.rmh nav{gap:16px;font-size:12px}}
+@media (prefers-reduced-motion:reduce){.rmh .w1,.rmh .w2{animation:none}}
+</style>
+<header class="rmh">
+<div class="wv" aria-hidden="true">
+<svg class="w1" viewBox="0 0 2880 640" preserveAspectRatio="none"><g fill="none" stroke="#e8c766" stroke-width="1.2"><path d="M0 210 C 180 100, 540 320, 720 210 S 1260 320, 1440 210 S 1980 320, 2160 210 S 2700 320, 2880 210"/><path d="M0 222 C 180 112, 540 332, 720 222 S 1260 332, 1440 222 S 1980 332, 2160 222 S 2700 332, 2880 222"/><path d="M0 234 C 180 124, 540 344, 720 234 S 1260 344, 1440 234 S 1980 344, 2160 234 S 2700 344, 2880 234"/><path d="M0 246 C 180 136, 540 356, 720 246 S 1260 356, 1440 246 S 1980 356, 2160 246 S 2700 356, 2880 246"/><path d="M0 258 C 180 148, 540 368, 720 258 S 1260 368, 1440 258 S 1980 368, 2160 258 S 2700 368, 2880 258"/><path d="M0 270 C 180 160, 540 380, 720 270 S 1260 380, 1440 270 S 1980 380, 2160 270 S 2700 380, 2880 270"/></g></svg>
+<svg class="w2" viewBox="0 0 2880 640" preserveAspectRatio="none"><g fill="none" stroke="#9fb7ff" stroke-width="1"><path d="M0 500 C 180 430, 540 570, 720 500 S 1260 570, 1440 500 S 1980 570, 2160 500 S 2700 570, 2880 500"/><path d="M0 512 C 180 442, 540 582, 720 512 S 1260 582, 1440 512 S 1980 582, 2160 512 S 2700 582, 2880 512"/><path d="M0 524 C 180 454, 540 594, 720 524 S 1260 594, 1440 524 S 1980 594, 2160 524 S 2700 594, 2880 524"/><path d="M0 536 C 180 466, 540 606, 720 536 S 1260 606, 1440 536 S 1980 606, 2160 536 S 2700 606, 2880 536"/></g></svg>
+</div>
+<svg aria-hidden="true" width="90" height="90" style="position:absolute;right:30px;top:96px;opacity:.55"><g fill="#e8c766"><circle cx="6" cy="6" r="3"/><circle cx="26" cy="6" r="3"/><circle cx="46" cy="6" r="3"/><circle cx="66" cy="6" r="3"/><circle cx="26" cy="26" r="3"/><circle cx="46" cy="26" r="3"/><circle cx="66" cy="26" r="3"/><circle cx="46" cy="46" r="3"/><circle cx="66" cy="46" r="3"/><circle cx="66" cy="66" r="3"/></g></svg>
+<div class="top">
+<a class="logo" href="index.html"><img src="/img/logo-rm.webp" alt="" width="40" style="width:40px;height:auto;display:block;filter:drop-shadow(0 2px 6px rgba(216,180,74,.35))">RECURSOS MISIONEROS</a>
+<nav aria-label="Principal">
+<a class="on" href="index.html">INICIO</a>
+<a href="cursos.html">CURSOS</a>
+<a href="presentaciones.html">PRESENTACIONES</a>
+<a href="/losprofetashablan/">LOS PROFETAS HABLAN</a>
+<a href="#contacto">CONTACTO</a>
+</nav>
+</div>
+<div class="in">
+<p class="kick">Material misionero gratuito</p>
+<h1>RECURSOS<br>MISIONEROS</h1>
+<p class="sub">PARA FORTALECER LA <b>MISIÓN</b></p>
+<div class="btns"><a class="b1" href="#recursos">VER RECURSOS</a><a class="b2" href="/losprofetashablan/">LOS PROFETAS HABLAN</a></div>
+</div>
+</header>
+<style id="rm-franja">
+.rmb{background:#ffffff;color:#0d1830;overflow:hidden;border-top:1px solid #e3e1da;border-bottom:1px solid #e3e1da;font-family:'Barlow Condensed','Oswald',Impact,sans-serif}
+.rmb .tr{display:flex;width:max-content;animation:rmb-mv 55s linear infinite}
+.rmb:hover .tr{animation-play-state:paused}
+.rmb .grp{display:flex;align-items:center;gap:34px;padding:14px 17px;flex-shrink:0}
+.rmb .t{font-size:26px;font-weight:600;letter-spacing:.16em;white-space:nowrap;line-height:1}
+.rmb .t em{font-style:normal;color:#2b4c9b;margin:0 .2em}
+.rmb img{width:34px;height:34px;object-fit:contain;display:block}
+.rmb .cta{background:#0d1830;color:#ffffff;text-decoration:none;font-size:24px;font-weight:600;letter-spacing:.18em;padding:9px 26px;white-space:nowrap;line-height:1;transition:background .2s}
+.rmb .cta:hover{background:#2b4c9b}
+@keyframes rmb-mv{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (max-width:760px){.rmb .t{font-size:19px}.rmb .cta{font-size:17px;padding:8px 18px}.rmb .grp{gap:24px;padding:11px 12px}.rmb img{width:26px;height:26px}}
+@media (prefers-reduced-motion:reduce){.rmb .tr{animation-duration:160s}}
+</style>
+<div class="rmb" role="region" aria-label="Lo que encontrarás en Recursos Misioneros"><div class="tr"><div class="grp"><span class="t">CURSOS BÍBLICOS <em>//</em> ESTUDIOS POR LECCIONES</span><img src="/img/logo-rm.webp" alt="" width="34" height="34"><span class="t">PRESENTACIONES PPT <em>//</em> LISTAS PARA PROYECTAR</span><img src="/img/logo-rm.webp" alt="" width="34" height="34"><span class="t">MATERIAL DE APOYO <em>//</em> GUÍAS, FOLLETOS Y PLANTILLAS</span><img src="/img/logo-rm.webp" alt="" width="34" height="34"><span class="t">DESCARGA GRATIS <em>//</em> PDF, POWERPOINT Y WORD</span><img src="/img/logo-rm.webp" alt="" width="34" height="34"><a class="cta" href="#recursos">VER RECURSOS</a></div><div class="grp" aria-hidden="true"><span class="t">CURSOS BÍBLICOS <em>//</em> ESTUDIOS POR LECCIONES</span><img src="/img/logo-rm.webp" alt="" width="34" height="34"><span class="t">PRESENTACIONES PPT <em>//</em> LISTAS PARA PROYECTAR</span><img src="/img/logo-rm.webp" alt="" width="34" height="34"><span class="t">MATERIAL DE APOYO <em>//</em> GUÍAS, FOLLETOS Y PLANTILLAS</span><img src="/img/logo-rm.webp" alt="" width="34" height="34"><span class="t">DESCARGA GRATIS <em>//</em> PDF, POWERPOINT Y WORD</span><img src="/img/logo-rm.webp" alt="" width="34" height="34"><a class="cta" href="#recursos">VER RECURSOS</a></div></div></div>
+</section>
+
+<section class="mundo" id="mision-mundial" aria-labelledby="mundo-t">
+<style>
+.mundo{position:relative;overflow:hidden;background:#0c1a33;color:#eef1f7;padding:96px 28px 76px;font-family:Outfit,system-ui,sans-serif}
+.mundo:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 25%,rgba(31,61,122,.45),transparent 60%);pointer-events:none}
+.mundo .in{position:relative;max-width:1200px;margin:0 auto}
+.mundo .head{text-align:center;max-width:760px;margin:0 auto}
+.mundo .eyebrow{font-size:13px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#d8b44a}
+.mundo h2{margin:14px 0 0;font-size:clamp(34px,5.2vw,62px);font-weight:600;letter-spacing:-1px;line-height:1.05;color:#fff}
+.mundo h2 em{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-style:italic;color:#f0d68a}
+.mundo .sub{margin:14px 0 0;font-size:18px;font-weight:300;line-height:1.55;color:#c3cbdc}
+.mundo .map{position:relative;margin-top:40px;width:100%;aspect-ratio:2000/667;border-radius:22px;overflow:hidden;background:#0d1d3a url(/img/mapa-mundial.webp) center/100% 100% no-repeat;box-shadow:0 40px 80px rgba(0,0,0,.4)}
+.mundo .map:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,18,40,.55),rgba(8,18,40,.4) 50%,rgba(8,18,40,.7));pointer-events:none}
+.mundo .map svg{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.mundo .arc{fill:none;stroke:#f0d68a;stroke-width:2.2;stroke-dasharray:6 8;opacity:.75;animation:mundo-dash 26s linear infinite}
+@keyframes mundo-dash{to{stroke-dashoffset:-600}}
+.mundo .dot{fill:#ffd66b;filter:drop-shadow(0 0 6px rgba(255,210,110,.95))}
+.mundo .halo{fill:#f0d68a;opacity:.25;transform-box:fill-box;transform-origin:center;animation:mundo-halo 3.2s ease-out infinite}
+@keyframes mundo-halo{0%{transform:scale(.6);opacity:.5}100%{transform:scale(2.4);opacity:0}}
+.mundo .travel{fill:#fff;filter:drop-shadow(0 0 4px #ffd77a)}
+.mundo .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:700px;margin:26px auto 0}
+.mundo .card{display:flex;align-items:center;gap:16px;padding:18px 22px;border-radius:16px;border:1px solid rgba(216,180,74,.28);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02))}
+.mundo .card .ic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(216,180,74,.12);color:#d8b44a}
+.mundo .card .n{font-size:clamp(30px,3.6vw,40px);font-weight:600;letter-spacing:-1px;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.mundo .card .t{margin-top:5px;font-size:15px;color:#c3cbdc}
+.mundo .live{display:flex;justify-content:center;align-items:center;gap:9px;margin-top:18px;font-size:13.5px;color:#a8e0bb}
+.mundo .live i{width:8px;height:8px;border-radius:50%;background:#3ccf6e;animation:mundo-pl 2s infinite}
+@keyframes mundo-pl{0%{box-shadow:0 0 0 0 rgba(60,207,110,.6)}70%{box-shadow:0 0 0 9px rgba(60,207,110,0)}100%{box-shadow:0 0 0 0 rgba(60,207,110,0)}}
+.mundo .fl{margin-top:52px;text-align:center}
+.mundo .ftitle{font-size:19px;font-weight:500;color:#fff}
+.mundo .flags-v{margin-top:6px;padding-top:52px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mundo .flags{display:flex;width:max-content;gap:14px;padding:0 7px 6px;animation:mundo-flags var(--dur,40s) linear infinite}
+.mundo .flags-v:hover .flags,.mundo .flags-v:focus-within .flags{animation-play-state:paused}
+@keyframes mundo-flags{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.mundo .flags{animation-duration:160s}}
+.mundo .flag{position:relative;width:46px;height:34px;border:0;padding:0;background:none;cursor:pointer;transition:transform .2s}
+.mundo .flag img{width:100%;height:100%;object-fit:cover;border-radius:7px;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 6px 14px rgba(0,0,0,.35)}
+.mundo .flag:hover,.mundo .flag:focus-visible{transform:translateY(-3px);outline:none}
+.mundo .flag .tip{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(4px);white-space:nowrap;background:#fff;color:#0d1830;font-size:13px;font-weight:500;padding:7px 11px;border-radius:9px;box-shadow:0 10px 24px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:.18s;z-index:5}
+.mundo .flag .tip b{color:#1f3d7a}
+.mundo .flag .tip:after{content:"";position:absolute;top:100%;left:50%;margin-left:-6px;border:6px solid transparent;border-top-color:#fff}
+.mundo .flag:hover .tip,.mundo .flag:focus-visible .tip,.mundo .flag.on .tip{opacity:1;transform:translateX(-50%)}
+.mundo .share{margin-top:56px;padding:32px 30px;border-radius:20px;background:linear-gradient(120deg,#13254a,#1f3d7a);border:1px solid rgba(216,180,74,.3);display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:center}
+.mundo .share h3{margin:0;font-size:clamp(22px,3vw,30px);font-weight:600;color:#fff;letter-spacing:-.4px}
+.mundo .share p{margin:10px 0 0;font-size:16px;line-height:1.6;color:#c3cbdc;font-weight:300}
+.mundo .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mundo .btns a,.mundo .btns button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 16px;border-radius:12px;border:0;font:600 16px Outfit,sans-serif;cursor:pointer;text-decoration:none;color:#fff;transition:transform .15s,filter .15s}
+.mundo .btns a:hover,.mundo .btns button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.mundo .b-wa{background:#25d366;color:#06301a!important}.mundo .b-cp{background:#f6f5f0;color:#0d1830!important}.mundo .b-fb{background:#1877f2}.mundo .b-ig{background:linear-gradient(45deg,#f58529,#dd2a7b 55%,#8134af)}
+.mundo .verse{margin-top:44px;text-align:center;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:21px;color:#e3c76e}
+.mundo .verse small{display:block;margin-top:6px;font-family:Outfit,sans-serif;font-style:normal;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:#8a96b3}
+.mundo-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#0d1830;color:#fff;border:1px solid #d8b44a;padding:12px 18px;border-radius:12px;font:400 14px Outfit,sans-serif;opacity:0;transition:.25s;z-index:999;pointer-events:none;max-width:90vw;text-align:center}
+.mundo-toast.on{opacity:1;transform:translateX(-50%)}
+@media (max-width:860px){.mundo .share{grid-template-columns:1fr}}
+@media (max-width:640px){.mundo{padding:72px 18px 56px}.mundo .map{border-radius:14px;margin-top:30px}.mundo .cards{grid-template-columns:1fr;max-width:360px}.mundo .flag{width:40px;height:30px}.mundo .share{grid-template-columns:1fr;text-align:center}.mundo .btns{grid-template-columns:1fr}.mundo .verse{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.mundo .arc,.mundo .halo,.mundo .live i{animation:none}.mundo .travel{display:none}}
+</style>
+<style id="mundo-blanco">
+html body .mundo{background:#ffffff;color:#2e3445}
+html body .mundo:before{background:radial-gradient(ellipse at 50% 20%,rgba(43,76,155,.07),transparent 60%)}
+html body .mundo .eyebrow{color:#a07a1c}
+html body .mundo h2{color:#0d1830}
+html body .mundo h2 em{color:#b08a26}
+html body .mundo .sub{color:#4a556b}
+html body .mundo .map{box-shadow:0 30px 60px rgba(13,24,48,.22)}
+html body .mundo .card{background:#274155;border:1px solid #274155;box-shadow:0 14px 30px rgba(39,65,85,.25)}
+html body .mundo .card .ic{background:rgba(232,199,102,.16);color:#e8c766}
+html body .mundo .card .n{color:#ffffff}
+html body .mundo .card .t{color:#d3dce6}
+html body .mundo .live{color:#1d7f45}
+html body .mundo .ftitle{color:#0d1830}
+html body .mundo .flag img{box-shadow:0 0 0 1px rgba(13,24,48,.12),0 6px 14px rgba(13,24,48,.2)}
+html body .mundo .flag .tip{background:#0d1830;color:#ffffff}
+html body .mundo .flag .tip b{color:#e8c766}
+html body .mundo .flag .tip:after{border-top-color:#0d1830}
+html body .mundo .verse{color:#a07a1c}
+html body .mundo .verse small{color:#6b7590}
+</style>
+
+<div class="in">
+<div class="head"><div class="eyebrow">Unidos por un mismo propósito</div><h2 id="mundo-t">Una misión que <em>trasciende fronteras</em></h2><p class="sub">Juntos llevamos el mensaje de esperanza a cada rincón del mundo.</p></div>
+<div class="map" data-map role="img" aria-label="Mapa mundial con los países desde donde se visita la plataforma"></div>
+<div class="cards">
+<div class="card"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div><div><div class="n" data-k="total">0</div><div class="t">Usuarios de la plataforma</div></div></div>
+<div class="card"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg></div><div><div class="n" data-k="paises">0</div><div class="t">Países que ya usan la plataforma</div></div></div>
+</div>
+<div class="live"><i></i>Estadísticas actualizadas automáticamente</div>
+<div class="fl"><div class="ftitle">Nuestra comunidad misionera en el mundo</div><div class="flags-v"><div class="flags" data-flags></div></div></div>
+<div class="share"><div>
+<h3>¡Tú también eres parte de esta misión!</h3>
+<p>Comparte esta plataforma con tus amigos, familiares y hermanos de iglesia. Un pequeño gesto puede llevar el mensaje de esperanza a muchas vidas.</p></div>
+<div class="btns">
+<a class="b-wa" data-wa target="_blank" rel="noopener" href="https://wa.me/"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2z"/></svg>WhatsApp</a>
+<a class="b-fb" data-fb target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 10-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0022 12z"/></svg>Facebook</a>
+<button type="button" class="b-ig" data-ig><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</button>
+<button type="button" class="b-cp" data-cp><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Copiar enlace</button>
+</div>
+</div>
+
+</div>
+<div class="mundo-toast" id="mundo-toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+var GEO=[["nz","Nueva Zelanda",1755,575],["us","Estados Unidos",500,245],["co","Colombia",585,380],["ve","Venezuela",620,360],["pe","Perú",575,432],["es","España",925,235],["mx","México",465,297],["gb","Reino Unido",925,180],["fr","Francia",950,212],["ar","Argentina",615,545],["kr","Corea del Sur",1530,250],["ro","Rumanía",1045,213],["de","Alemania",985,190],["cu","Cuba",585,308],["pl","Polonia",1020,183],["ni","Nicaragua",540,345],["nl","Países Bajos",965,183],["bz","Belice",515,325],["ca","Canadá",520,165],["ec","Ecuador",560,400],["cl","Chile",610,539],["bo","Bolivia",638,466],["py","Paraguay",667,496],["uy","Uruguay",678,537],["br","Brasil",705,447],["gy","Guyana",664,375],["sr","Surinam",678,379],["pa","Panamá",567,360],["cr","Costa Rica",548,354],["hn","Honduras",536,334],["sv","El Salvador",526,339],["gt","Guatemala",519,331],["do","República Dominicana",612,318],["ht","Haití",602,317],["pr","Puerto Rico",629,320],["jm","Jamaica",579,321],["tt","Trinidad y Tobago",653,352],["pt","Portugal",899,234],["it","Italia",994,221],["ch","Suiza",974,206],["at","Austria",1003,203],["be","Bélgica",958,191],["ie","Irlanda",899,181],["dk","Dinamarca",980,170],["se","Suecia",1006,147],["no","Noruega",978,151],["fi","Finlandia",1057,143],["cz","Chequia",1008,194],["hu","Hungría",1027,205],["gr","Grecia",1038,236],["bg","Bulgaria",1053,222],["rs","Serbia",1034,217],["ua","Ucrania",1084,197],["md","Moldavia",1068,204],["ru","Rusia",1144,162],["tr","Turquía",1098,236],["ng","Nigeria",973,358],["gh","Ghana",932,363],["ke","Kenia",1112,394],["za","Sudáfrica",1052,520],["eg","Egipto",1079,285],["et","Etiopía",1117,358],["tz","Tanzania",1098,421],["ug","Uganda",1086,390],["cd","RD del Congo",1043,408],["ao","Angola",1017,447],["mz","Mozambique",1098,472],["zw","Zimbabue",1074,477],["zm","Zambia",1065,455],["mw","Malaui",1095,452],["cm","Camerún",994,372],["ci","Costa de Marfil",911,364],["sn","Senegal",869,335],["rw","Ruanda",1075,404],["mg","Madagascar",1153,477],["ma","Marruecos",904,265],["in","India",1302,305],["pk","Pakistán",1255,272],["bd","Bangladés",1354,298],["lk","Sri Lanka",1309,363],["np","Nepal",1325,280],["cn","China",1413,252],["jp","Japón",1577,246],["ph","Filipinas",1500,344],["id","Indonesia",1482,404],["my","Malasia",1408,379],["th","Tailandia",1403,333],["vn","Vietnam",1435,329],["kh","Camboya",1422,344],["mm","Myanmar",1380,313],["sg","Singapur",1416,390],["tw","Taiwán",1496,298],["hk","Hong Kong",1464,304],["mn","Mongolia",1413,206],["kz","Kazajistán",1251,201],["il","Israel",1098,267],["jo","Jordania",1105,268],["lb","Líbano",1102,257],["ae","Emiratos Árabes Unidos",1186,297],["sa","Arabia Saudita",1144,297],["ir","Irán",1181,264],["iq","Irak",1140,260],["au","Australia",1556,503],["pg","Papúa Nueva Guinea",1607,422],["fj","Fiyi",1759,472],["ws","Samoa",141,454],["to","Tonga",127,486]];
+var FALLBACK={"actualizado":"2026-12-05T07:50:00+13:00","fuente":"Hostinger Analytics · solicitudes por país","total":1949,"paises":[["us",477],["nz",472],["co",289],["ve",158],["mx",124],["pe",66],["ca",50],["cl",48],["ec",33],["de",27],["ar",26],["fr",25],["ni",24],["es",22],["py",21],["gb",20],["br",20],["nl",17],["pt",17],["kr",15],["ro",11],["cu",7],["pl",6],["bo",5],["bz",3]]};
+var URL_OF="https://recursosmisioneros.org/";
+var MSG="¡Hola! 🙌 Quiero compartir contigo Recursos Misioneros, una plataforma con material misionero gratuito y de gran bendición para tu vida y tu ministerio: cursos bíblicos, presentaciones en PowerPoint listas para usar y herramientas para llevar esperanza a muchas personas. ✨ Entra aquí 👉";
+var S=document.getElementById('mision-mundial');var G={};GEO.forEach(function(g){G[g[0]]=g});
+var fmt=function(n){return n.toLocaleString('es-CO')};
+S.querySelector('[data-wa]').href="https://api.whatsapp.com/send?text="+encodeURIComponent(MSG+" "+URL_OF);
+S.querySelector('[data-fb]').href="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(URL_OF);
+function edges(P){var n=P.length,inT=[0],E=[];if(n<2)return E;function d(a,b){return Math.hypot(P[a][0]-P[b][0],P[a][1]-P[b][1])}
+ while(inT.length<n){var best=null;inT.forEach(function(i){for(var j=0;j<n;j++)if(inT.indexOf(j)<0){var v=d(i,j);if(!best||v<best[2])best=[i,j,v]}});inT.push(best[1]);E.push([best[0],best[1]])}
+ [0,1].forEach(function(h){[2,5,10,7].forEach(function(j){if(j<n&&h<n&&j!==h&&!E.some(function(e){return(e[0]==h&&e[1]==j)||(e[1]==h&&e[0]==j)}))E.push([h,j])})});return E}
+function render(data){
+ var C=data.paises.filter(function(p){return G[p[0]]&&p[1]>0}).sort(function(a,b){return b[1]-a[1]}).map(function(p){var g=G[p[0]];return {c:p[0],n:g[1],v:p[1],x:g[2],y:g[3]}});
+ var total=data.total>0?data.total:C.reduce(function(s,c){return s+c.v},0);
+ var P=C.map(function(c){return [c.x,c.y]}),E=edges(P),s='<svg viewBox="0 0 2000 667" preserveAspectRatio="none" aria-hidden="true">';
+ E.forEach(function(e,k){var A=C[e[0]],B=C[e[1]],mx=(A.x+B.x)/2,my=(A.y+B.y)/2,len=Math.hypot(A.x-B.x,A.y-B.y),cy=my-Math.min(220,len*.35);
+  s+='<path class="arc" id="mundo-e'+k+'" d="M'+A.x+','+A.y+' Q'+mx+','+cy+' '+B.x+','+B.y+'" style="animation-delay:'+(-k*1.3)+'s"/>';
+  if(k%2==0)s+='<circle class="travel" r="3.2"><animateMotion dur="'+(5+k%5)+'s" repeatCount="indefinite" begin="'+(k*.7)+'s"><mpath href="#mundo-e'+k+'"/></animateMotion></circle>'});
+ C.forEach(function(c,i){var r=Math.max(5,Math.min(11,4+Math.sqrt(c.v)*.4));s+='<circle class="halo" cx="'+c.x+'" cy="'+c.y+'" r="'+(r*1.6)+'" style="animation-delay:'+(i*.3)+'s"/><circle class="dot" cx="'+c.x+'" cy="'+c.y+'" r="'+r+'"/>'});
+ S.querySelector('[data-map]').innerHTML=s+'</svg>';
+ var FL=S.querySelector('[data-flags]');FL.style.setProperty('--dur',Math.max(30,C.length*2.6)+'s');FL.innerHTML=[0,1].map(function(k){return C.map(function(c){return '<button class="flag" type="button"'+(k?' tabindex="-1" aria-hidden="true"':'')+' aria-label="'+c.n+'"><img src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/'+c.c+'.svg" alt="" loading="lazy" width="46" height="34"><span class="tip">'+c.n+'</span></button>'}).join('')}).join('');
+ var nT=S.querySelector('[data-k=total]'),nP=S.querySelector('[data-k=paises]');nT.dataset.to=total;nP.dataset.to=C.length;
+ if(S._seen){nT.textContent=fmt(total);nP.textContent=fmt(C.length)}
+}
+render(FALLBACK);
+fetch('/data/estadisticas.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.paises&&d.paises.length)render(d)}).catch(function(){});
+S.querySelector('[data-flags]').addEventListener('click',function(e){var f=e.target.closest('.flag');S.querySelectorAll('.flag.on').forEach(function(x){if(x!==f)x.classList.remove('on')});if(f)f.classList.toggle('on')});
+var T=document.getElementById('mundo-toast');function toast(m){T.textContent=m;T.classList.add('on');clearTimeout(T._h);T._h=setTimeout(function(){T.classList.remove('on')},2800)}
+function copy(txt){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(txt).then(function(){return true},function(){return legacy(txt)});return Promise.resolve(legacy(txt))}
+function legacy(txt){var a=document.createElement('textarea');a.value=txt;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();return ok}
+S.querySelector('[data-fb]').addEventListener('click',function(){copy(MSG+' '+URL_OF).then(function(ok){if(ok)toast('Mensaje copiado ✔ En Facebook, pégalo donde dice «¿Qué estás pensando?» (mantén pulsado y Pegar, o Ctrl/Cmd+V).')})});
+S.querySelector('[data-wa]').addEventListener('click',function(e){var full=MSG+' '+URL_OF,q=encodeURIComponent(full);copy(full);if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){e.preventDefault();var t0=Date.now();window.location.href='whatsapp://send?text='+q;setTimeout(function(){if(!document.hidden&&Date.now()-t0<2500)window.location.href='https://api.whatsapp.com/send?text='+q},1500)}});
+S.querySelector('[data-cp]').addEventListener('click',function(){copy(URL_OF).then(function(ok){toast(ok?'¡Enlace copiado! Compártelo con quien quieras.':'Copia este enlace: '+URL_OF)})});
+var IGF=null;fetch('/img/compartir.jpg').then(function(r){return r.blob()}).then(function(b){IGF=new File([b],'recursos-misioneros.jpg',{type:'image/jpeg'})}).catch(function(){});
+S.querySelector('[data-ig]').addEventListener('click',function(){var full=MSG+' '+URL_OF;copy(full);var d=IGF?{files:[IGF],text:full}:null;if(navigator.share&&d&&navigator.canShare&&navigator.canShare(d)){navigator.share(d).catch(function(){})}else if(navigator.share&&/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)){navigator.share({title:'Recursos Misioneros',text:MSG,url:URL_OF}).catch(function(){})}else{toast('Mensaje copiado ✔ Pégalo en tu historia o mensaje directo de Instagram.')}});
+function count(el){var to=+el.dataset.to||0,t0=performance.now(),D=1800;(function f(t){var p=Math.min(1,(t-t0)/D);el.textContent=fmt(Math.round(to*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(f)})(t0)}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){io.disconnect();S._seen=1;S.querySelectorAll('[data-k]').forEach(count)}})},{threshold:.3});io.observe(S.querySelector('.cards'))}else{S._seen=1;S.querySelectorAll('[data-k]').forEach(function(el){el.textContent=fmt(+el.dataset.to)})}
+})();
+</script>
+</section>
+
+<section class="rmv" aria-label="Versículo">
+<style>
+.rmv{padding:120px 28px;text-align:center;color:#fff;font-family:Montserrat,Outfit,system-ui,sans-serif;background-image:linear-gradient(rgba(13,24,48,.62),rgba(13,24,48,.66)),url(/img/verso-marcos.webp);background-size:cover;background-position:center 45%}
+.rmv blockquote{margin:0 auto;max-width:960px}
+.rmv p{margin:0;font-size:clamp(28px,4.2vw,46px);font-weight:800;line-height:1.25}
+.rmv cite{display:block;margin-top:14px;font-style:normal;font-family:'Covered By Your Grace',cursive;font-size:clamp(24px,3vw,32px);color:#e8c766}
+@media (max-width:640px){.rmv{padding:80px 22px}}
+</style>
+<blockquote><p>«Id por todo el mundo y predicad el evangelio a toda criatura»</p><cite>Marcos 16:15</cite></blockquote>
+</section>
+
+<section id="recursos" class="rmc2">
+<style>
+.rmc2{background:#f7f5ef;padding:88px 28px 96px;font-family:Montserrat,Outfit,system-ui,sans-serif}
+.rmc2 .hd{text-align:center;margin:0 auto 44px}
+.rmc2 .kick{margin:0;font-family:'Covered By Your Grace',cursive;font-size:30px;color:#a8821f}
+.rmc2 h2{margin:4px 0 0;font-size:clamp(32px,4.6vw,46px);font-weight:800;color:#0d1830;letter-spacing:-.5px}
+.rmc2 h2 i{font-family:'Instrument Serif',Georgia,serif;font-weight:400}
+.rmc2 .g{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.rmc2 .c{position:relative;display:block;height:430px;border-radius:26px;overflow:hidden;text-decoration:none;color:#fff;box-shadow:0 18px 40px rgba(13,24,48,.16);transition:transform .3s,box-shadow .3s}
+.rmc2 .c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.rmc2 .c .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,24,48,0) 32%,rgba(13,24,48,.93) 100%)}
+.rmc2 .c:hover{transform:translateY(-8px);box-shadow:0 28px 54px rgba(13,24,48,.26)}
+.rmc2 .c:hover img{transform:scale(1.06)}
+.rmc2 .tx{position:absolute;left:28px;right:28px;bottom:28px;display:flex;flex-direction:column;align-items:flex-start}
+.rmc2 .n{font-size:13px;font-weight:700;letter-spacing:.14em;color:#e8c766}
+.rmc2 .h{margin-top:6px;font-size:26px;font-weight:800;line-height:1.15}
+.rmc2 .d{margin:8px 0 18px;font-size:14px;line-height:1.6;color:#dfe4ee}
+.rmc2 .bt{background:#e8c766;color:#0d1830;font-size:11px;font-weight:800;letter-spacing:.14em;padding:13px 24px;border-radius:999px;text-transform:uppercase;transition:background .2s,transform .2s}
+.rmc2 .c:hover .bt{background:#f3d77e;transform:translateX(3px)}
+@media (max-width:900px){.rmc2 .g{grid-template-columns:1fr;max-width:480px}.rmc2 .c{height:380px}}
+@media (prefers-reduced-motion:reduce){.rmc2 .c,.rmc2 .c img{transition:none}}
+</style>
+<div class="hd"><p class="kick">Descarga nuestro contenido</p><h2>Recursos para la <i>misión</i></h2></div>
+<div class="g">
+<a class="c" href="cursos.html"><img src="img/gal-cursos.webp" alt="Persona estudiando la Biblia y señalando un versículo" loading="lazy"><span class="sh" aria-hidden="true"></span><span class="tx"><span class="n">01</span><span class="h">Cursos bíblicos</span><span class="d">Estudios por lecciones para formar discípulos.</span><span class="bt">Ver cursos</span></span></a>
+<a class="c" href="presentaciones.html"><img src="img/gal-biblia.webp" alt="Biblia abierta que irradia luz" loading="lazy"><span class="sh" aria-hidden="true"></span><span class="tx"><span class="n">02</span><span class="h">Presentaciones PPT</span><span class="d">Diapositivas listas para predicar y proyectar.</span><span class="bt">Ver presentaciones</span></span></a>
+<a class="c" href="#"><img src="img/sec-ppt.webp" alt="Biblia abierta sobre una mesa junto a la ventana" loading="lazy"><span class="sh" aria-hidden="true"></span><span class="tx"><span class="n">03</span><span class="h">Material de apoyo</span><span class="d">Guías, folletos y plantillas para cada día.</span><span class="bt">Ver material</span></span></a>
+</div>
+</section>
+
+<section class="lph2" aria-labelledby="lph2-t">
+<style>
+.lph2{position:relative;overflow:hidden;color:#fff;padding:96px 0 90px;font-family:Montserrat,Outfit,system-ui,sans-serif;background-image:linear-gradient(rgba(10,19,40,.93),rgba(10,19,40,.95)),url(/img/sec-ppt.webp);background-size:cover;background-position:center}
+.lph2 .hd{max-width:860px;margin:0 auto;padding:0 28px;text-align:center}
+.lph2 .kick{margin:0;font-family:'Covered By Your Grace',cursive;font-size:32px;color:#e8c766}
+.lph2 h2{margin:4px 0 16px;font-size:clamp(34px,5.6vw,58px);font-weight:800;letter-spacing:.05em;line-height:1.05;color:#fff}
+.lph2 .txt{margin:0 auto;max-width:700px;font-size:17px;line-height:1.75;color:#c7cfe0}
+.lph2 .vp{position:relative;margin-top:46px;overflow:hidden}
+.lph2 .vp:before,.lph2 .vp:after{content:"";position:absolute;top:0;bottom:0;width:7%;z-index:2;pointer-events:none}
+.lph2 .vp:before{left:0;background:linear-gradient(90deg,#0b1428,rgba(11,20,40,0))}
+.lph2 .vp:after{right:0;background:linear-gradient(270deg,#0b1428,rgba(11,20,40,0))}
+.lph2 .tr{display:flex;width:max-content}
+.lph2 .grp{display:flex;gap:18px;padding:6px 9px 14px;flex-shrink:0}
+.lph2 .sl{flex:0 0 400px;background:#13223f;border:1px solid #24375e;border-radius:18px;overflow:hidden;text-decoration:none;color:#fff;transition:transform .25s,border-color .25s}
+.lph2 .sl:hover{transform:translateY(-6px);border-color:#c9a23a}
+.lph2 .sl img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.lph2 .bd{display:block;padding:16px 18px 18px}
+.lph2 .bd b{display:block;font-size:17px;font-weight:700;color:#fff;font-family:Inter,Outfit,sans-serif}
+.lph2 .bd small{display:block;margin-top:5px;font-size:13px;color:#9fb0cf;font-family:Inter,Outfit,sans-serif}
+@-webkit-keyframes lph2-g{from{-webkit-transform:translate3d(0,0,0)}to{-webkit-transform:translate3d(-100%,0,0)}}
+@keyframes lph2-g{from{transform:translate3d(0,0,0)}to{transform:translate3d(-100%,0,0)}}
+.lph2 .cta{text-align:center;margin-top:44px}
+.lph2 .cta a{display:inline-block;background:#e8c766;color:#0d1830;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.14em;padding:17px 36px;border-radius:999px;transition:transform .2s,background .2s}
+.lph2 .cta a:hover{background:#f3d77e;transform:translateY(-2px)}
+@media (max-width:640px){.lph2{padding:72px 0 64px}.lph2 .sl{flex-basis:300px}.lph2 .txt{font-size:16px}}
+@media (prefers-reduced-motion:reduce){.lph2 .grp{animation-duration:240s}}
+</style>
+<div class="hd">
+<p class="kick">Semana de Oración 2026</p>
+<h2 id="lph2-t">LOS PROFETAS HABLAN</h2>
+<p class="txt">7 Presentaciones editables en PowerPoint, análisis de cada conferencia y el libro de lecturas completo, listos para descargar totalmente gratis.</p>
+</div>
+<div class="vp"><div class="tr"><div class="grp"><a class="sl" href="/losprofetashablan/#lecturas"><img src="/losprofetashablan/img/portada-1.webp" decoding="async" alt="Portada de la lectura 1: El Conflicto de los Siglos"><span class="bd"><b>Lectura 1 — El Conflicto de los Siglos</b><small>Viernes 4 de diciembre · E. G. W.</small></span></a><a class="sl" href="/losprofetashablan/#lecturas"><img src="/losprofetashablan/img/portada-2.webp" decoding="async" alt="Portada de la lectura 2: Elías, el tisbita"><span class="bd"><b>Lectura 2 — Elías, el tisbita</b><small>Sábado 5 de diciembre · B. Madisha, Sudáfrica</small></span></a><a class="sl" href="/losprofetashablan/#lecturas"><img src="/losprofetashablan/img/portada-3.webp" decoding="async" alt="Portada de la lectura 3: Eliseo, receptor del Espíritu Santo"><span class="bd"><b>Lectura 3 — Eliseo, receptor del Espíritu Santo</b><small>Domingo 6 de diciembre · R. De La Paz, Filipinas</small></span></a><a class="sl" href="/losprofetashablan/#lecturas"><img src="/losprofetashablan/img/portada-4.webp" decoding="async" alt="Portada de la lectura 4: Dios habla en tiempos de crisis"><span class="bd"><b>Lectura 4 — Dios habla en tiempos de crisis</b><small>Martes 8 de diciembre · D. Monterroso, Guatemala</small></span></a><a class="sl" href="/losprofetashablan/#lecturas"><img src="/losprofetashablan/img/portada-5.webp" decoding="async" alt="Portada de la lectura 5: Un corazón y un espíritu nuevos"><span class="bd"><b>Lectura 5 — Un corazón y un espíritu nuevos</b><small>Miércoles 9 de diciembre · W. Kang, Corea del Sur</small></span></a><a class="sl" href="/losprofetashablan/#lecturas"><img src="/losprofetashablan/img/portada-6.webp" decoding="async" alt="Portada de la lectura 6: Los mensajes de Dios en el libro de Daniel"><span class="bd"><b>Lectura 6 — Los mensajes de Dios en el libro de Daniel</b><small>Viernes 11 de diciembre · D. Serban, Rumania / Alemania</small></span></a><a class="sl" href="/losprofetashablan/#lecturas"><img src="/losprofetashablan/img/portada-7.webp" decoding="async" alt="Portada de la lectura 7: Juan el Bautista"><span class="bd"><b>Lectura 7 — Juan el Bautista</b><small>Sábado 12 de diciembre · T. Petkov, Bulgaria / EE. UU.</small></span></a></div><div class="grp" aria-hidden="true"><a class="sl" href="/losprofetashablan/#lecturas" tabindex="-1"><img src="/losprofetashablan/img/portada-1.webp" decoding="async" alt=""><span class="bd"><b>Lectura 1 — El Conflicto de los Siglos</b><small>Viernes 4 de diciembre · E. G. W.</small></span></a><a class="sl" href="/losprofetashablan/#lecturas" tabindex="-1"><img src="/losprofetashablan/img/portada-2.webp" decoding="async" alt=""><span class="bd"><b>Lectura 2 — Elías, el tisbita</b><small>Sábado 5 de diciembre · B. Madisha, Sudáfrica</small></span></a><a class="sl" href="/losprofetashablan/#lecturas" tabindex="-1"><img src="/losprofetashablan/img/portada-3.webp" decoding="async" alt=""><span class="bd"><b>Lectura 3 — Eliseo, receptor del Espíritu Santo</b><small>Domingo 6 de diciembre · R. De La Paz, Filipinas</small></span></a><a class="sl" href="/losprofetashablan/#lecturas" tabindex="-1"><img src="/losprofetashablan/img/portada-4.webp" decoding="async" alt=""><span class="bd"><b>Lectura 4 — Dios habla en tiempos de crisis</b><small>Martes 8 de diciembre · D. Monterroso, Guatemala</small></span></a><a class="sl" href="/losprofetashablan/#lecturas" tabindex="-1"><img src="/losprofetashablan/img/portada-5.webp" decoding="async" alt=""><span class="bd"><b>Lectura 5 — Un corazón y un espíritu nuevos</b><small>Miércoles 9 de diciembre · W. Kang, Corea del Sur</small></span></a><a class="sl" href="/losprofetashablan/#lecturas" tabindex="-1"><img src="/losprofetashablan/img/portada-6.webp" decoding="async" alt=""><span class="bd"><b>Lectura 6 — Los mensajes de Dios en el libro de Daniel</b><small>Viernes 11 de diciembre · D. Serban, Rumania / Alemania</small></span></a><a class="sl" href="/losprofetashablan/#lecturas" tabindex="-1"><img src="/losprofetashablan/img/portada-7.webp" decoding="async" alt=""><span class="bd"><b>Lectura 7 — Juan el Bautista</b><small>Sábado 12 de diciembre · T. Petkov, Bulgaria / EE. UU.</small></span></a></div></div></div>
+<div class="cta"><a href="/losprofetashablan/#lecturas">DESCARGAR LAS LECTURAS</a></div>
+<script>
+(function(){
+  var vp=document.querySelector('.lph2 .vp'); if(!vp) return;
+  var gs=vp.querySelectorAll('.grp'), g=gs[0]; if(!g) return;
+  for(var i=1;i<gs.length;i++){ while(gs[i].firstElementChild){ var c=gs[i].firstElementChild; c.setAttribute('aria-hidden','true'); c.setAttribute('tabindex','-1'); g.appendChild(c); } gs[i].parentNode.removeChild(gs[i]); }
+  var x=0, last=0, paused=false, gap=18;
+  var speed=(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)?12:42;
+  vp.addEventListener('mouseenter',function(){paused=true}); vp.addEventListener('mouseleave',function(){paused=false});
+  vp.addEventListener('focusin',function(){paused=true}); vp.addEventListener('focusout',function(){paused=false});
+  function step(t){
+    var dt=last?Math.min((t-last)/1000,0.5):0; last=t;
+    if(!paused) x-=speed*dt;
+    var f=g.firstElementChild, w=f?f.getBoundingClientRect().width+gap:0;
+    while(f && w>0 && -x>=w){ g.appendChild(f); x+=w; f=g.firstElementChild; w=f.getBoundingClientRect().width+gap; }
+    g.style.transform='translate3d('+x.toFixed(2)+'px,0,0)';
+    requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+})();
+</script>
+</section>
+
+<section class="rmcurso" aria-label="Curso bíblico El Camino a Cristo">
+<style>
+.rmcurso{background:#f5f2ea;color:#0d1830;font-family:Montserrat,Outfit,system-ui,sans-serif;padding:96px 28px}
+.rmcurso .in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:minmax(220px,380px) 1fr;gap:64px;align-items:center}
+.rmcurso .bk{display:block;text-align:center}
+.rmcurso .bk img{width:100%;max-width:340px;height:auto;filter:drop-shadow(0 26px 30px rgba(13,24,48,.28));animation:rmcurso-fl 6s ease-in-out infinite}
+@keyframes rmcurso-fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.rmcurso .kick{margin:0;font-family:'Covered By Your Grace',cursive;font-size:30px;color:#a07a1c}
+.rmcurso h2{margin:2px 0 18px;font-size:clamp(34px,4.6vw,52px);font-weight:800;line-height:1.08;color:#0d1830}
+.rmcurso p.tx{margin:0 0 30px;max-width:560px;font-size:17px;line-height:1.75;color:#3b4660}
+.rmcurso .bt{display:inline-block;background:#e8c766;color:#0d1830;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.14em;padding:17px 36px;border-radius:999px;transition:transform .2s,background .2s}
+.rmcurso .bt:hover{background:#f3d77e;transform:translateY(-2px)}
+@media (max-width:760px){.rmcurso{padding:72px 24px}.rmcurso .in{grid-template-columns:1fr;gap:34px;text-align:center}.rmcurso .bk img{max-width:250px}.rmcurso p.tx{margin-left:auto;margin-right:auto}}
+@media (prefers-reduced-motion:reduce){.rmcurso .bk img{animation:none}}
+</style>
+<div class="in">
+<a class="bk" href="cursos/el-camino-a-cristo.pdf" download><img src="/img/curso-camino-a-cristo.webp" width="520" height="844" alt="Portada del curso bíblico El Camino a Cristo" decoding="async"></a>
+<div>
+<p class="kick">Comparte con otros el nuevo</p>
+<h2>Curso Bíblico</h2>
+<p class="tx">Un curso completo para acompañar, paso a paso, a quienes buscan conocer a Jesús. Descárgalo gratis y compártelo con tu familia, tu iglesia y tus estudiantes de la Biblia.</p>
+<a class="bt" href="cursos/el-camino-a-cristo.pdf" download>DESCARGAR EL CURSO</a>
+</div>
+</div>
+</section>
+
+<section class="rmv" aria-label="Versículo" style="background-position:center 70%">
+<blockquote><p>«Id, y haced discípulos a todas las naciones»</p><cite>Mateo 28:19</cite></blockquote>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 88px 28px">
+<div style="display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin-bottom: 26px">
+<h2 style="margin: 0; font-size: 40px; font-weight: 500; letter-spacing: -1px">Recursos destacados</h2>
+<a href="cursos.html" style="font-weight: 500">Ver todos →</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px">
+<a href="cursos.html" style="text-decoration: none; background: #ffffff; border: 1px solid #e3e0d7; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column">
+<img src="img/cursos/descubriendo-al-salvador.jpg" alt="" style="width: 100%; height: 220px; object-fit: cover; object-position: top; display: block">
+<div style="padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 8px">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 500; background: #e1e7f3; color: #1f3d7a; padding: 4px 10px; border-radius: 999px">Curso bíblico</span>
+<span style="font-size: 19px; font-weight: 600">Descubriendo al Salvador</span>
+<span style="font-size: 14px; color: #5b6579; font-weight: 300">79 páginas · PDF · 23 MB</span>
+<span style="margin-top: 6px; align-self: flex-start; background: #1f3d7a; color: #ffffff; font-size: 13px; font-weight: 500; padding: 8px 14px; border-radius: 6px">Ver y descargar</span>
+</div>
+</a>
+<a href="cursos.html" style="text-decoration: none; background: #ffffff; border: 1px solid #e3e0d7; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column">
+<img src="img/cursos/riquezas-escondidas.jpg" alt="" style="width: 100%; height: 220px; object-fit: cover; object-position: top; display: block">
+<div style="padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 8px">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 500; background: #e1e7f3; color: #1f3d7a; padding: 4px 10px; border-radius: 999px">Curso bíblico</span>
+<span style="font-size: 19px; font-weight: 600">Riquezas Escondidas</span>
+<span style="font-size: 14px; color: #5b6579; font-weight: 300">124 páginas · PDF · 16 MB</span>
+<span style="margin-top: 6px; align-self: flex-start; background: #1f3d7a; color: #ffffff; font-size: 13px; font-weight: 500; padding: 8px 14px; border-radius: 6px">Ver y descargar</span>
+</div>
+</a>
+<a href="presentaciones.html" style="text-decoration: none; background: #ffffff; border: 1px solid #e3e0d7; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column">
+<img src="img/presentaciones/1-el-conflicto-de-los-siglos.jpg" alt="" style="width: 100%; height: 220px; object-fit: cover; object-position: top; display: block">
+<div style="padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 8px">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 500; background: #e1e7f3; color: #1f3d7a; padding: 4px 10px; border-radius: 999px">Presentación PPT</span>
+<span style="font-size: 19px; font-weight: 600">El Conflicto de los Siglos</span>
+<span style="font-size: 14px; color: #5b6579; font-weight: 300">PowerPoint editable</span>
+<span style="margin-top: 6px; align-self: flex-start; background: #1f3d7a; color: #ffffff; font-size: 13px; font-weight: 500; padding: 8px 14px; border-radius: 6px">Ver y descargar</span>
+</div>
+</a>
+</div>
+</section>
+
+
+
+<section style="background: #ebe8e1">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 28px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 300px"><h2 style="margin: 0; font-size: 40px; line-height: 1.05; font-weight: 500; letter-spacing: -1px">Preguntas frecuentes</h2><p style="margin: 12px 0 0; font-size: 16px; color: #4a556b; font-weight: 300">Lo que más nos preguntan.</p></div>
+<div style="flex: 2 1 520px">
+
+<details style="border-bottom: 1px solid #cfcbbf">
+<summary style="min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 17px; font-weight: 500">¿Los recursos son gratuitos?<span aria-hidden="true" style="color: #2b4c9b; font-size: 22px">+</span></summary>
+<p style="margin: 0 0 18px; font-size: 15px; line-height: 1.6; color: #4a556b; font-weight: 300">Sí. El material de esta página es gratuito para misioneros.</p>
+</details>
+
+<details style="border-bottom: 1px solid #cfcbbf">
+<summary style="min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 17px; font-weight: 500">¿En qué formatos puedo descargarlos?<span aria-hidden="true" style="color: #2b4c9b; font-size: 22px">+</span></summary>
+<p style="margin: 0 0 18px; font-size: 15px; line-height: 1.6; color: #4a556b; font-weight: 300">Según el recurso, en PDF, PowerPoint o Word.</p>
+</details>
+
+<details style="border-bottom: 1px solid #cfcbbf">
+<summary style="min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 17px; font-weight: 500">¿Puedo editar las presentaciones?<span aria-hidden="true" style="color: #2b4c9b; font-size: 22px">+</span></summary>
+<p style="margin: 0 0 18px; font-size: 15px; line-height: 1.6; color: #4a556b; font-weight: 300">Las presentaciones en PowerPoint se pueden abrir y adaptar en tu computador.</p>
+</details>
+
+<details style="border-bottom: 1px solid #cfcbbf">
+<summary style="min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 17px; font-weight: 500">¿Cómo puedo sugerir o enviar material?<span aria-hidden="true" style="color: #2b4c9b; font-size: 22px">+</span></summary>
+<p style="margin: 0 0 18px; font-size: 15px; line-height: 1.6; color: #4a556b; font-weight: 300">Escríbenos desde el formulario de contacto de esta página.</p>
+</details>
+
+</div>
+</div>
+</section>
+
+
+
+<section id="contacto" style="max-width: 1200px; margin: 0 auto; padding: 88px 28px">
+<div style="display: flex; flex-wrap: wrap; border-radius: 18px; overflow: hidden; background: #0d1830; color: #f2f1ea">
+<img src="img/estudio-biblia.webp" alt="Dos jóvenes estudian juntos la Biblia" loading="lazy" style="flex: 1 1 380px; min-width: 0; min-height: 360px; object-fit: cover">
+<form action="contacto.php" method="post" style="flex: 1 1 460px; min-width: 0; padding: 48px 44px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0 0 6px; font-size: 38px; font-weight: 500; letter-spacing: -1px">Contáctanos</h2>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #a9b4c8">Nombre<input type="text" name="nombre" required style="min-height: 46px; border-radius: 8px; border: 1px solid #24375e; background: #ffffff; color: #0d1830; padding: 0 12px; font: 400 15px Outfit, sans-serif"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #a9b4c8">Correo<input type="email" name="correo" required style="min-height: 46px; border-radius: 8px; border: 1px solid #24375e; background: #ffffff; color: #0d1830; padding: 0 12px; font: 400 15px Outfit, sans-serif"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #a9b4c8">Mensaje<textarea name="mensaje" rows="3" required style="border-radius: 8px; border: 1px solid #24375e; background: #ffffff; color: #0d1830; padding: 10px 12px; font: 400 15px Outfit, sans-serif; resize: none"></textarea></label>
+<button type="submit" style="align-self: flex-start; min-height: 48px; padding: 0 24px; border: 0; border-radius: 8px; background: #2b4c9b; color: #ffffff; font: 500 15px Outfit, sans-serif; cursor: pointer">Enviar mensaje</button>
+</form>
+</div>
+</section>
+
+<footer class="rmf">
+<style>
+.rmf{position:relative;background:radial-gradient(ellipse at 50% 100%,#1d3263 0%,#070d1c 70%);color:#c9d2e3;border-top:1px solid rgba(216,180,74,.45)}
+.rmf .vers{max-width:900px;margin:0 auto;padding:64px 24px 0;text-align:center}
+.rmf .vers q{display:block;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:30px;line-height:1.3;color:#f0d68a;quotes:"“" "”"}
+.rmf .vers small{display:inline-flex;align-items:center;gap:12px;margin-top:12px;font-size:14px;letter-spacing:.04em;color:#a9b4c8}
+.rmf .vers small:before,.rmf .vers small:after{content:"";width:26px;height:1px;background:#d8b44a}
+.rmf .cred{max-width:900px;margin:0 auto;padding:56px 24px 96px;display:flex;align-items:flex-start;justify-content:center;gap:48px;text-align:left}
+.rmf .autor{flex:none;width:260px;text-align:center}
+.rmf .autor img{display:block;width:200px;height:222px;object-fit:cover;margin:0 auto;border-radius:14px;border:1px solid rgba(216,180,74,.7);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.rmf .autor b{display:block;margin-top:18px;font-size:20px;color:#f0d68a;font-weight:700}
+.rmf .autor small{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px;font-size:15px;color:#c9d2e3;white-space:nowrap}
+.rmf .autor small:before,.rmf .autor small:after{content:"";flex:none;width:26px;height:1px;background:#d8b44a}
+.rmf .linea{flex:none;width:1px;height:222px;background:#d8b44a;opacity:.7}
+.rmf .txt{flex:1 1 340px;min-height:222px;display:flex;flex-direction:column;justify-content:center;font-size:17px;line-height:1.6}
+.rmf .txt p{margin:0 0 12px}
+.rmf .txt b{color:#f0d68a;font-weight:700}
+.rmf .txt .copy{margin:8px 0 0;font-size:15px;color:#8796b5}
+@media (max-width:760px){.rmf .vers q{font-size:24px}.rmf .cred{flex-direction:column;align-items:center;text-align:center;gap:26px;padding:44px 20px 80px}.rmf .linea{width:120px;height:1px}.rmf .txt{flex:none;min-height:0;font-size:16px}}
+</style>
+<div class="vers"><q>Id, y haced discípulos a todas las naciones.</q><small>Mateo 28:19, RVR 1909</small></div>
+<div class="cred">
+<div class="txt">
+<p>Una iniciativa de <b>Recursos Misioneros</b> | recursosmisioneros.org<br>Equipando a quienes han sido llamados a compartir el Evangelio.</p>
+<p>Diseño, elaboración y desarrollo web: <b>Pr. David Morales Vargas</b> - Pasante de Ingeniería de Sistemas</p>
+<p class="copy">© 2026 Recursos Misioneros. Todos los derechos reservados.</p>
+</div>
+</div>
+<style id="pie-compacto">
+html body footer.rmf .vers{padding-top:40px !important}
+html body footer.rmf .vers q{font-size:24px !important}
+html body footer.rmf .vers small{font-size:13px !important;margin-top:8px !important}
+html body footer.rmf .cred{padding:32px 24px 52px !important}
+@media (max-width:760px){html body footer.rmf .vers q{font-size:20px !important}html body footer.rmf .cred{padding:28px 20px 48px !important}}
+html body footer .cred{max-width:780px !important;gap:32px !important}
+html body footer .autor{width:230px !important}
+html body footer .autor b{white-space:nowrap !important}
+html body footer .autor img{width:140px !important;height:156px !important;border-radius:12px !important;box-shadow:0 18px 36px rgba(0,0,0,.45) !important}
+html body footer .autor b{margin-top:12px !important;font-size:17px !important}
+html body footer .autor small{margin-top:4px !important;font-size:13px !important;gap:10px !important}
+html body footer .autor small:before,html body footer .autor small:after{width:20px !important}
+html body footer .linea{height:156px !important}
+html body footer .txt{min-height:156px !important;font-size:15px !important;line-height:1.55 !important}
+html body footer .txt p{margin:0 0 8px !important}
+html body footer .txt .copy{font-size:13px !important;margin-top:4px !important}
+@media (max-width:760px){html body footer .cred{gap:20px !important}html body footer .linea{width:100px !important;height:1px !important}html body footer .txt{min-height:0 !important;font-size:14px !important}}
+</style>
+</footer>
+
+</div>
+<style id="foto-flota">.autor img{cursor:pointer;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s;will-change:transform}.autor img:hover{transform:translateY(-8px)!important;box-shadow:0 18px 34px rgba(0,0,0,.45),0 0 0 1px rgba(216,180,74,.55)!important}.autor img.flota{animation:rm-flota 3.2s ease-in-out infinite;box-shadow:0 22px 40px rgba(0,0,0,.5),0 0 22px rgba(216,180,74,.35)!important}@keyframes rm-flota{0%,100%{transform:translateY(-10px)}50%{transform:translateY(-18px)}}@media (prefers-reduced-motion:reduce){.autor img.flota{animation:none;transform:translateY(-10px)}}</style>
+<script>document.querySelectorAll(".autor img").forEach(function(i){i.addEventListener("click",function(){i.classList.toggle("flota")})});</script>
+<style id="pie-centrado">html body footer .cred{display:flex !important;justify-content:center !important;text-align:center !important;max-width:900px !important;margin-left:auto !important;margin-right:auto !important}html body footer .cred .txt{flex:none !important;min-height:0 !important;width:100% !important;align-items:center !important;text-align:center !important}</style>
+</body>
+</html>
