@@ -36,6 +36,14 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Covered+By+Your+Grace&display=swap">
+<style id="flota-franjas">
+.vrb .card,.rmc2b .card{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s cubic-bezier(.2,.8,.2,1);will-change:transform}
+@media (hover:hover){
+.vrb .card:hover{transform:translateY(-10px);box-shadow:0 46px 80px -38px rgba(13,24,48,.38)}
+html body .rmc2b .card:hover{transform:translateY(-10px);box-shadow:0 46px 80px -34px rgba(13,24,48,.32)}
+}
+@media (prefers-reduced-motion:reduce){.vrb .card,.rmc2b .card{transition:none}.vrb .card:hover,html body .rmc2b .card:hover{transform:none}}
+</style>
 </head>
 <body>
 <div style="font-family: Outfit, system-ui, sans-serif; color: #0d1830; background: #f7f6f1; min-height: 100vh">
