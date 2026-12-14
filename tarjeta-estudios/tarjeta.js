@@ -105,8 +105,8 @@
     ctx.fillStyle = "#111111"; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
     ajustar(ctx, "ESTUDIOS", "700 {px}px 'TE Sans', sans-serif", 60, max); ctx.fillText("ESTUDIOS", x, 205);
     ctx.fillText("BÍBLICOS", x, 270);
-    ajustar(ctx, "Por correspondencia o en persona", "500 {px}px 'TE Sans', sans-serif", 22, max);
-    ctx.fillText("Por correspondencia o en persona", x, 312);
+    ajustar(ctx, "Online o en persona", "500 {px}px 'TE Sans', sans-serif", 22, max);
+    ctx.fillText("Online o en persona", x, 312);
     var y = 368, tel = (datos.tel || "").trim();
     if (tel) {
       whatsapp(ctx, x + 17, y - 12, 34, "#111111");
