@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personaliza tu Jesus Card · Recursos Misioneros</title>
+<meta name="description" content="Escribe el nombre y tu WhatsApp, y descarga gratis la Jesus Card para imprimir o para tus estados de WhatsApp.">
+<meta property="og:title" content="Personaliza tu Jesus Card · Recursos Misioneros">
+<meta property="og:description" content="Una tarjeta para el evangelismo personal: personalízala y descárgala gratis.">
+<meta property="og:url" content="https://recursosmisioneros.org/jesus-card/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://recursosmisioneros.org/jesus-card/jesus-card-frente.png">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Instrument+Serif&family=Covered+By+Your+Grace&family=Montserrat:wght@700;800&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef1f7;color:#0d1830;font-family:Outfit,system-ui,sans-serif}
+.topbar{background:#0d1830;padding:20px 24px}
+.top{max-width:1160px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.top a{text-decoration:none;display:inline-flex;align-items:center;min-height:42px;padding:0 20px;border-radius:999px;background:#f4f2ec;color:#0d1830;font-size:15px;font-weight:700}
+.top a.rm-brand{background:none;padding:0;gap:12px;color:#fff;font-size:22px}
+.top a.rm-brand img{width:46px;height:auto}
+@media (max-width:760px){.top a.rm-brand{order:-1;width:100%;justify-content:center}}
+main{max-width:1160px;margin:0 auto;padding:56px 20px 80px}
+.cab{text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+.cab .k{margin:0;font-family:'Covered By Your Grace',cursive;font-size:30px;color:#2b4c9b}
+.cab h1{margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(38px,6vw,60px);line-height:1.02}
+.cab p.d{margin:0;max-width:640px;font-size:18px;line-height:1.55;color:#4a556b;font-weight:300}
+.zona{margin-top:40px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start;justify-content:center}
+.panel{flex:0 1 380px;min-width:0;background:#fff;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:16px;box-shadow:0 16px 40px rgba(13,24,48,.08)}
+.paso{display:flex;gap:10px;align-items:center;font-weight:600;font-size:17px}
+.paso span{width:30px;height:30px;border-radius:50%;background:#0d1830;color:#F5C518;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4a556b}
+input{height:48px;padding:0 14px;border-radius:12px;border:1px solid #d3d9e6;background:#f8f9fc;color:#0d1830;font:500 16px Outfit,sans-serif}
+input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
+.ayuda{margin:-8px 0 0;font-size:13px;color:#6b7590}
+.formatos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.formatos button{height:46px;border-radius:12px;font:600 14px Outfit,sans-serif;cursor:pointer;border:2px solid #d3d9e6;background:#fff;color:#0d1830}
+.formatos button[aria-pressed="true"]{border-color:#0d1830;background:#0d1830;color:#fff}
+.acc{display:flex;flex-direction:column;gap:8px}
+.acc button{height:52px;border-radius:999px;border:0;cursor:pointer;font:700 14px Montserrat,Outfit,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.b-pdf{background:#F5C518;color:#0d1830}
+.b-img{background:#0d1830;color:#fff}
+.b-wa{background:#1f7a4d;color:#fff;letter-spacing:.02em!important;text-transform:none!important;font-family:Outfit,sans-serif!important;font-size:15px!important}
+.acc button:disabled{opacity:.6;cursor:wait}
+.nota{margin:0;font-size:13px;line-height:1.45;color:#6b7590}
+.vista{flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:22px;align-items:center}
+.vista canvas{width:100%;max-width:470px;height:auto;border-radius:22px;box-shadow:0 26px 50px rgba(43,76,155,.3)}
+.vista canvas.estado{max-width:300px;border-radius:30px;border:12px solid #0d1830}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="topbar">
+<nav class="top" aria-label="Navegación">
+<a href="/">← Recursos Misioneros</a>
+<a class="rm-brand" href="/" aria-label="Recursos Misioneros: ir a la página principal"><img src="/img/logo-rm.webp" alt="" width="46"><span>Recursos Misioneros</span></a>
+<a href="/ilustraciones/">Ilustraciones</a>
+</nav>
+</header>
+<main>
+<div class="cab">
+<p class="k">Herramientas misioneras</p>
+<h1>Personaliza tu Jesus Card</h1>
+<p class="d">Hazla tuya en tres pasos: impresa para entregar en la mano, o como imagen para tus estados de WhatsApp.</p>
+</div>
+<div class="zona">
+<form class="panel" id="f" onsubmit="return false">
+<div class="paso"><span>1</span>Personaliza</div>
+<label>Nombre en la tarjeta
+<input id="nombre" maxlength="26" placeholder="Esto es para ti" autocomplete="off">
+</label>
+<label>Tu WhatsApp, teléfono o el de tu iglesia
+<input id="contacto" maxlength="28" placeholder="+57 320 000 0000" inputmode="tel" autocomplete="tel">
+</label>
+<p class="ayuda">Si lo dejas en blanco, la tarjeta trae una línea para escribirlo a mano.</p>
+<div class="paso"><span>2</span>Elige el formato</div>
+<div class="formatos" role="group" aria-label="Formato">
+<button type="button" id="ft" aria-pressed="true">Tarjeta impresa</button>
+<button type="button" id="fe" aria-pressed="false">Estado de WhatsApp</button>
+</div>
+<div class="paso"><span>3</span>Descarga y comparte</div>
+<div class="acc">
+<button type="button" class="b-pdf" id="bpdf">Descargar PDF para imprimir</button>
+<button type="button" class="b-img" id="bimg">Descargar imagen</button>
+<button type="button" class="b-wa" id="bwa">Compartir por WhatsApp</button>
+</div>
+<p class="nota" id="nota">PDF tamaño carta: 8 tarjetas por hoja, frente y reverso. Imprime a doble cara (borde largo) en cartulina y recorta por las marcas.</p>
+</form>
+<div class="vista" aria-live="polite">
+<canvas id="cf" width="1012" height="637" role="img" aria-label="Frente de la Jesus Card"></canvas>
+<canvas id="cr" width="1012" height="637" role="img" aria-label="Reverso de la Jesus Card"></canvas>
+<canvas id="ce" class="estado" width="1080" height="1920" role="img" aria-label="Imagen para el estado de WhatsApp" hidden></canvas>
+</div>
+</div>
+</main>
+<script src="tarjeta.js"></script>
+<script src="jspdf.umd.min.js" defer></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var formato = "tarjeta";
+  function datos() { return { nombre: $("nombre").value.trim(), contacto: $("contacto").value.trim() }; }
+  function limpiar(c) { c.getContext("2d").clearRect(0, 0, c.width, c.height); }
+  function dibujar() {
+    var d = datos();
+    limpiar($("cf")); JesusCard.frente($("cf"), d);
+    limpiar($("cr")); JesusCard.reverso($("cr"), d);
+    if (formato === "estado") { limpiar($("ce")); JesusCard.estado($("ce"), d); }
+  }
+  function verFormato(f) {
+    formato = f;
+    $("ft").setAttribute("aria-pressed", f === "tarjeta"); $("fe").setAttribute("aria-pressed", f === "estado");
+    $("cf").hidden = $("cr").hidden = f !== "tarjeta"; $("ce").hidden = f !== "estado";
+    $("bpdf").hidden = f !== "tarjeta";
+    $("nota").textContent = f === "tarjeta"
+      ? "PDF tamaño carta: 8 tarjetas por hoja, frente y reverso. Imprime a doble cara (borde largo) en cartulina y recorta por las marcas."
+      : "Imagen vertical (1080 × 1920) lista para tus estados de WhatsApp, Instagram o Facebook.";
+    dibujar();
+  }
+  $("ft").onclick = function () { verFormato("tarjeta"); };
+  $("fe").onclick = function () { verFormato("estado"); };
+  $("nombre").oninput = $("contacto").oninput = dibujar;
+
+  function nombreArchivo(ext) {
+    var n = datos().nombre.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    return "jesus-card" + (n ? "-" + n : "") + ext;
+  }
+  function guardar(blob, nombre) {
+    var u = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = u; a.download = nombre; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(u); a.remove(); }, 60000);
+  }
+  function imagenTarjeta() {   // front above back, one PNG
+    var c = document.createElement("canvas"), w = 1012, h = 637, g = 40;
+    c.width = w + 2 * g; c.height = 2 * h + 3 * g;
+    var x = c.getContext("2d"); x.fillStyle = "#ffffff"; x.fillRect(0, 0, c.width, c.height);
+    x.drawImage($("cf"), g, g); x.drawImage($("cr"), g, h + 2 * g);
+    return c;
+  }
+  function aBlob(c, tipo, q) { return new Promise(function (ok) { c.toBlob(ok, tipo, q); }); }
+  function ocupado(b, si, texto) { b.disabled = si; if (texto) b.textContent = texto; }
+
+  $("bimg").onclick = function () {
+    var b = this, t = b.textContent; ocupado(b, true, "Preparando…");
+    var c = formato === "estado" ? $("ce") : imagenTarjeta();
+    aBlob(c, "image/png").then(function (bl) { guardar(bl, nombreArchivo(formato === "estado" ? "-estado.png" : ".png")); ocupado(b, false, t); });
+  };
+
+  $("bpdf").onclick = function () {
+    var b = this, t = b.textContent;
+    if (!window.jspdf) { alert("Un momento: se está cargando el generador de PDF. Inténtalo de nuevo."); return; }
+    ocupado(b, true, "Creando PDF…");
+    setTimeout(function () {
+      var doc = new window.jspdf.jsPDF({ unit: "mm", format: "letter" });
+      var cw = 85.6, ch = 54, gx = 8, gy = 8, cols = 2, filas = 4;
+      var mx = (215.9 - cols * cw - (cols - 1) * gx) / 2, my = (279.4 - filas * ch - (filas - 1) * gy) / 2;
+      function jpg(c) {   // white behind the rounded corners (JPEG has no transparency)
+        var t = document.createElement("canvas"); t.width = c.width; t.height = c.height;
+        var x = t.getContext("2d"); x.fillStyle = "#ffffff"; x.fillRect(0, 0, t.width, t.height); x.drawImage(c, 0, 0);
+        return t.toDataURL("image/jpeg", 0.95);
+      }
+      var fr = jpg($("cf")), re = jpg($("cr"));
+      function hoja(img, espejo) {
+        doc.setDrawColor(170); doc.setLineWidth(0.2);
+        for (var f = 0; f < filas; f++) for (var k = 0; k < cols; k++) {
+          var col = espejo ? cols - 1 - k : k, x = mx + col * (cw + gx), y = my + f * (ch + gy);
+          doc.addImage(img, "JPEG", x, y, cw, ch);
+          [[x, y], [x + cw, y], [x, y + ch], [x + cw, y + ch]].forEach(function (p) {   // crop marks
+            var sx = p[0] === x ? -1 : 1, sy = p[1] === y ? -1 : 1;
+            doc.line(p[0] + sx * 1, p[1], p[0] + sx * 4, p[1]); doc.line(p[0], p[1] + sy * 1, p[0], p[1] + sy * 4);
+          });
+        }
+        doc.setFontSize(8); doc.setTextColor(120);
+        doc.text("Jesus Card · recursosmisioneros.org · " + (espejo ? "Reverso" : "Frente: imprime a doble cara (borde largo) y recorta por las marcas"), 107.95, 274, { align: "center" });
+      }
+      hoja(fr, false); doc.addPage(); hoja(re, true);
+      guardar(doc.output("blob"), nombreArchivo(".pdf"));
+      ocupado(b, false, t);
+    }, 30);
+  };
+
+  $("bwa").onclick = function () {
+    var b = this, t = b.textContent;
+    var texto = "Esto es para ti 🙏 Jesús te ama. Personaliza y comparte tu Jesus Card: https://recursosmisioneros.org/jesus-card/";
+    var c = formato === "estado" ? $("ce") : imagenTarjeta();
+    ocupado(b, true, "Preparando…");
+    aBlob(c, "image/png").then(function (bl) {
+      ocupado(b, false, t);
+      var archivo = new File([bl], nombreArchivo(".png"), { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [archivo] })) {
+        navigator.share({ files: [archivo], text: texto }).catch(function () {});
+      } else {
+        guardar(bl, archivo.name);
+        window.open("https://wa.me/?text=" + encodeURIComponent(texto), "_blank", "noopener");
+      }
+    });
+  };
+
+  JesusCard.cargarFuentes().then(function () { verFormato("tarjeta"); });
+  verFormato("tarjeta");
+})();
+</script>
+</body>
+</html>

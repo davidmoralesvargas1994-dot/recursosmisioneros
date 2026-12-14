@@ -364,6 +364,47 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
 <p class="temas">AMOR Y PERDÓN <i>·</i> FE EN TIEMPOS DIFÍCILES <i>·</i> BATALLA ESPIRITUAL <i>·</i> ANSIEDAD Y DESCANSO</p>
 </section>
 
+<section id="jesus-card" class="rmjc" aria-labelledby="rmjc-t">
+<style>
+.rmjc{background:#0d1830;color:#fff;font-family:Outfit,system-ui,sans-serif;padding:96px 28px;overflow:hidden}
+.rmjc .w{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.rmjc .k{margin:0;font-family:'Covered By Your Grace',cursive;font-size:32px;color:#F5C518}
+.rmjc h2{margin:6px 0 0;font-family:Montserrat,Outfit,sans-serif;font-weight:800;font-size:clamp(38px,4.6vw,58px);line-height:1.02;letter-spacing:-.015em}
+.rmjc h2 span{display:block;font-size:.5em;font-weight:700;letter-spacing:.14em;color:#a9b4c8;margin-bottom:10px}
+.rmjc .d{margin:18px 0 0;font-size:17px;line-height:1.65;color:#c3cbdc;max-width:500px}
+.rmjc .acts{margin-top:30px;display:flex;flex-wrap:wrap;gap:14px}
+.rmjc .bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;border-radius:999px;text-decoration:none;font-family:Montserrat,Outfit,sans-serif;font-size:14px;font-weight:800;letter-spacing:.14em;transition:transform .2s,background .2s}
+.rmjc .bt svg{width:18px;height:18px}
+.rmjc .bt.dl{background:#F5C518;color:#0d1830}
+.rmjc .bt.dl:hover{background:#FFD84D;transform:translateY(-3px)}
+.rmjc .bt.pz{border:2px solid #F5C518;color:#F5C518}
+.rmjc .bt.pz:hover{background:rgba(245,197,24,.1);transform:translateY(-3px)}
+.rmjc .meta{margin:16px 0 0;font-size:13.5px;color:#a9b4c8}
+.rmjc .im{position:relative;height:430px}
+.rmjc .im img{position:absolute;width:78%;max-width:440px;height:auto;border-radius:20px;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.rmjc .im .f{left:0;top:10px;transform:rotate(-6deg);z-index:2}
+.rmjc .im .r{right:0;bottom:10px;transform:rotate(5deg)}
+@media (max-width:900px){.rmjc{padding:64px 18px}.rmjc .w{grid-template-columns:1fr;gap:36px}.rmjc .im{order:-1;height:300px;max-width:460px;margin:0 auto;width:100%}.rmjc .bt{flex:1 1 200px}}
+@media (prefers-reduced-motion:reduce){.rmjc .bt{transition:none}.rmjc .bt:hover{transform:none}}
+</style>
+<div class="w">
+<div class="tx">
+<p class="k">Herramientas misioneras</p>
+<h2 id="rmjc-t"><span>EVANGELISMO PERSONAL</span>Jesus Card</h2>
+<p class="d">Una tarjeta del tamaño de una tarjeta de crédito con Juan 3:16 y Apocalipsis 3:20, para regalar en la calle, el trabajo o la iglesia. Descárgala lista para imprimir o personalízala con el nombre y tu WhatsApp.</p>
+<div class="acts">
+<a class="bt dl" href="/jesus-card/Jesus-Card.pdf?descargar=1" download="Jesus-Card.pdf">DESCARGAR PDF<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg></a>
+<a class="bt pz" href="/jesus-card/" target="_blank" rel="noopener">PERSONALIZA<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg><span style="position:absolute;left:-9999px"> (se abre en otra pestaña)</span></a>
+</div>
+<p class="meta">PDF tamaño carta · 8 tarjetas por hoja · frente y reverso · gratis</p>
+</div>
+<div class="im">
+<img class="r" src="/jesus-card/jesus-card-reverso.webp" width="760" height="478" loading="lazy" alt="Reverso de la Jesus Card con Apocalipsis 3:20">
+<img class="f" src="/jesus-card/jesus-card-frente.webp" width="760" height="478" loading="lazy" alt="Frente de la Jesus Card: Juan 3:16, saldo: amor sin límite">
+</div>
+</div>
+</section>
+
 <section class="rmtx" aria-label="Colección de textos misioneros" aria-live="polite">
 <style>
 .rmtx{position:relative;overflow:hidden;min-height:0;display:flex;align-items:center;justify-content:center;padding:96px 28px 88px;text-align:center;color:#fff;font-family:Montserrat,Outfit,system-ui,sans-serif;background:#0d1830}
@@ -766,5 +807,28 @@ play();})();
 
 
 </div>
+<script>
+/* Reliable PDF downloads on phones and Safari: fetch the file and save it as a blob.
+   Falls back to the normal link (the server already sends it as a download). */
+(function(){
+  var ua=navigator.userAgent||"";
+  var inApp=/FBAN|FBAV|Instagram|Line\/|WhatsApp|; wv\)/i.test(ua);
+  document.addEventListener("click",function(e){
+    var a=e.target.closest&&e.target.closest('a[href*="descargar=1"]');
+    if(!a||inApp||!window.fetch||!window.URL||!URL.createObjectURL)return;
+    e.preventDefault();
+    var href=a.href, nombre=a.getAttribute("download")||decodeURIComponent(href.split("?")[0].split("/").pop());
+    var txt=a.innerHTML; a.setAttribute("aria-busy","true"); a.style.opacity=".7"; a.textContent="Descargando…";
+    fetch(href).then(function(r){if(!r.ok)throw 0;return r.blob();}).then(function(b){
+      var u=URL.createObjectURL(new Blob([b],{type:"application/pdf"}));
+      var t=document.createElement("a"); t.href=u; t.download=nombre; t.style.display="none";
+      document.body.appendChild(t); t.click();
+      setTimeout(function(){URL.revokeObjectURL(u); t.remove();},60000);
+    }).catch(function(){ location.href=href; }).then(function(){
+      a.innerHTML=txt; a.style.opacity=""; a.removeAttribute("aria-busy");
+    });
+  });
+})();
+</script>
 </body>
 </html>
