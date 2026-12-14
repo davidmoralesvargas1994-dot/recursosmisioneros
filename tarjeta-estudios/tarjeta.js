@@ -107,18 +107,21 @@
     ctx.fillText("BÍBLICOS", x, 270);
     ajustar(ctx, "Online o en persona", "500 {px}px 'TE Sans', sans-serif", 22, max);
     ctx.fillText("Online o en persona", x, 312);
-    var y = 368, tel = (datos.tel || "").trim();
+    var y = 360, tel = (datos.tel || "").trim();
     if (tel) {
       whatsapp(ctx, x + 17, y - 12, 34, "#111111");
       ajustar(ctx, tel, "500 {px}px 'TE Sans', sans-serif", 34, max - 46); ctx.fillText(tel, x + 46, y);
     } else {
       whatsapp(ctx, x + 17, y - 12, 34, "#111111");
-      ctx.strokeStyle = "#9aa0aa"; ctx.lineWidth = 2; ctx.setLineDash([4, 6]);
-      ctx.beginPath(); ctx.moveTo(x + 48, y + 2); ctx.lineTo(W - 40, y + 2); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = "#7d8390"; ajustar(ctx, "Tu número aquí", "500 {px}px 'TE Sans', sans-serif", 32, max - 46); ctx.fillText("Tu número aquí", x + 46, y);
     }
-    ctx.fillStyle = "#111111"; y = 412;
+    // name under the phone
+    var nom = (datos.nombre || "").trim();
+    ctx.fillStyle = nom ? "#111111" : "#7d8390";
+    ajustar(ctx, nom || "Tu nombre aquí", "700 {px}px 'TE Sans', sans-serif", 26, max); ctx.fillText(nom || "Tu nombre aquí", x, 402);
+    ctx.fillStyle = "#111111"; y = 442;
     [(datos.web || "").trim(), (datos.correo || "").trim()].forEach(function (t) {
-      if (!t) return; ajustar(ctx, t, "500 {px}px 'TE Sans', sans-serif", 22, max); ctx.fillText(t, x, y); y += 34;
+      if (!t) return; ajustar(ctx, t, "500 {px}px 'TE Sans', sans-serif", 22, max); ctx.fillText(t, x, y); y += 30;
     });
     ctx.restore();
   }
