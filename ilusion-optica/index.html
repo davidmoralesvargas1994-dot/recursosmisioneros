@@ -58,7 +58,10 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
 .vista canvas{width:100%;max-width:520px;height:auto;border-radius:0;box-shadow:0 22px 44px rgba(13,24,48,.22)}
 .vista canvas.estado{max-width:300px;border-radius:30px;border:12px solid #0d1830}
 [hidden]{display:none!important}
-.pasos3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pasos3 div{background:linear-gradient(135deg,#1d3263,#0d1830);border:1px solid rgba(245,197,24,.35);border-radius:14px;padding:12px}.pasos3 b{display:block;font:800 22px Montserrat,Outfit,sans-serif;color:#F5C518}.pasos3 span{display:block;margin-top:2px;font-size:12.5px;line-height:1.35;font-weight:700;color:#e5e9f2}
+.como{margin:56px auto 0;max-width:980px;text-align:center}.como h2{margin:0 0 22px;font:800 clamp(26px,3vw,36px) Montserrat,Outfit,sans-serif;color:#0d1830}
+.pasos3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;text-align:left}.pasos3 div{background:linear-gradient(135deg,#1d3263,#0d1830);border:1px solid rgba(245,197,24,.4);border-radius:22px;padding:28px 26px;box-shadow:0 20px 40px -20px rgba(13,24,48,.5)}.pasos3 b{display:block;font:800 46px Montserrat,Outfit,sans-serif;color:#F5C518;line-height:1}.pasos3 span{display:block;margin-top:12px;font-size:20px;line-height:1.35;font-weight:700;color:#fff}
+@media (max-width:760px){.pasos3{grid-template-columns:1fr}.pasos3 div{padding:20px}.pasos3 span{font-size:17px}}
+@media (min-width:901px){.vista canvas{width:auto!important;max-width:none!important}}
 @media (min-width:901px){main{max-width:1240px!important}.vista canvas{max-width:600px!important}}
 .vista canvas{max-width:430px;border-radius:4px!important;background:#fff}
 .vista .et{margin:0;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6b7590}
@@ -101,13 +104,16 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
 <button type="button" class="b-pdf" id="bpdf">Descargar PDF para imprimir</button>
 </div>
 <p class="nota">PDF de una hoja tamaño carta: arriba el frente de las dos tarjetas y abajo su reverso. Recorta cada pieza y pega el reverso detrás de su tarjeta.</p>
-<p class="et" style="margin:6px 0 -4px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#4a556b">Cómo usarlas</p>
-<div class="pasos3"><div><b>1</b><span>Muestra las dos tarjetas y pregunta</span></div><div><b>2</b><span>Júntalas y revela que son iguales</span></div><div><b>3</b><span>Habla de la verdad que no engaña: Jesús</span></div></div>
 </form>
 <div class="vista" aria-live="polite">
 <canvas id="c1" role="img" aria-label="Vista previa de la hoja: frente arriba y reverso abajo"></canvas>
 </div>
 </div>
+
+<section class="como" aria-labelledby="como-t">
+<h2 id="como-t">Cómo usarlas</h2>
+<div class="pasos3"><div><b>1</b><span>Muestra las dos tarjetas y pregunta</span></div><div><b>2</b><span>Júntalas y revela que son iguales</span></div><div><b>3</b><span>Habla de la verdad que no engaña: Jesús</span></div></div>
+</section>
 </main>
 <footer class="pfb" aria-label="Mensaje del pastor y créditos">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Montserrat:wght@800&family=Instrument+Serif:ital@0;1&family=Covered+By+Your+Grace&display=swap">
@@ -190,7 +196,10 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
       guardar(doc.output("blob"), "Tarjetas-Ilusion-Optica.pdf");
     }).then(function () { b.disabled = false; b.textContent = t; });
   };
-  dibujar();
+  // desktop: the sheet preview is exactly as tall as the form
+  function igualar() { var c = $("c1"), f = $("f"); if (innerWidth > 900) { c.style.height = f.offsetHeight + "px"; } else c.style.height = ""; }
+  addEventListener("resize", igualar);
+  dibujar(); igualar(); setTimeout(igualar, 600);
 })();
 </script>
 </body>
