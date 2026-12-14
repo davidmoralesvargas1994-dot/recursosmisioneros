@@ -149,6 +149,12 @@ html body .rmc2b .card:hover{transform:translateY(-10px);box-shadow:0 46px 80px 
 .mundo .flags{display:flex;width:max-content;gap:14px;padding:0 7px 6px;animation:mundo-flags var(--dur,40s) linear infinite}
 .mundo .flags-v:hover .flags,.mundo .flags-v:focus-within .flags{animation-play-state:paused}
 @keyframes mundo-flags{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes mundo-flags-r{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.mundo .flags.rev{animation-name:mundo-flags-r}
+.mundo .flags-v.f2{margin-top:-40px;pointer-events:none}.mundo .flags-v.f2 .flag{pointer-events:auto}
+.mundo .dot.sel{fill:#22e36b;filter:drop-shadow(0 0 6px #22e36b) drop-shadow(0 0 12px #22e36b);transform-box:fill-box;transform-origin:center;animation:mundo-blink .55s ease-in-out infinite alternate}
+@keyframes mundo-blink{from{opacity:1;transform:scale(1.9)}to{opacity:.35;transform:scale(1.2)}}
+.mundo .halo.sel{fill:#22e36b;opacity:.5}
 @media (prefers-reduced-motion:reduce){.mundo .flags{animation-duration:160s}}
 .mundo .flag{position:relative;width:46px;height:34px;border:0;padding:0;background:none;cursor:pointer;transition:transform .2s}
 .mundo .flag img{width:100%;height:100%;object-fit:cover;border-radius:7px;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 6px 14px rgba(0,0,0,.35)}
@@ -202,7 +208,7 @@ html body .mundo .verse small{color:#6b7590}
 <div class="card"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg></div><div><div class="n" data-k="paises">0</div><div class="t">Países que ya usan la plataforma</div></div></div>
 </div>
 <div class="live"><i></i>Estadísticas actualizadas automáticamente</div>
-<div class="fl"><div class="ftitle">Nuestra comunidad misionera en el mundo</div><div class="flags-v"><div class="flags" data-flags></div></div></div>
+<div class="fl"><div class="ftitle">Nuestra comunidad misionera en el mundo</div><div class="flags-v"><div class="flags" data-flags></div></div><div class="flags-v f2"><div class="flags rev" data-flags2></div></div></div>
 <div class="share"><div>
 <h3>¡Tú también eres parte de esta misión!</h3>
 <p>Comparte esta plataforma con tus amigos, familiares y hermanos de iglesia. Un pequeño gesto puede llevar el mensaje de esperanza a muchas vidas.</p></div>
@@ -236,15 +242,22 @@ function render(data){
  E.forEach(function(e,k){var A=C[e[0]],B=C[e[1]],mx=(A.x+B.x)/2,my=(A.y+B.y)/2,len=Math.hypot(A.x-B.x,A.y-B.y),cy=my-Math.min(220,len*.35);
   s+='<path class="arc" id="mundo-e'+k+'" d="M'+A.x+','+A.y+' Q'+mx+','+cy+' '+B.x+','+B.y+'" style="animation-delay:'+(-k*1.3)+'s"/>';
   if(k%2==0)s+='<circle class="travel" r="3.2"><animateMotion dur="'+(5+k%5)+'s" repeatCount="indefinite" begin="'+(k*.7)+'s"><mpath href="#mundo-e'+k+'"/></animateMotion></circle>'});
- C.forEach(function(c,i){var r=Math.max(2.5,Math.min(5.5,2+Math.sqrt(c.v)*.2));s+='<circle class="halo" cx="'+c.x+'" cy="'+c.y+'" r="'+(r*1.6)+'" style="animation-delay:'+(i*.3)+'s"/><circle class="dot" cx="'+c.x+'" cy="'+c.y+'" r="'+r+'"/>'});
+ C.forEach(function(c,i){var r=Math.max(2.5,Math.min(5.5,2+Math.sqrt(c.v)*.2));s+='<circle class="halo" data-c="'+c.c+'" cx="'+c.x+'" cy="'+c.y+'" r="'+(r*1.6)+'" style="animation-delay:'+(i*.3)+'s"/><circle class="dot" data-c="'+c.c+'" cx="'+c.x+'" cy="'+c.y+'" r="'+r+'"/>'});
  S.querySelector('[data-map]').innerHTML=s+'</svg>';
- var FL=S.querySelector('[data-flags]');FL.style.setProperty('--dur',Math.max(30,C.length*2.6)+'s');FL.innerHTML=[0,1].map(function(k){return C.map(function(c){return '<button class="flag" type="button"'+(k?' tabindex="-1" aria-hidden="true"':'')+' aria-label="'+c.n+'"><img src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/'+c.c+'.svg" alt="" loading="lazy" width="46" height="34"><span class="tip">'+c.n+'</span></button>'}).join('')}).join('');
+ // two rows of flags: one moves left, the other right
+ var rows=[C.filter(function(c,i){return i%2==0}),C.filter(function(c,i){return i%2==1})];
+ ['[data-flags]','[data-flags2]'].forEach(function(sel,r){var FL=S.querySelector(sel),L=rows[r];if(!L.length)L=C;FL.style.setProperty('--dur',Math.max(30,L.length*3.2)+'s');
+  FL.innerHTML=[0,1].map(function(k){return L.map(function(c){return '<button class="flag" type="button" data-c="'+c.c+'"'+(k?' tabindex="-1" aria-hidden="true"':'')+' aria-label="'+c.n+'"><img src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/'+c.c+'.svg" alt="" loading="lazy" width="46" height="34"><span class="tip">'+c.n+'</span></button>'}).join('')}).join('')});
  var nT=S.querySelector('[data-k=total]'),nP=S.querySelector('[data-k=paises]');nT.dataset.to=total;nP.dataset.to=C.length;
  if(S._seen){nT.textContent=fmt(total);nP.textContent=fmt(C.length)}
 }
 render(FALLBACK);
 fetch('/data/estadisticas.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.paises&&d.paises.length)render(d)}).catch(function(){});
-S.querySelector('[data-flags]').addEventListener('click',function(e){var f=e.target.closest('.flag');S.querySelectorAll('.flag.on').forEach(function(x){if(x!==f)x.classList.remove('on')});if(f)f.classList.toggle('on')});
+// tap a flag: show its name and make its point on the map blink green
+function marcar(cod){S.querySelectorAll('.map .sel').forEach(function(x){x.classList.remove('sel')});if(cod)S.querySelectorAll('.map [data-c="'+cod+'"]').forEach(function(x){x.classList.add('sel')})}
+S.querySelectorAll('.flags-v').forEach(function(v){v.addEventListener('click',function(e){var f=e.target.closest('.flag');if(!f)return;var on=!f.classList.contains('on');S.querySelectorAll('.flag.on').forEach(function(x){x.classList.remove('on')});if(on)f.classList.add('on');marcar(on?f.dataset.c:null)});
+ v.addEventListener('mouseover',function(e){var f=e.target.closest('.flag');if(f&&!S.querySelector('.flag.on'))marcar(f.dataset.c)});
+ v.addEventListener('mouseleave',function(){if(!S.querySelector('.flag.on'))marcar(null)})});
 var T=document.getElementById('mundo-toast');function toast(m){T.textContent=m;T.classList.add('on');clearTimeout(T._h);T._h=setTimeout(function(){T.classList.remove('on')},2800)}
 function copy(txt){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(txt).then(function(){return true},function(){return legacy(txt)});return Promise.resolve(legacy(txt))}
 function legacy(txt){var a=document.createElement('textarea');a.value=txt;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();return ok}
