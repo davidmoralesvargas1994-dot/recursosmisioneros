@@ -282,6 +282,8 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
     return "jesus-card" + (n ? "-" + n : "") + ext;
   }
   function guardar(blob, nombre) {
+    // octet-stream makes iPhone Safari save the PDF instead of only opening it
+    if (/\.pdf$/i.test(nombre)) blob = new Blob([blob], { type: "application/octet-stream" });
     var u = URL.createObjectURL(blob), a = document.createElement("a");
     a.href = u; a.download = nombre; document.body.appendChild(a); a.click();
     setTimeout(function () { URL.revokeObjectURL(u); a.remove(); }, 60000);
