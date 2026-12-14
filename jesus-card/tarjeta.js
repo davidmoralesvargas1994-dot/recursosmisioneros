@@ -152,8 +152,9 @@
     var ctx = canvas.getContext("2d"), k = canvas.width / 1080;
     ctx.save(); ctx.scale(k, k);
     var g = ctx.createLinearGradient(0, 0, 0, 1920);
-    var claro = datos.tema === "blanco";
-    var FONDO = { azul: ["#0d1f4a", "#050c1f"], negro: ["#1c1c1e", "#050505"], morado: ["#2c1452", "#0d0520"], blanco: ["#ffffff", "#e9ebf1"] }[datos.tema || "azul"] || ["#0d1f4a", "#050c1f"];
+    // contrast: dark cards on a light background, the white card on dark blue
+    var claro = datos.tema !== "blanco";   // true = light background
+    var FONDO = claro ? ["#fbf9f4", "#ebe5d8"] : ["#0d1f4a", "#050c1f"];
     g.addColorStop(0, FONDO[0]); g.addColorStop(1, FONDO[1]);
     ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1920);
     ctx.textAlign = "center";
@@ -161,7 +162,7 @@
     go.addColorStop(0, claro ? "#d9a300" : ORO_A); go.addColorStop(1, claro ? "#a87400" : ORO_B);
     ctx.fillStyle = go; ctx.font = "400 120px 'JC Name', cursive";
     ctx.fillText("Esto es para ti", 540, 290);
-    ctx.shadowColor = "rgba(0,0,0,.55)"; ctx.shadowBlur = 60; ctx.shadowOffsetY = 30;
+    ctx.shadowColor = claro ? "rgba(13,24,48,.35)" : "rgba(0,0,0,.55)"; ctx.shadowBlur = 60; ctx.shadowOffsetY = 30;
     var f = tarjeta(frente, datos, 900), r = tarjeta(reverso, datos, 900);
     ctx.drawImage(f, 90, 400);
     ctx.drawImage(r, 90, 400 + f.height + 60);
