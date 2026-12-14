@@ -18,7 +18,7 @@
     ["JC Sans", "fuentes/outfit-latin-600-normal.woff2", "600", "normal"]
   ];
   var img = {};
-  function ruta(lado, tema) { return base + "base-" + lado + (tema && tema !== "azul" ? "-" + tema : "") + ".webp?v=2"; }
+  function ruta(lado, tema) { return base + "base-" + lado + (tema && tema !== "azul" ? "-" + tema : "") + ".webp?v=3"; }
   function cargarTema(tema) {   // loads the two base images of a colour
     return Promise.all(["frente", "reverso"].map(function (lado) {
       var k = lado + "-" + (tema || "azul");
@@ -93,7 +93,7 @@
     do { ctx.font = "500 " + px + "px 'JC Caps', sans-serif"; esp = px * 0.32; px -= 1; } while (ancho(ctx, nombre, esp) > 1150 && px > 14);
     var g = ctx.createLinearGradient(0, 590, 0, 636);
     g.addColorStop(0, claro ? "#d9a300" : ORO_A); g.addColorStop(1, claro ? "#a87400" : ORO_B);
-    ctx.shadowColor = claro ? "rgba(0,0,0,.12)" : "rgba(0,0,0,.55)"; ctx.shadowBlur = claro ? 3 : 8; ctx.shadowOffsetY = claro ? 1 : 3;
+    ctx.shadowColor = claro ? "transparent" : "rgba(0,0,0,.55)"; ctx.shadowBlur = claro ? 3 : 8; ctx.shadowOffsetY = claro ? 1 : 3;
     ctx.fillStyle = g; espaciado(ctx, nombre, esp, 655, 632);
     ctx.restore();
   }
