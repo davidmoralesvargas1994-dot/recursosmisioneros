@@ -159,7 +159,12 @@
       if (anilloColor) ctx.drawImage(anilloColor, 38, 446, 70, 70);
       ctx.fillStyle = "#111111"; ctx.fillRect(118, 450, 2.5, 62);
       ctx.textAlign = "left"; ctx.font = "500 40px 'TE Serif', serif"; ctx.fillText("RESCATE", 130, 489);
-      ctx.font = "500 11.5px 'TE Sans', sans-serif"; ctx.fillText("ESPERANZA  |  PROPÓSITO  |  VIDA", 131, 507);
+      // tagline stretched to the exact width of RESCATE
+      var ancho = ctx.measureText("RESCATE").width, lema = "ESPERANZA | PROPÓSITO | VIDA";
+      ctx.font = "500 11px 'TE Sans', sans-serif";
+      var base0 = 0; for (var q = 0; q < lema.length; q++) base0 += ctx.measureText(lema[q]).width;
+      var sp = (ancho - base0) / (lema.length - 1), lx = 131;
+      for (var q2 = 0; q2 < lema.length; q2++) { ctx.fillText(lema[q2], lx, 507); lx += ctx.measureText(lema[q2]).width + sp; }
     }
     ctx.restore();
   }
