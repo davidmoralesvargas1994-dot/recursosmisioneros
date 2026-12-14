@@ -535,7 +535,7 @@ play();})();
 <script>
 /* Leaflet opens and closes, then slides away and the other leaflet comes in; a tap opens or closes it */
 (function(){var b=document.getElementById("vbook");if(!b)return;
-var V=[{r:"/img/volante-dentro-der.webp",c:"/img/volante-portada.webp",i:"/img/volante-dentro-izq.webp"},{r:"/img/volante-col-dentro-der.webp",c:"/img/volante-col-portada.webp",i:"/img/volante-col-dentro-izq.webp"}];
+var V=[{r:"/img/volante-dentro-der.webp",c:"/img/volante-portada.webp",i:"/img/volante-dentro-izq.webp"},{r:"/img/volante-col-dentro-der.webp",c:"/img/volante-col-portada.webp?v=2",i:"/img/volante-col-dentro-izq.webp"}];
 V.forEach(function(v){[v.r,v.c,v.i].forEach(function(u){var im=new Image();im.src=u})});
 var R=b.querySelector(".vr"),C=b.querySelector(".vcov"),I=b.querySelector(".vin"),n=0,ver=true,paso=0,espera=0;
 function poner(a){b.classList.toggle("ab",a);b.setAttribute("aria-pressed",a);b.setAttribute("aria-label",a?"Cerrar el volante":"Abrir el volante para ver su contenido")}
