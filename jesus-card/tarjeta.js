@@ -20,7 +20,7 @@
   var img = {};
   function ruta(lado, tema) { return base + "base-" + lado + (tema && tema !== "azul" ? "-" + tema : "") + ".webp?v=3"; }
   function cargarTema(tema) {   // loads the two base images of a colour
-    return Promise.all(["frente", "reverso"].map(function (lado) {
+    return Promise.all(["frente", "frente-sl", "reverso"].map(function (lado) {
       var k = lado + "-" + (tema || "azul");
       if (img[k]) return Promise.resolve();
       return new Promise(function (ok) {
@@ -65,7 +65,8 @@
   }
 
   function frente(canvas) {
-    var ctx = base_(canvas, "frente", (arguments[1] || {}).tema);
+    var d = arguments[1] || {};
+    var ctx = base_(canvas, d.logo === false ? "frente-sl" : "frente", d.tema);
     ctx.restore();
   }
 

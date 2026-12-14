@@ -145,6 +145,11 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
 <button type="button" data-tema="morado" aria-pressed="false"><i style="background:linear-gradient(135deg,#1e0b3d,#6a2fc0)"></i>Morado</button>
 <button type="button" data-tema="blanco" aria-pressed="false"><i style="background:linear-gradient(135deg,#ffffff,#dfe3ec)"></i>Blanco</button>
 </div>
+<p style="margin:4px 0 -6px;font-size:13px;font-weight:600;color:#4a556b">Logo de Rescate en el frente</p>
+<div class="formatos" role="group" aria-label="Logo de Rescate">
+<button type="button" id="lc" aria-pressed="true">Con logo</button>
+<button type="button" id="ls" aria-pressed="false">Sin logo</button>
+</div>
 <div class="paso"><span>5</span>Descarga y comparte</div>
 <div class="acc">
 <button type="button" class="b-pdf" id="bpdf">PDF con este versículo</button>
@@ -161,7 +166,7 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
 </div>
 </div>
 </main>
-<script src="tarjeta.js?v=10"></script>
+<script src="tarjeta.js?v=11"></script>
 <script src="jspdf.umd.min.js" defer></script>
 <script>
 (function () {
@@ -169,8 +174,8 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
   var formato = "tarjeta";
   var VERSOS = [{"t": "La bendición del Señor es un tesoro; nunca viene acompañada de tristeza", "r": "Proverbios 10:22 RVC"}, {"t": "Porque de tal manera amó Dios al mundo, que ha dado a su Hijo unigénito, para que todo aquel que en él cree, no se pierda, mas tenga vida eterna", "r": "Juan 3:16 RVR1909"}, {"t": "Mas Dios encarece su caridad para con nosotros, porque siendo aún pecadores, Cristo murió por nosotros", "r": "Romanos 5:8 RVR1909"}, {"t": "Nosotros le amamos a él, porque él nos amó primero", "r": "1 Juan 4:19 RVR1909"}, {"t": "El que no ama, no conoce a Dios; porque Dios es amor", "r": "1 Juan 4:8 RVR1909"}, {"t": "En esto se mostró la caridad de Dios para con nosotros, en que Dios envió su Hijo unigénito al mundo, para que vivamos por él", "r": "1 Juan 4:9 RVR1909"}, {"t": "Mirad cuál amor nos ha dado el Padre, que seamos llamados hijos de Dios", "r": "1 Juan 3:1 RVR1909"}, {"t": "Con amor eterno te he amado; por tanto, te soporté con misericordia", "r": "Jeremías 31:3 RVR1909"}, {"t": "Nadie tiene mayor amor que éste, que ponga alguno su vida por sus amigos", "r": "Juan 15:13 RVR1909"}, {"t": "El Hijo de Dios, el cual me amó, y se entregó a sí mismo por mí", "r": "Gálatas 2:20 RVR1909"}, {"t": "Es por la misericordia de Jehová que no somos consumidos, porque nunca decayeron sus misericordias", "r": "Lamentaciones 3:22 RVR1909"}, {"t": "Alabad a Jehová, porque es bueno; porque para siempre es su misericordia", "r": "Salmos 136:1 RVR1909"}, {"t": "He aquí, yo estoy a la puerta y llamo: si alguno oyere mi voz y abriere la puerta, entraré a él, y cenaré con él, y él conmigo", "r": "Apocalipsis 3:20 RVR1909"}, {"t": "Yo soy el camino, y la verdad, y la vida: nadie viene al Padre, sino por mí", "r": "Juan 14:6 RVR1909"}, {"t": "Al que a mí viene, no le echo fuera", "r": "Juan 6:37 RVR1909"}, {"t": "Venid a mí todos los que estáis trabajados y cargados, que yo os haré descansar", "r": "Mateo 11:28 RVR1909"}, {"t": "Porque el Hijo del hombre vino a buscar y a salvar lo que se había perdido", "r": "Lucas 19:10 RVR1909"}, {"t": "Yo he venido para que tengan vida, y para que la tengan en abundancia", "r": "Juan 10:10 RVR1909"}, {"t": "Si vuestros pecados fueren como la grana, como la nieve serán emblanquecidos", "r": "Isaías 1:18 RVR1909"}, {"t": "Y os daré corazón nuevo, y pondré espíritu nuevo dentro de vosotros", "r": "Ezequiel 36:26 RVR1909"}, {"t": "Porque la paga del pecado es muerte: mas la dádiva de Dios es vida eterna en Cristo Jesús Señor nuestro", "r": "Romanos 6:23 RVR1909"}, {"t": "Que si confesares con tu boca al Señor Jesús, y creyeres en tu corazón que Dios le levantó de los muertos, serás salvo", "r": "Romanos 10:9 RVR1909"}, {"t": "Porque por gracia sois salvos por la fe; y esto no de vosotros, pues es don de Dios", "r": "Efesios 2:8 RVR1909"}, {"t": "Cree en el Señor Jesucristo, y serás salvo tú, y tu casa", "r": "Hechos 16:31 RVR1909"}, {"t": "La bendición de Jehová es la que enriquece, y no añade tristeza con ella", "r": "Proverbios 10:22 RVR1909"}, {"t": "La paz os dejo, mi paz os doy: no como el mundo la da, yo os la doy", "r": "Juan 14:27 RVR1909"}, {"t": "Él sana a los quebrantados de corazón, y liga sus heridas", "r": "Salmos 147:3 RVR1909"}, {"t": "Cercano está Jehová a los quebrantados de corazón", "r": "Salmos 34:18 RVR1909"}, {"t": "Echando toda vuestra solicitud en él, porque él tiene cuidado de vosotros", "r": "1 Pedro 5:7 RVR1909"}, {"t": "Echa sobre Jehová tu carga, y él te sustentará", "r": "Salmos 55:22 RVR1909"}, {"t": "Jehová es mi pastor; nada me faltará", "r": "Salmos 23:1 RVR1909"}, {"t": "Clama a mí, y te responderé, y te enseñaré cosas grandes y dificultosas que tú no sabes", "r": "Jeremías 33:3 RVR1909"}, {"t": "No temas, que yo soy contigo; no desmayes, que yo soy tu Dios que te esfuerzo", "r": "Isaías 41:10 RVR1909"}, {"t": "Cuando pasares por las aguas, yo seré contigo", "r": "Isaías 43:2 RVR1909"}, {"t": "Dios es nuestro amparo y fortaleza, nuestro pronto auxilio en las tribulaciones", "r": "Salmos 46:1 RVR1909"}, {"t": "Todo lo puedo en Cristo que me fortalece", "r": "Filipenses 4:13 RVR1909"}];
   function verso() { return VERSOS[+$("verso").value] || VERSOS[0]; }
-  var tema = "azul";
-  function datos() { return { nombre: $("nombre").value.trim(), contacto: $("contacto").value.trim(), verso: verso(), tema: tema }; }
+  var tema = "azul", logo = true;
+  function datos() { return { nombre: $("nombre").value.trim(), contacto: $("contacto").value.trim(), verso: verso(), tema: tema, logo: logo }; }
   function limpiar(c) { c.getContext("2d").clearRect(0, 0, c.width, c.height); }
   function dibujar() {
     var d = datos();
@@ -198,6 +203,9 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
       JesusCard.cargarTema(tema).then(dibujar);
     };
   });
+  function verLogo(v) { logo = v; $("lc").setAttribute("aria-pressed", v); $("ls").setAttribute("aria-pressed", !v); dibujar(); }
+  $("lc").onclick = function () { verLogo(true); };
+  $("ls").onclick = function () { verLogo(false); };
   $("verso").onchange = dibujar;
 
   function nombreArchivo(ext) {
