@@ -81,31 +81,21 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
 </div>
 <div class="zona">
 <form class="panel" id="f" onsubmit="return false">
-<div class="paso"><span>1</span>Tus datos</div>
+<div class="paso"><span>1</span>Contáctanos para aprender más</div>
+<p class="ayuda" style="margin:-6px 0 0">Tu nombre y tu número salen en el reverso de las tarjetas. Son opcionales.</p>
 <label>Tu nombre <span style="font-weight:400">(opcional)</span>
 <input id="nombre" maxlength="26" placeholder="Tu nombre aquí" autocomplete="name">
 </label>
 <label>Tu WhatsApp o teléfono <span style="font-weight:400">(opcional)</span>
 <input id="tel" maxlength="22" placeholder="+57 320 000 0000" inputmode="tel" autocomplete="tel">
 </label>
-<div class="plus"><button type="button" class="tg" id="dwa" aria-pressed="true"><i aria-hidden="true"></i>Incluir un QR que abre mi WhatsApp</button><b style="margin-top:8px">✓ Al escanearlo, se abre un chat de WhatsApp contigo automáticamente.</b> Escribe el número con el código de tu país (el código de área).</div>
-<div class="paso"><span>2</span>Elige el versículo</div>
-<label>Versículo del reverso
-<select id="verso">
-<option value="0">Juan 14:6 · El camino, la verdad y la vida</option>
-<option value="1">Juan 8:32 · La verdad os libertará</option>
-<option value="2">2 Corintios 4:18 · Lo que no se ve</option>
-<option value="3">Juan 7:24 · No juzguéis según lo que parece</option>
-<option value="4">Proverbios 14:12 · Camino que parece derecho</option>
-</select>
-</label>
-<div class="paso"><span>3</span>Elige los colores</div>
+<div class="paso"><span>2</span>Elige los colores</div>
 <div class="colores" role="group" aria-label="Colores de las tarjetas" style="grid-template-columns:repeat(3,minmax(0,1fr))">
 <button type="button" data-c="azul" aria-pressed="true"><i style="background:linear-gradient(90deg,#0b2350 50%,#c94a0a 50%)"></i>Azul y naranja</button>
 <button type="button" data-c="morado" aria-pressed="false"><i style="background:linear-gradient(90deg,#4b1f7a 50%,#1d7a4a 50%)"></i>Morado y verde</button>
 <button type="button" data-c="negro" aria-pressed="false"><i style="background:linear-gradient(90deg,#151515 50%,#b3261e 50%)"></i>Negro y rojo</button>
 </div>
-<div class="paso"><span>4</span>Descarga</div>
+<div class="paso"><span>3</span>Descarga</div>
 <div class="acc">
 <button type="button" class="b-pdf" id="bpdf">Descargar PDF para imprimir</button>
 </div>
@@ -170,17 +160,16 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
 <script>document.querySelectorAll(".pfb .foto").forEach(function(f){f.addEventListener("click",function(){f.classList.toggle("flota")})});</script>
 </footer>
 <script src="qrcode.js"></script>
-<script src="ilusion.js?v=2"></script>
+<script src="ilusion.js?v=3"></script>
 <script src="jspdf.umd.min.js"></script>
 <script>
 (function () {
   "use strict";
   function $(id) { return document.getElementById(id); }
   var color = "azul";
-  function datos() { return { nombre: $("nombre").value.trim(), tel: $("tel").value.trim(), verso: +$("verso").value, color: color, qrwa: $("dwa").getAttribute("aria-pressed") === "true" }; }
+  function datos() { return { nombre: $("nombre").value.trim(), tel: $("tel").value.trim(), color: color }; }
   function dibujar() { Ilusion.cargar().then(function () { var d = datos(); Ilusion.pagina($("c1"), "hoja", d, 4); }); }
-  $("nombre").oninput = $("tel").oninput = dibujar; $("verso").onchange = dibujar;
-  $("dwa").onclick = function () { this.setAttribute("aria-pressed", this.getAttribute("aria-pressed") !== "true"); dibujar(); };
+  $("nombre").oninput = $("tel").oninput = dibujar;
   [].forEach.call(document.querySelectorAll(".colores button"), function (b) {
     b.onclick = function () { color = b.getAttribute("data-c"); [].forEach.call(document.querySelectorAll(".colores button"), function (x) { x.setAttribute("aria-pressed", x === b); }); dibujar(); };
   });

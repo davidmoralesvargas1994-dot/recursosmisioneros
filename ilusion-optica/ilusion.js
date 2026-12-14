@@ -51,22 +51,26 @@
     ctx.fillStyle = "#ffffff"; ctx.fillRect(x, y, s, s); ctx.fillStyle = "#111111";
     for (var i = 0; i < n; i++) for (var k = 0; k < n; k++) if (q.isDark(i, k)) ctx.fillRect(x + (k + 1) * m, y + (i + 1) * m, m + 0.03, m + 0.03);
   }
-  function reverso(ctx, x, y, datos) {   // text of the back of one card, centred at (x, y)
-    var v = VERSOS[datos.verso || 0] || VERSOS[0], w = 40, n = solo(datos.tel);
-    var conQR = datos.qr !== false && datos.qrwa && n.length >= 7;
-    var bloques = [];
+  var MENSAJES = [
+    { t: "...pero Jesús nunca te engañará.", d: "Él es el camino, la verdad y la vida. Conoce su Palabra y descubre su propósito para ti.", r: "Juan 14:6" },
+    { t: "Tus ojos pueden engañarte...", d: "No todo lo que parece bueno lo es, ni todo lo que parece verdadero es verdad.", r: "Proverbios 14:12" }
+  ];
+  // back of card i (0 = first colour, 1 = second colour), centred at (x, y)
+  function reverso(ctx, x, y, datos, i) {
+    var m = MENSAJES[i], w = 40, b = [];
     ctx.textAlign = "center"; ctx.textBaseline = "alphabetic"; ctx.fillStyle = "#ffffff";
-    ctx.font = "800 5.4px 'IO Sans', sans-serif"; bloques.push({ f: ctx.font, l: ["¡Son iguales!"], lh: 6 });
-    ctx.font = "700 3.3px 'IO Sans', sans-serif"; bloques.push({ f: ctx.font, l: lineas(ctx, "Lo que ves no siempre es la verdad.", w), lh: 4 });
-    ctx.font = "500 3px 'IO Sans', sans-serif"; bloques.push({ f: ctx.font, l: lineas(ctx, "«" + v.t + "»", w), lh: 3.7, gap: 2 });
-    ctx.font = "800 2.8px 'IO Sans', sans-serif"; bloques.push({ f: ctx.font, l: [v.r.toUpperCase() + " · RVR 1909"], lh: 3.6 });
+    ctx.font = "800 4.4px 'IO Sans', sans-serif"; b.push({ f: ctx.font, l: lineas(ctx, m.t, w), lh: 5.2 });
+    ctx.font = "500 3.4px 'IO Sans', sans-serif"; b.push({ f: ctx.font, l: lineas(ctx, m.d, w), lh: 4.4, gap: 3 });
+    ctx.font = "700 3.4px 'IO Sans', sans-serif"; b.push({ f: ctx.font, l: [m.r], lh: 4.4, gap: 3 });
     var nom = (datos.nombre || "").trim(), tel = (datos.tel || "").trim();
-    if (nom || tel) { ctx.font = "700 3.1px 'IO Sans', sans-serif"; var c = []; if (nom) c.push(nom); if (tel) c.push(tel); bloques.push({ f: ctx.font, l: c, lh: 3.8, gap: 2 }); }
-    var alto = 0; bloques.forEach(function (b) { alto += (b.gap || 1) + b.l.length * b.lh; });
-    var qs = conQR ? 17 : 0; alto += qs ? qs + 2 : 0;
+    if (nom || tel) {
+      ctx.font = "500 2.8px 'IO Sans', sans-serif"; b.push({ f: ctx.font, l: ["Contáctanos para aprender más:"], lh: 3.6, gap: 4 });
+      var c = []; if (nom) c.push(nom); if (tel) c.push(tel);
+      ctx.font = "700 3.2px 'IO Sans', sans-serif"; b.push({ f: ctx.font, l: c, lh: 4 });
+    }
+    var alto = 0; b.forEach(function (k) { alto += (k.gap || 0) + k.l.length * k.lh; });
     var yy = y - alto / 2;
-    bloques.forEach(function (b) { yy += (b.gap || 1); ctx.font = b.f; b.l.forEach(function (l) { yy += b.lh; ctx.fillText(l, x, yy - 0.8); }); });
-    if (conQR) qr(ctx, x - qs / 2, yy + 2, qs, "https://wa.me/" + n);
+    b.forEach(function (k) { yy += (k.gap || 0); ctx.font = k.f; k.l.forEach(function (l) { yy += k.lh; ctx.fillText(l, x, yy - 1); }); });
   }
   // one sheet: one pair (front) on top and its back below
   function pagina(canvas, lado, datos, k) {
@@ -81,7 +85,7 @@
     etiqueta("FRENTE", 22);
     CX.forEach(function (cx, i) { forma(ctx, cx, CY[0], 1); relleno(ctx, par[i]); });
     etiqueta("REVERSO", 152);
-    CX.forEach(function (cx, i) { var mx = PW - cx; forma(ctx, mx, CY[1], -1); relleno(ctx, par[i]); reverso(ctx, mx + (R + r) / 2, CY[1], datos); });
+    CX.forEach(function (cx, i) { var mx = PW - cx; forma(ctx, mx, CY[1], -1); relleno(ctx, par[i]); reverso(ctx, mx + (R + r) / 2, CY[1], datos, i); });
     ctx.fillStyle = "#8a90a0"; ctx.font = "500 3px 'IO Sans', sans-serif";
     ctx.fillText("Recorta cada tarjeta por su borde · recursosmisioneros.org", PW / 2, PH - 8);
     ctx.restore();
