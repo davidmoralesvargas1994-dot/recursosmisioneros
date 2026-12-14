@@ -42,6 +42,10 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
 .formatos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .formatos button{height:46px;border-radius:12px;font:600 14px Outfit,sans-serif;cursor:pointer;border:2px solid #d3d9e6;background:#fff;color:#0d1830}
 .formatos button[aria-pressed="true"]{border-color:#0d1830;background:#0d1830;color:#fff}
+.colores{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.colores button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px;border-radius:12px;border:2px solid #d3d9e6;background:#fff;cursor:pointer;font:600 13px Outfit,sans-serif;color:#0d1830}
+.colores button i{width:38px;height:24px;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(13,24,48,.18)}
+.colores button[aria-pressed="true"]{border-color:#0d1830;box-shadow:0 0 0 2px #F5C518}
 .acc{display:flex;flex-direction:column;gap:8px}
 .acc button{height:52px;border-radius:999px;border:0;cursor:pointer;font:700 14px Montserrat,Outfit,sans-serif;letter-spacing:.1em;text-transform:uppercase}
 .b-pdf{background:#F5C518;color:#0d1830}
@@ -87,16 +91,32 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
 <div class="paso"><span>3</span>Cambia el versículo</div>
 <label>Versículo del reverso
 <select id="verso">
-<option value="0">Proverbios 10:22 RVC</option>
-<option value="1">Juan 3:16</option>
-<option value="2">Apocalipsis 3:20</option>
-<option value="3">Juan 14:6</option>
-<option value="4">Romanos 6:23</option>
-<option value="5">Romanos 10:9</option>
-<option value="6">Hechos 16:31</option>
-<option value="7">Mateo 11:28</option>
-<option value="8">Salmos 23:1</option>
-<option value="9">Proverbios 10:22 RVR1909</option>
+<optgroup label="Tu diseño">
+<option value="0">Proverbios 10:22 (RVC)</option>
+<option value="1">Proverbios 10:22</option>
+</optgroup>
+<optgroup label="El amor de Dios">
+<option value="2">Juan 3:16</option>
+<option value="3">Romanos 5:8</option>
+<option value="4">1 Juan 4:8</option>
+<option value="5">1 Juan 4:9</option>
+<option value="6">1 Juan 3:1</option>
+<option value="7">Jeremías 31:3</option>
+<option value="8">Juan 15:13</option>
+<option value="9">Gálatas 2:20</option>
+<option value="10">Efesios 2:8</option>
+<option value="11">Lamentaciones 3:22</option>
+<option value="12">Salmos 136:1</option>
+</optgroup>
+<optgroup label="Invitación a Jesús">
+<option value="13">Apocalipsis 3:20</option>
+<option value="14">Juan 14:6</option>
+<option value="15">Mateo 11:28</option>
+<option value="16">Romanos 6:23</option>
+<option value="17">Romanos 10:9</option>
+<option value="18">Hechos 16:31</option>
+<option value="19">Salmos 23:1</option>
+</optgroup>
 <option value="otro">Escribir otro versículo…</option>
 </select>
 </label>
@@ -108,7 +128,14 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
 <input id="vref" maxlength="34" placeholder="Ej.: Isaías 41:10 RVR1909" autocomplete="off">
 </label>
 </div>
-<div class="paso"><span>4</span>Descarga y comparte</div>
+<div class="paso"><span>4</span>Elige el color</div>
+<div class="colores" role="group" aria-label="Color de la tarjeta">
+<button type="button" data-tema="azul" aria-pressed="true"><i style="background:linear-gradient(135deg,#0d1f4a,#1d4fb8)"></i>Azul</button>
+<button type="button" data-tema="negro" aria-pressed="false"><i style="background:linear-gradient(135deg,#050505,#3a3a3e)"></i>Negro</button>
+<button type="button" data-tema="morado" aria-pressed="false"><i style="background:linear-gradient(135deg,#1e0b3d,#6a2fc0)"></i>Morado</button>
+<button type="button" data-tema="blanco" aria-pressed="false"><i style="background:linear-gradient(135deg,#ffffff,#dfe3ec)"></i>Blanco</button>
+</div>
+<div class="paso"><span>5</span>Descarga y comparte</div>
 <div class="acc">
 <button type="button" class="b-pdf" id="bpdf">Descargar PDF para imprimir</button>
 <button type="button" class="b-img" id="bimg">Descargar imagen</button>
@@ -123,15 +150,16 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
 </div>
 </div>
 </main>
-<script src="tarjeta.js?v=6"></script>
+<script src="tarjeta.js?v=8"></script>
 <script src="jspdf.umd.min.js" defer></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var formato = "tarjeta";
-  var VERSOS = [{"t": "La bendición del Señor es un tesoro; nunca viene acompañada de tristeza", "r": "Proverbios 10:22 RVC"}, {"t": "Porque de tal manera amó Dios al mundo, que ha dado a su Hijo unigénito, para que todo aquel que en él cree, no se pierda, mas tenga vida eterna", "r": "Juan 3:16 RVR1909"}, {"t": "He aquí, yo estoy a la puerta y llamo: si alguno oyere mi voz y abriere la puerta, entraré a él, y cenaré con él, y él conmigo", "r": "Apocalipsis 3:20 RVR1909"}, {"t": "Yo soy el camino, y la verdad, y la vida: nadie viene al Padre, sino por mí", "r": "Juan 14:6 RVR1909"}, {"t": "Porque la paga del pecado es muerte: mas la dádiva de Dios es vida eterna en Cristo Jesús Señor nuestro", "r": "Romanos 6:23 RVR1909"}, {"t": "Que si confesares con tu boca al Señor Jesús, y creyeres en tu corazón que Dios le levantó de los muertos, serás salvo", "r": "Romanos 10:9 RVR1909"}, {"t": "Cree en el Señor Jesucristo, y serás salvo tú, y tu casa", "r": "Hechos 16:31 RVR1909"}, {"t": "Venid a mí todos los que estáis trabajados y cargados, que yo os haré descansar", "r": "Mateo 11:28 RVR1909"}, {"t": "Jehová es mi pastor; nada me faltará", "r": "Salmos 23:1 RVR1909"}, {"t": "La bendición de Jehová es la que enriquece, y no añade tristeza con ella", "r": "Proverbios 10:22 RVR1909"}];
+  var VERSOS = [{"t": "La bendición del Señor es un tesoro; nunca viene acompañada de tristeza", "r": "Proverbios 10:22 RVC"}, {"t": "La bendición de Jehová es la que enriquece, y no añade tristeza con ella", "r": "Proverbios 10:22 RVR1909"}, {"t": "Porque de tal manera amó Dios al mundo, que ha dado a su Hijo unigénito, para que todo aquel que en él cree, no se pierda, mas tenga vida eterna", "r": "Juan 3:16 RVR1909"}, {"t": "Mas Dios encarece su caridad para con nosotros, porque siendo aún pecadores, Cristo murió por nosotros", "r": "Romanos 5:8 RVR1909"}, {"t": "El que no ama, no conoce a Dios; porque Dios es amor", "r": "1 Juan 4:8 RVR1909"}, {"t": "En esto se mostró la caridad de Dios para con nosotros, en que Dios envió su Hijo unigénito al mundo, para que vivamos por él", "r": "1 Juan 4:9 RVR1909"}, {"t": "Mirad cuál amor nos ha dado el Padre, que seamos llamados hijos de Dios", "r": "1 Juan 3:1 RVR1909"}, {"t": "Con amor eterno te he amado; por tanto te soporté con misericordia", "r": "Jeremías 31:3 RVR1909"}, {"t": "Nadie tiene mayor amor que éste, que ponga alguno su vida por sus amigos", "r": "Juan 15:13 RVR1909"}, {"t": "El Hijo de Dios, el cual me amó, y se entregó a sí mismo por mí", "r": "Gálatas 2:20 RVR1909"}, {"t": "Porque por gracia sois salvos por la fe; y esto no de vosotros, pues es don de Dios", "r": "Efesios 2:8 RVR1909"}, {"t": "Es por la misericordia de Jehová que no somos consumidos, porque nunca decayeron sus misericordias", "r": "Lamentaciones 3:22 RVR1909"}, {"t": "Alabad a Jehová, porque es bueno; porque para siempre es su misericordia", "r": "Salmos 136:1 RVR1909"}, {"t": "He aquí, yo estoy a la puerta y llamo: si alguno oyere mi voz y abriere la puerta, entraré a él, y cenaré con él, y él conmigo", "r": "Apocalipsis 3:20 RVR1909"}, {"t": "Yo soy el camino, y la verdad, y la vida: nadie viene al Padre, sino por mí", "r": "Juan 14:6 RVR1909"}, {"t": "Venid a mí todos los que estáis trabajados y cargados, que yo os haré descansar", "r": "Mateo 11:28 RVR1909"}, {"t": "Porque la paga del pecado es muerte: mas la dádiva de Dios es vida eterna en Cristo Jesús Señor nuestro", "r": "Romanos 6:23 RVR1909"}, {"t": "Que si confesares con tu boca al Señor Jesús, y creyeres en tu corazón que Dios le levantó de los muertos, serás salvo", "r": "Romanos 10:9 RVR1909"}, {"t": "Cree en el Señor Jesucristo, y serás salvo tú, y tu casa", "r": "Hechos 16:31 RVR1909"}, {"t": "Jehová es mi pastor; nada me faltará", "r": "Salmos 23:1 RVR1909"}];
   function verso() { var v = $("verso").value; return v === "otro" ? { t: $("vtexto").value, r: $("vref").value } : VERSOS[+v]; }
-  function datos() { return { nombre: $("nombre").value.trim(), contacto: $("contacto").value.trim(), verso: verso() }; }
+  var tema = "azul";
+  function datos() { return { nombre: $("nombre").value.trim(), contacto: $("contacto").value.trim(), verso: verso(), tema: tema }; }
   function limpiar(c) { c.getContext("2d").clearRect(0, 0, c.width, c.height); }
   function dibujar() {
     var d = datos();
@@ -152,6 +180,13 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
   $("ft").onclick = function () { verFormato("tarjeta"); };
   $("fe").onclick = function () { verFormato("estado"); };
   $("nombre").oninput = $("contacto").oninput = $("vtexto").oninput = $("vref").oninput = dibujar;
+  [].forEach.call(document.querySelectorAll(".colores button"), function (b) {
+    b.onclick = function () {
+      tema = b.getAttribute("data-tema");
+      [].forEach.call(document.querySelectorAll(".colores button"), function (x) { x.setAttribute("aria-pressed", x === b); });
+      JesusCard.cargarTema(tema).then(dibujar);
+    };
+  });
   $("verso").onchange = function () { $("votro").hidden = this.value !== "otro"; dibujar(); };
 
   function nombreArchivo(ext) {

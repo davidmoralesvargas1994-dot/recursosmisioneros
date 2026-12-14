@@ -17,8 +17,17 @@
     ["JC Sans", "fuentes/outfit-latin-400-normal.woff2", "400", "normal"],
     ["JC Sans", "fuentes/outfit-latin-600-normal.woff2", "600", "normal"]
   ];
-  var IMG = { frente: base + "base-frente.webp", reverso: base + "base-reverso.webp" };
   var img = {};
+  function ruta(lado, tema) { return base + "base-" + lado + (tema && tema !== "azul" ? "-" + tema : "") + ".webp?v=2"; }
+  function cargarTema(tema) {   // loads the two base images of a colour
+    return Promise.all(["frente", "reverso"].map(function (lado) {
+      var k = lado + "-" + (tema || "azul");
+      if (img[k]) return Promise.resolve();
+      return new Promise(function (ok) {
+        var im = new Image(); im.onload = function () { img[k] = im; ok(); }; im.onerror = ok; im.src = ruta(lado, tema);
+      });
+    }));
+  }
 
   var listas = null;
   function cargarFuentes() {   // fonts + base images
@@ -27,12 +36,7 @@
       var ff = new FontFace(x[0], "url(" + base + x[1] + ")", { weight: x[2], style: x[3] });
       return ff.load().then(function (y) { document.fonts.add(y); }).catch(function () {});
     });
-    var i = Object.keys(IMG).map(function (k) {
-      return new Promise(function (ok) {
-        var im = new Image(); im.onload = function () { img[k] = im; ok(); }; im.onerror = ok; im.src = IMG[k];
-      });
-    });
-    listas = Promise.all(f.concat(i));
+    listas = Promise.all(f.concat([cargarTema("azul")]));
     return listas;
   }
 
@@ -51,7 +55,8 @@
     do { ctx.font = fuente.replace("{px}", t); t -= 1; } while (ctx.measureText(texto).width > maxW && t > 10);
   }
 
-  function base_(canvas, k) {
+  function base_(canvas, lado, tema) {
+    var k = lado + "-" + (tema || "azul"); if (!img[k]) k = lado + "-azul";
     var ctx = canvas.getContext("2d"), w = canvas.width, h = canvas.height;
     ctx.save();
     redondeado(ctx, 0, 0, w, h, w * 0.037); ctx.clip();
@@ -60,12 +65,13 @@
   }
 
   function frente(canvas) {
-    var ctx = base_(canvas, "frente");
+    var ctx = base_(canvas, "frente", (arguments[1] || {}).tema);
     ctx.restore();
   }
 
   function reverso(canvas, datos) {
-    var ctx = base_(canvas, "reverso");
+    var ctx = base_(canvas, "reverso", datos.tema);
+    var claro = datos.tema === "blanco";
     ctx.scale(canvas.width / RW, canvas.height / RH);
     versiculo(ctx, datos.verso || VERSO);
     // phone in the white strip
@@ -74,7 +80,7 @@
     if (tel) {
       ctx.fillStyle = "#1c2232";
       ajustar(ctx, tel, "italic 400 {px}px 'JC Phone', sans-serif", 50, 1120);
-      ctx.textAlign = "center"; ctx.fillText(tel, 648, 467); tel = "";
+      ctx.textAlign = "center"; ctx.fillText(tel, 668, 467); tel = "";
     } else {
       ctx.fillStyle = "#7d7d7d"; tel = "Tu número de teléfono aquí";
       ctx.font = "italic 400 40px 'JC Phone', sans-serif";
@@ -86,8 +92,8 @@
     var px = 46, esp;
     do { ctx.font = "500 " + px + "px 'JC Caps', sans-serif"; esp = px * 0.32; px -= 1; } while (ancho(ctx, nombre, esp) > 1150 && px > 14);
     var g = ctx.createLinearGradient(0, 590, 0, 636);
-    g.addColorStop(0, ORO_A); g.addColorStop(1, ORO_B);
-    ctx.shadowColor = "rgba(0,0,0,.55)"; ctx.shadowBlur = 8; ctx.shadowOffsetY = 3;
+    g.addColorStop(0, claro ? "#d9a300" : ORO_A); g.addColorStop(1, claro ? "#a87400" : ORO_B);
+    ctx.shadowColor = claro ? "rgba(0,0,0,.12)" : "rgba(0,0,0,.55)"; ctx.shadowBlur = claro ? 3 : 8; ctx.shadowOffsetY = claro ? 1 : 3;
     ctx.fillStyle = g; espaciado(ctx, nombre, esp, 655, 632);
     ctx.restore();
   }
@@ -146,11 +152,13 @@
     var ctx = canvas.getContext("2d"), k = canvas.width / 1080;
     ctx.save(); ctx.scale(k, k);
     var g = ctx.createLinearGradient(0, 0, 0, 1920);
-    g.addColorStop(0, "#0d1f4a"); g.addColorStop(1, "#050c1f");
+    var claro = datos.tema === "blanco";
+    var FONDO = { azul: ["#0d1f4a", "#050c1f"], negro: ["#1c1c1e", "#050505"], morado: ["#2c1452", "#0d0520"], blanco: ["#ffffff", "#e9ebf1"] }[datos.tema || "azul"] || ["#0d1f4a", "#050c1f"];
+    g.addColorStop(0, FONDO[0]); g.addColorStop(1, FONDO[1]);
     ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1920);
     ctx.textAlign = "center";
     var go = ctx.createLinearGradient(0, 140, 0, 260);
-    go.addColorStop(0, ORO_A); go.addColorStop(1, ORO_B);
+    go.addColorStop(0, claro ? "#d9a300" : ORO_A); go.addColorStop(1, claro ? "#a87400" : ORO_B);
     ctx.fillStyle = go; ctx.font = "400 120px 'JC Name', cursive";
     ctx.fillText("Esto es para ti", 540, 290);
     ctx.shadowColor = "rgba(0,0,0,.55)"; ctx.shadowBlur = 60; ctx.shadowOffsetY = 30;
@@ -159,14 +167,14 @@
     ctx.drawImage(r, 90, 400 + f.height + 60);
     ctx.shadowColor = "transparent";
     var y = 400 + 2 * f.height + 60 + 150;
-    ctx.fillStyle = "#ffffff"; ctx.font = "600 46px 'JC Sans', sans-serif";
+    ctx.fillStyle = claro ? "#0e1e48" : "#ffffff"; ctx.font = "600 46px 'JC Sans', sans-serif";
     ctx.fillText("Jesús te ama. ¿Quieres conocerlo?", 540, y);
     var tel = (datos.contacto || "").trim();
-    ctx.fillStyle = ORO_B;
+    ctx.fillStyle = claro ? "#a87400" : ORO_B;
     if (tel) { ajustar(ctx, "Escríbeme: " + tel, "600 {px}px 'JC Sans', sans-serif", 52, 960); ctx.fillText("Escríbeme: " + tel, 540, y + 80); }
     else { ctx.font = "400 40px 'JC Sans', sans-serif"; ctx.fillText("recursosmisioneros.org", 540, y + 80); }
     ctx.restore();
   }
 
-  global.JesusCard = { W: W, H: H, cargarFuentes: cargarFuentes, frente: frente, reverso: reverso, estado: estado };
+  global.JesusCard = { W: W, H: H, cargarFuentes: cargarFuentes, cargarTema: cargarTema, frente: frente, reverso: reverso, estado: estado };
 })(window);
