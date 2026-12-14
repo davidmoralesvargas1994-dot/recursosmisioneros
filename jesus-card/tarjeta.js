@@ -123,7 +123,7 @@
 
   // verse (italic, in quotes) + reference (bold), centred in the black band
   function versiculo(ctx, v, franja) {
-    var t = (v.t || "").trim().replace(/^["“]|["”]$/g, ""), r = (v.r || "").trim();
+    var t = (v.t || "").trim().replace(/^["“]|["”]$/g, ""), r = (v.r || "").trim().replace(/\s+(RVR\s?1909|RVC)$/i, "");   // no version, saves space
     if (!t) return;
     var pal = ("“" + t + "”" + (r ? "." : "")).split(/\s+/).map(function (w) { return { w: w, b: false }; });
     if (r) pal.push({ w: r.replace(/\s+/g, " "), b: true });   // the reference never splits
