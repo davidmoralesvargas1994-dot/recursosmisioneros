@@ -67,6 +67,7 @@
     var n = solo(datos.tel);
     if (n.length >= 7) return "https://wa.me/" + n;
     var w = (datos.web || "").trim();
+    if (w && w.indexOf("@") > 0) return "mailto:" + w;
     if (w) return /^https?:\/\//i.test(w) ? w : "https://" + w;
     return "https://www.recursosmisioneros.org";
   }

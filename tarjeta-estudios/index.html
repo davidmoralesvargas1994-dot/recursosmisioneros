@@ -84,11 +84,8 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
 <label>Tu nombre <span style="font-weight:400">(opcional)</span>
 <input id="nombre" maxlength="30" placeholder="Tu nombre aquí" autocomplete="name">
 </label>
-<label>Página web <span style="font-weight:400">(opcional)</span>
+<label>Página web o tu correo <span style="font-weight:400">(opcional)</span>
 <input id="web" maxlength="40" value="labibliatienerazon.com" autocomplete="url">
-</label>
-<label>Correo <span style="font-weight:400">(opcional)</span>
-<input id="correo" maxlength="40" placeholder="tucorreo@ejemplo.com" inputmode="email" autocomplete="email">
 </label>
 <div class="paso"><span>2</span>Elige el color</div>
 <p class="ayuda" style="margin:-6px 0 0">Cambia las franjas y la palabra «Contáctanos».</p>
@@ -171,21 +168,21 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
 <script>document.querySelectorAll(".pfb .foto").forEach(function(f){f.addEventListener("click",function(){f.classList.toggle("flota")})});</script>
 </footer>
 <script src="qrcode.js"></script>
-<script src="tarjeta.js?v=4"></script>
+<script src="tarjeta.js?v=5"></script>
 <script src="jspdf.umd.min.js"></script>
 <script>
 (function () {
   "use strict";
   function $(id) { return document.getElementById(id); }
   var color = "azul", logo = true;
-  function datos() { return { nombre: $("nombre").value.trim(), tel: $("tel").value.trim(), web: $("web").value.trim(), correo: $("correo").value.trim(), color: color, logo: logo }; }
+  function datos() { return { nombre: $("nombre").value.trim(), tel: $("tel").value.trim(), web: $("web").value.trim(), correo: "", color: color, logo: logo }; }
   function dibujar() {
     TarjetaEstudios.cargar().then(function () {
       var d = datos(); TarjetaEstudios.frente($("cf"), d); TarjetaEstudios.reverso($("cr"), d);
       $("dest").textContent = "El código QR lleva a: " + TarjetaEstudios.destino(d).replace(/^https:\/\//, "");
     });
   }
-  $("nombre").oninput = $("tel").oninput = $("web").oninput = $("correo").oninput = dibujar;
+  $("nombre").oninput = $("tel").oninput = $("web").oninput = dibujar;
   [].forEach.call(document.querySelectorAll(".colores button"), function (b) {
     b.onclick = function () { color = b.getAttribute("data-c"); [].forEach.call(document.querySelectorAll(".colores button"), function (x) { x.setAttribute("aria-pressed", x === b); }); dibujar(); };
   });
