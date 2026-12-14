@@ -22,3 +22,20 @@
     Header set Cache-Control "no-cache, must-revalidate"
   </IfModule>
 </FilesMatch>
+
+# PDFs with ?descargar=1 are sent as a download (phones and in-app browsers
+# such as WhatsApp or Facebook ignore the HTML "download" attribute)
+<IfModule mod_setenvif.c>
+  SetEnvIf Query_String "(^|&)descargar=1(&|$)" FORZAR_DESCARGA
+</IfModule>
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{QUERY_STRING} (^|&)descargar=1(&|$)
+  RewriteRule \.pdf$ - [E=FORZAR_DESCARGA:1]
+</IfModule>
+<FilesMatch "\.pdf$">
+  <IfModule mod_headers.c>
+    Header set Content-Disposition "attachment" env=FORZAR_DESCARGA
+    Header set Content-Disposition "attachment" env=REDIRECT_FORZAR_DESCARGA
+  </IfModule>
+</FilesMatch>

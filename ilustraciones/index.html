@@ -397,7 +397,7 @@ img{max-width:100%;display:block}
         '<span class="tag">' + (i === 0 ? 'Más cercana · ' : '') + esc(datos.b[h[0]][1]) + '</span>' +
         '<h3>' + esc(h[2]) + '</h3>' +
         '<span class="meta">' + (h[3] ? esc(h[3]) + ' · ' : '') + 'página ' + h[1] + '</span>' +
-        '<div class="acc"><a class="ab" href="' + pdf + '#page=' + h[1] + '" target="_blank" rel="noopener">LEER LA HISTORIA</a><a class="de" href="' + pdf + '" download>DESCARGAR PDF</a></div>' +
+        '<div class="acc"><a class="ab" href="' + pdf + '#page=' + h[1] + '" target="_blank" rel="noopener">LEER LA HISTORIA</a><a class="de" href="' + pdf + '?descargar=1" download>DESCARGAR PDF</a></div>' +
         '</div></article>';
     });
     res.innerHTML = html + '</div>';
@@ -554,7 +554,7 @@ LIBROS.forEach(function (l) {
   row.querySelector("b").textContent = l[1];
   row.querySelector("small").textContent = l[2] + " · PDF · " + l[3];
   var v = row.querySelector("a.ver"); v.href = pdf; v.setAttribute("aria-label", "Ver en línea: " + l[1]);
-  var d = row.querySelector("a.dl"); d.href = pdf; d.setAttribute("download", l[0] + ".pdf"); d.setAttribute("aria-label", "Descargar PDF: " + l[1]);
+  var d = row.querySelector("a.dl"); d.href = pdf + "?descargar=1"; d.setAttribute("download", l[0] + ".pdf"); d.setAttribute("aria-label", "Descargar PDF: " + l[1]);
   lista.appendChild(row);
 });
 
