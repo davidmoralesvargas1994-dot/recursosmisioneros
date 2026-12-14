@@ -178,7 +178,7 @@ html body .rmc2b .card:hover{transform:translateY(-10px);box-shadow:0 46px 80px 
 .mundo-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#0d1830;color:#fff;border:1px solid #d8b44a;padding:12px 18px;border-radius:12px;font:400 14px Outfit,sans-serif;opacity:0;transition:.25s;z-index:999;pointer-events:none;max-width:90vw;text-align:center}
 .mundo-toast.on{opacity:1;transform:translateX(-50%)}
 @media (max-width:860px){.mundo .share{grid-template-columns:1fr}}
-@media (max-width:640px){.mundo{padding:72px 18px 56px}.mundo .mapx{left:0;transform:none;width:auto;margin:30px -18px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.mundo .mapx::-webkit-scrollbar{display:none}.mundo .mapx .map{width:250%;max-width:none;border-radius:0;margin-top:0}.mundo .maphint{display:block;margin:10px 0 0;text-align:center;font-size:13px;color:#6b7590}.mundo .cards{grid-template-columns:1fr;max-width:360px}.mundo .flag{width:40px;height:30px}.mundo .share{grid-template-columns:1fr;text-align:center}.mundo .btns{grid-template-columns:1fr}.mundo .verse{font-size:18px}}
+@media (max-width:640px){.mundo{padding:72px 18px 56px}.mundo .mapx{left:0;transform:none;width:auto;margin:30px -18px 0;overflow:hidden}.mundo .mapx .map{width:110%;max-width:none;margin:0 0 0 -5%;border-radius:0}.mundo .cards{grid-template-columns:1fr;max-width:360px}.mundo .flag{width:40px;height:30px}.mundo .share{grid-template-columns:1fr;text-align:center}.mundo .btns{grid-template-columns:1fr}.mundo .verse{font-size:18px}}
 @media (prefers-reduced-motion:reduce){.mundo .arc,.mundo .halo,.mundo .live i{animation:none}.mundo .travel{display:none}}
 </style>
 <style id="mundo-blanco">
@@ -737,8 +737,19 @@ play();})();
 .vrb .meta{font-size:13.5px;line-height:1.45;color:#5a6478}
 .vrb .meta b{display:block;color:#0d1830}
 .vrb .im{position:relative;align-self:stretch;display:flex;align-items:center;justify-content:center}
-.vrb .im img{position:relative;width:118%;max-width:600px;height:auto;margin:-60px -40px -60px 0}
-@media (max-width:900px){.vrb{padding:56px 16px}.vrb .card{grid-template-columns:1fr}.vrb .im{order:-1;padding-top:28px}.vrb .im img{width:100%;max-width:340px;margin:0}.vrb .tx{padding:30px 22px 36px}@media (prefers-reduced-motion:reduce){.vrb .bt{transition:none}.vrb .bt:hover{transform:none}}
+.vrb .vbook{all:unset;box-sizing:border-box;display:block;width:100%;max-width:580px;padding:40px 24px 30px;cursor:pointer;perspective:1800px;-webkit-tap-highlight-color:transparent}
+.vrb .vb{position:relative;display:block;width:100%;aspect-ratio:1280/791;transform-style:preserve-3d;transform:translateX(-25%) rotateX(10deg) rotateZ(-4deg);transition:transform 1.3s cubic-bezier(.5,.05,.2,1)}
+.vrb .vb img{position:absolute;top:0;height:100%;width:100%;display:block;margin:0;max-width:none;border-radius:2px}
+.vrb .vr{left:50%;width:50%!important;box-shadow:0 26px 44px -16px rgba(13,24,48,.45)}
+.vrb .vleaf{position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transform:translateZ(2px) rotateY(0);transition:transform 1.3s cubic-bezier(.5,.05,.2,1)}
+.vrb .vleaf img{left:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:0 26px 44px -16px rgba(13,24,48,.45)}
+.vrb .vleaf .vin{transform:rotateY(180deg)}
+.vrb .vbook.ab .vb{transform:translateX(0) rotateX(0) rotateZ(0)}
+.vrb .vbook.ab .vleaf{transform:translateZ(2px) rotateY(-180deg)}
+.vrb .vhint{display:block;margin-top:22px;text-align:center;font-size:13px;font-weight:600;letter-spacing:.06em;color:#5a6478}
+.vrb .vbook:focus-visible .vb{outline:3px solid #2b4c9b;outline-offset:6px}
+@media (prefers-reduced-motion:reduce){.vrb .vb,.vrb .vleaf{transition:none}}
+@media (max-width:900px){.vrb{padding:56px 16px}.vrb .card{grid-template-columns:1fr}.vrb .im{order:-1;padding-top:28px}.vrb .vbook{max-width:420px;padding:16px 12px 6px}.vrb .tx{padding:30px 22px 36px}@media (prefers-reduced-motion:reduce){.vrb .bt{transition:none}.vrb .bt:hover{transform:none}}
 </style>
 <div class="card">
 <div class="tx">
@@ -751,9 +762,23 @@ play();})();
 </div>
 </div>
 <div class="im">
-<img src="/img/volante-rescate-mockup.webp" width="900" height="805" loading="lazy" alt="Volante impreso «El gran Rescate» con un faro en medio de la tormenta">
+<button class="vbook" type="button" id="vbook" aria-pressed="false" aria-label="Abrir el volante para ver su contenido">
+<span class="vb">
+<img class="vr" src="/img/volante-dentro-der.webp" width="640" height="791" loading="lazy" alt="Interior del volante: Jesucristo es el puente entre Dios y el hombre (Juan 14:6, 1 Timoteo 2:5)">
+<span class="vleaf"><img class="vcov" src="/img/volante-portada.webp" width="640" height="792" loading="lazy" alt="Portada del volante «El gran Rescate» con un faro en la tormenta"><img class="vin" src="/img/volante-dentro-izq.webp" width="640" height="791" loading="lazy" alt="Interior del volante: el pecado nos separa de Dios (Isaías 59:2, Génesis 3:10, Romanos 6:23)"></span>
+</span>
+<span class="vhint">Toca para abrir el volante</span>
+</button>
 </div>
 </div>
+<script>
+/* Leaflet opens and closes by itself; a tap opens or closes it */
+(function(){var b=document.getElementById("vbook");if(!b)return;var h=b.querySelector(".vhint"),auto=!matchMedia("(prefers-reduced-motion: reduce)").matches,quieto=0,ver=true;
+function poner(a){b.classList.toggle("ab",a);b.setAttribute("aria-pressed",a);b.setAttribute("aria-label",a?"Cerrar el volante":"Abrir el volante para ver su contenido");h.textContent=a?"Toca para cerrar el volante":"Toca para abrir el volante"}
+b.addEventListener("click",function(){poner(!b.classList.contains("ab"));quieto=Date.now()+12000});
+if("IntersectionObserver"in window)new IntersectionObserver(function(e){ver=e[0].isIntersecting}).observe(b);
+if(auto){var t=0;setInterval(function(){if(!ver||document.hidden||Date.now()<quieto)return;t++;var a=b.classList.contains("ab");if((a&&t>=4)||(!a&&t>=2)){poner(!a);t=0}},1000)}})();
+</script>
 </section>
 
 
