@@ -14,11 +14,12 @@
     ["JC Caps", "fuentes/montserrat-latin-500-normal.woff2", "500", "normal"],
     ["JC Phone", "fuentes/poppins-latin-400-italic.woff2", "400", "italic"],
     ["JC Ref", "fuentes/poppins-latin-600-normal.woff2", "600", "normal"],
+    ["JC Ref", "fuentes/poppins-latin-400-normal.woff2", "400", "normal"],
     ["JC Sans", "fuentes/outfit-latin-400-normal.woff2", "400", "normal"],
     ["JC Sans", "fuentes/outfit-latin-600-normal.woff2", "600", "normal"]
   ];
   var img = {};
-  function ruta(lado, tema) { return base + "base-" + lado + (tema && tema !== "azul" ? "-" + tema : "") + ".webp?v=3"; }
+  function ruta(lado, tema) { return base + "base-" + lado + (tema && tema !== "azul" ? "-" + tema : "") + ".webp?v=4"; }
   function cargarTema(tema) {   // loads the two base images of a colour
     return Promise.all(["frente", "frente-sl", "reverso"].map(function (lado) {
       var k = lado + "-" + (tema || "azul");
@@ -74,6 +75,7 @@
     var ctx = base_(canvas, "reverso", datos.tema);
     var claro = datos.tema === "blanco";
     ctx.scale(canvas.width / RW, canvas.height / RH);
+    frase(ctx, (datos.frase || "").trim() || "La riqueza más grande del mundo es tener a Cristo en nuestro corazón", claro);
     var franja = datos.franja || (datos.tema === "negro" ? "oro" : "");
     if (franja === "oro") {           // gold band, dark text
       var gb = ctx.createLinearGradient(0, 204, 0, 362);
@@ -153,6 +155,37 @@
       });
       y += lh;
     });
+  }
+
+  // top phrase: one or two centred lines
+  function frase(ctx, t, claro) {
+    t = t.replace(/\.$/, "");
+    var px = 48, l;
+    do {
+      ctx.font = "400 " + px + "px 'JC Ref', sans-serif";
+      l = partirEn(ctx, t, 1150); px -= 1;
+    } while (l.length > 2 && px > 20);
+    if (l.length === 2) {   // balance the two lines
+      var pal = t.split(" "), mejor = null;
+      for (var i = 1; i < pal.length; i++) {
+        var a = pal.slice(0, i).join(" "), b = pal.slice(i).join(" ");
+        var d = Math.abs(ctx.measureText(a).width - ctx.measureText(b).width);
+        if (ctx.measureText(a).width <= 1150 && ctx.measureText(b).width <= 1150 && (!mejor || d < mejor.d)) mejor = { a: a, b: b, d: d };
+      }
+      if (mejor) l = [mejor.a, mejor.b];
+    }
+    ctx.fillStyle = claro ? "#0e1e48" : "#ffffff"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+    var ys = l.length === 1 ? [118] : [88, 147];
+    l.forEach(function (x, i) { ctx.fillText(x, 665, ys[i]); });
+  }
+  function partirEn(ctx, t, maxW) {
+    var out = [], l = "";
+    t.split(" ").forEach(function (p) {
+      var pr = l ? l + " " + p : p;
+      if (ctx.measureText(pr).width > maxW && l) { out.push(l); l = p; } else l = pr;
+    });
+    if (l) out.push(l);
+    return out;
   }
 
   function tarjeta(dibujo, datos, w) {
