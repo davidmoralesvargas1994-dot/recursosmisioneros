@@ -19,7 +19,7 @@
     ["TE Script", "fuentes/dancing-script-latin-700-normal.woff2", "700"],
     ["TE Serif", "fuentes/eb-garamond-latin-500-normal.woff2", "500"]
   ];
-  var anillo = null, anilloColor = null, listas = null;
+  var anillo = null, anilloColor = null, papel = null, listas = null;
 
   function cargar() {
     if (listas) return listas;
@@ -29,6 +29,7 @@
     });
     f.push(new Promise(function (ok) { var i = new Image(); i.onload = function () { anillo = i; ok(); }; i.onerror = ok; i.src = base + "anillo.png"; }));
     f.push(new Promise(function (ok) { var i = new Image(); i.onload = function () { anilloColor = i; ok(); }; i.onerror = ok; i.src = base + "anillo-color.png?v=1"; }));
+    f.push(new Promise(function (ok) { var i = new Image(); i.onload = function () { papel = i; ok(); }; i.onerror = ok; i.src = base + "papel.jpg"; }));
     listas = Promise.all(f);
     return listas;
   }
@@ -55,7 +56,7 @@
     ctx.save(); una(); ctx.translate(W, H); ctx.rotate(Math.PI); una(); ctx.restore();
   }
 
-  function fondo(ctx, c) { ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H); esquinas(ctx, c); }
+  function fondo(ctx, c, conPapel) { ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H); if (conPapel && papel) ctx.drawImage(papel, 0, 0, W, H); esquinas(ctx, c); }
 
   function ajustar(ctx, t, fuente, px, max) {
     do { ctx.font = fuente.replace("{px}", px); px -= 1; } while (ctx.measureText(t).width > max && px > 8);
@@ -84,24 +85,29 @@
     // logo in the centre (error correction H keeps it readable)
     var d = s * 0.22, cx = x + s / 2, cy = y + s / 2;
     ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(cx, cy, d * 0.62, 0, Math.PI * 2); ctx.fill();
-    logo(ctx, cx, cy, d, color);
+    if (anilloColor) ctx.drawImage(anilloColor, cx - d / 2, cy - d / 2, d, d); else logo(ctx, cx, cy, d, color);
   }
 
-  function whatsapp(ctx, x, y, d, color) {   // simple WhatsApp-style glyph
-    ctx.save(); ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = d * 0.09;
-    ctx.beginPath(); ctx.arc(x, y, d * 0.42, Math.PI * 0.78, Math.PI * 2.62); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(x - d * 0.31, y + d * 0.27); ctx.lineTo(x - d * 0.44, y + d * 0.46); ctx.lineTo(x - d * 0.2, y + d * 0.39); ctx.closePath(); ctx.fill();
-    ctx.translate(x, y); ctx.rotate(-0.35);
-    ctx.beginPath(); ctx.moveTo(-d * 0.15, -d * 0.2);
-    ctx.quadraticCurveTo(-d * 0.24, d * 0.08, d * 0.12, d * 0.22);
-    ctx.lineWidth = d * 0.13; ctx.lineCap = "round"; ctx.stroke();
-    ctx.restore();
+  // WhatsApp-style glyph: ring with a pointed tail at the bottom left and a handset inside
+  var PHONE = new Path2D("M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z");
+  function whatsapp(ctx, x, y, d, color) {
+    var s = 200, c = document.createElement("canvas"); c.width = c.height = s;
+    var g = c.getContext("2d"), m = s / 2, R = s * 0.44, r = s * 0.35;
+    g.fillStyle = color;
+    g.beginPath(); g.arc(m, m, R, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.moveTo(s * 0.17, s * 0.66); g.lineTo(s * 0.05, s * 0.96); g.lineTo(s * 0.36, s * 0.84); g.closePath(); g.fill();
+    g.globalCompositeOperation = "destination-out";
+    g.beginPath(); g.arc(m, m, r, 0, Math.PI * 2); g.fill();
+    g.globalCompositeOperation = "source-over";
+    var k = s * 0.52 / 24; g.save(); g.translate(m - 12 * k, m - 12 * k); g.scale(k, k); g.fill(PHONE); g.restore();
+    ctx.drawImage(c, x - d / 2, y - d / 2, d, d);
   }
+
 
   function frente(canvas, datos) {
     var ctx = canvas.getContext("2d"), c = col(datos);
     ctx.save(); ctx.scale(canvas.width / W, canvas.height / H);
-    fondo(ctx, c);
+    fondo(ctx, c, datos.papel);
     qr(ctx, 56, 104, 360, destino(datos), "#111111");
     var x = 462, max = W - x - 34;
     ctx.fillStyle = "#111111"; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
@@ -131,7 +137,7 @@
   function reverso(canvas, datos) {
     var ctx = canvas.getContext("2d"), c = col(datos);
     ctx.save(); ctx.scale(canvas.width / W, canvas.height / H);
-    fondo(ctx, c);
+    fondo(ctx, c, datos.papel);
     ctx.fillStyle = "#111111"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
     ctx.font = "800 112px 'TE Sans', sans-serif"; ctx.fillText("CONOCE", W / 2, 162);
     var bw = ctx.measureText("CONOCE").width;
