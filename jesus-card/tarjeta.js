@@ -74,7 +74,18 @@
     var ctx = base_(canvas, "reverso", datos.tema);
     var claro = datos.tema === "blanco";
     ctx.scale(canvas.width / RW, canvas.height / RH);
-    versiculo(ctx, datos.verso || VERSO);
+    var franja = datos.franja || (datos.tema === "negro" ? "oro" : "");
+    if (franja === "oro") {           // gold band, dark text
+      var gb = ctx.createLinearGradient(0, 204, 0, 362);
+      gb.addColorStop(0, "#f7d774"); gb.addColorStop(.5, "#e9b83a"); gb.addColorStop(1, "#c08a12");
+      ctx.fillStyle = gb; ctx.fillRect(0, 204, RW, 158);
+    } else if (franja === "linea") {  // black band framed by gold lines
+      ctx.fillStyle = "#000"; ctx.fillRect(0, 204, RW, 158);
+      var gl = ctx.createLinearGradient(0, 0, RW, 0);
+      gl.addColorStop(0, "rgba(233,184,58,0)"); gl.addColorStop(.15, "#e9b83a"); gl.addColorStop(.85, "#e9b83a"); gl.addColorStop(1, "rgba(233,184,58,0)");
+      ctx.fillStyle = gl; ctx.fillRect(0, 204, RW, 4); ctx.fillRect(0, 358, RW, 4);
+    }
+    versiculo(ctx, datos.verso || VERSO, franja);
     // phone in the white strip
     var tel = (datos.contacto || "").trim();
     ctx.textBaseline = "middle"; ctx.textAlign = "right";
@@ -109,7 +120,7 @@
   var VERSO = { t: "La bendición del Señor es un tesoro; nunca viene acompañada de tristeza", r: "Proverbios 10:22 RVC" };
 
   // verse (italic, in quotes) + reference (bold), centred in the black band
-  function versiculo(ctx, v) {
+  function versiculo(ctx, v, franja) {
     var t = (v.t || "").trim().replace(/^["“]|["”]$/g, ""), r = (v.r || "").trim();
     if (!t) return;
     var pal = ("“" + t + "”" + (r ? "." : "")).split(/\s+/).map(function (w) { return { w: w, b: false }; });
@@ -130,14 +141,15 @@
     }
     do { filas = partir(); lh = px * 1.28; px -= 1; } while ((filas.length * lh > 138 || filas.length > 4) && px > 16);
     px += 1;
-    ctx.fillStyle = "#ffffff"; ctx.textBaseline = "middle"; ctx.textAlign = "left";
-    var y = 287 - (filas.length - 1) * lh / 2;
+    var cT = franja === "oro" ? "#1a1408" : "#ffffff", cR = franja === "oro" ? "#000000" : franja === "linea" ? "#f2c94c" : "#ffffff";
+    ctx.textBaseline = "middle"; ctx.textAlign = "left";
+    var y = 283 - (filas.length - 1) * lh / 2;
     filas.forEach(function (f) {
       var x = 665 - f.w / 2;
       f.p.forEach(function (p, i) {
         ctx.font = fuente(p.b); var sp = ctx.measureText(" ").width;
         if (i) x += sp;
-        ctx.fillText(p.w, x, y); x += ctx.measureText(p.w).width;
+        ctx.fillStyle = p.b ? cR : cT; ctx.fillText(p.w, x, y); x += ctx.measureText(p.w).width;
       });
       y += lh;
     });
