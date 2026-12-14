@@ -208,5 +208,28 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 </footer>
 
 </div>
+<script>
+/* Reliable PDF downloads on phones and Safari: fetch the file and save it as a blob.
+   Falls back to the normal link (the server already sends it as a download). */
+(function(){
+  var ua=navigator.userAgent||"";
+  var inApp=/FBAN|FBAV|Instagram|Line\/|WhatsApp|; wv\)/i.test(ua);
+  document.addEventListener("click",function(e){
+    var a=e.target.closest&&e.target.closest('a[href*="descargar=1"]');
+    if(!a||inApp||!window.fetch||!window.URL||!URL.createObjectURL)return;
+    e.preventDefault();
+    var href=a.href, nombre=a.getAttribute("download")||decodeURIComponent(href.split("?")[0].split("/").pop());
+    var txt=a.innerHTML; a.setAttribute("aria-busy","true"); a.style.opacity=".7"; a.textContent="Descargando…";
+    fetch(href).then(function(r){if(!r.ok)throw 0;return r.blob();}).then(function(b){
+      var u=URL.createObjectURL(new Blob([b],{type:"application/pdf"}));
+      var t=document.createElement("a"); t.href=u; t.download=nombre; t.style.display="none";
+      document.body.appendChild(t); t.click();
+      setTimeout(function(){URL.revokeObjectURL(u); t.remove();},60000);
+    }).catch(function(){ location.href=href; }).then(function(){
+      a.innerHTML=txt; a.style.opacity=""; a.removeAttribute("aria-busy");
+    });
+  });
+})();
+</script>
 </body>
 </html>
