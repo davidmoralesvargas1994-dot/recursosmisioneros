@@ -182,10 +182,10 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
   var VOL = {
     faro: { W: 595.5, H: 368.25, p1: "faro-1.jpg?v=2", p1q: "faro-1-sinqr.jpg", p2: "faro-2.jpg", nombre: "Volante-Rescate",
       tel: { x: 157.2, y: 298.4, font: "italic 700 9.4px 'VE Sans'" },
-      dir: { cx: 176, x0: 84, y: 318, lh: 11.5, font: "400 8.8px 'VE Sans'", max: 190 }, color: "#141414" },
+      dir: { cx: 176, x0: 97, y: 318, lh: 11.5, font: "400 8.8px 'VE Sans'", max: 185 }, color: "#141414" },
     col: { W: 595.276, H: 368.504, p1: "col-1.jpg?v=2", p1q: "col-1-sinqr.jpg", p2: "col-2.jpg", nombre: "Volante-Rescate-Colombia",
       tel: { x: 167.6, y: 274, font: "500 10.6px 'VE Serif'" },
-      dir: { cx: 180, x0: 96, y: 297, lh: 13, font: "400 10.2px 'VE Serif'", max: 175 }, color: "#0a0a0a" }
+      dir: { cx: 180, x0: 110, y: 297, lh: 13, font: "400 10.2px 'VE Serif'", max: 180 }, color: "#0a0a0a" }
   };
   var FUENTES = [["VE Sans", "fuentes/open-sans-latin-400-normal.woff2", "400", "normal"], ["VE Sans", "fuentes/open-sans-latin-700-italic.woff2", "700", "italic"],
     ["VE Serif", "fuentes/eb-garamond-latin-400-normal.woff2", "400", "normal"], ["VE Serif", "fuentes/eb-garamond-latin-500-normal.woff2", "500", "normal"]];
@@ -208,9 +208,9 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
     if (datos.lab) {   // "Dirección:" label, then the address (or blank space to write by hand)
       ctx.font = v.dir.font; ctx.textAlign = "left";
       lineas(ctx, "Dirección: " + (datos.dir || ""), v.dir.max).forEach(function (l, i) { ctx.fillText(l, v.dir.x0, v.dir.y + i * v.dir.lh); });
-    } else if (datos.dir) {
-      ctx.font = v.dir.font; ctx.textAlign = "center";
-      lineas(ctx, datos.dir, v.dir.max).forEach(function (l, i) { ctx.fillText(l, v.dir.cx, v.dir.y + i * v.dir.lh); });
+    } else if (datos.dir) {   // aligned with "Contáctanos:"
+      ctx.font = v.dir.font; ctx.textAlign = "left";
+      lineas(ctx, datos.dir, v.dir.max).forEach(function (l, i) { ctx.fillText(l, v.dir.x0, v.dir.y + i * v.dir.lh); });
     }
     ctx.restore();
   }
