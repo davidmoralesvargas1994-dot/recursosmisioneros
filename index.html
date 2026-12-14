@@ -128,6 +128,9 @@ html body .rmc2b .card:hover{transform:translateY(-10px);box-shadow:0 46px 80px 
 .mundo .sub{margin:14px 0 0;font-size:18px;font-weight:300;line-height:1.55;color:#c3cbdc}
 .mundo .map{position:relative;margin-top:40px;width:100%;aspect-ratio:2000/667;border-radius:22px;overflow:hidden;background:#0d1d3a url(/img/mapa-mundial.webp?v=2) center/100% 100% no-repeat;box-shadow:0 40px 80px rgba(0,0,0,.4)}
 .mundo .map:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,18,40,.55),rgba(8,18,40,.4) 50%,rgba(8,18,40,.7));pointer-events:none}
+.mundo .mapx{position:relative;left:50%;width:min(1480px,calc(100vw - 56px));transform:translateX(-50%)}
+.mundo .mapx .map{width:100%}
+.mundo .maphint{display:none}
 .mundo .map svg{position:absolute;inset:0;width:100%;height:100%;z-index:1}
 .mundo .arc{fill:none;stroke:#f0d68a;stroke-width:1.4;stroke-dasharray:5 7;opacity:.75;animation:mundo-dash 26s linear infinite}
 @keyframes mundo-dash{to{stroke-dashoffset:-600}}
@@ -175,7 +178,7 @@ html body .rmc2b .card:hover{transform:translateY(-10px);box-shadow:0 46px 80px 
 .mundo-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#0d1830;color:#fff;border:1px solid #d8b44a;padding:12px 18px;border-radius:12px;font:400 14px Outfit,sans-serif;opacity:0;transition:.25s;z-index:999;pointer-events:none;max-width:90vw;text-align:center}
 .mundo-toast.on{opacity:1;transform:translateX(-50%)}
 @media (max-width:860px){.mundo .share{grid-template-columns:1fr}}
-@media (max-width:640px){.mundo{padding:72px 18px 56px}.mundo .map{border-radius:14px;margin-top:30px}.mundo .cards{grid-template-columns:1fr;max-width:360px}.mundo .flag{width:40px;height:30px}.mundo .share{grid-template-columns:1fr;text-align:center}.mundo .btns{grid-template-columns:1fr}.mundo .verse{font-size:18px}}
+@media (max-width:640px){.mundo{padding:72px 18px 56px}.mundo .mapx{left:0;transform:none;width:auto;margin:30px -18px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.mundo .mapx::-webkit-scrollbar{display:none}.mundo .mapx .map{width:250%;max-width:none;border-radius:0;margin-top:0}.mundo .maphint{display:block;margin:10px 0 0;text-align:center;font-size:13px;color:#6b7590}.mundo .cards{grid-template-columns:1fr;max-width:360px}.mundo .flag{width:40px;height:30px}.mundo .share{grid-template-columns:1fr;text-align:center}.mundo .btns{grid-template-columns:1fr}.mundo .verse{font-size:18px}}
 @media (prefers-reduced-motion:reduce){.mundo .arc,.mundo .halo,.mundo .live i{animation:none}.mundo .travel{display:none}}
 </style>
 <style id="mundo-blanco">
@@ -202,7 +205,7 @@ html body .mundo .verse small{color:#6b7590}
 
 <div class="in">
 <div class="head"><div class="eyebrow">Unidos por un mismo propósito</div><h2 id="mundo-t">Una misión que <em>trasciende fronteras</em></h2><p class="sub">Juntos llevamos el mensaje de esperanza a cada rincón del mundo.</p></div>
-<div class="map" data-map role="img" aria-label="Mapa mundial con los países desde donde se visita la plataforma"></div>
+<div class="mapx" data-mapx><div class="map" data-map role="img" aria-label="Mapa mundial con los países desde donde se visita la plataforma"></div></div><p class="maphint">Desliza el mapa para ver todo el mundo</p>
 <div class="cards">
 <div class="card"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div><div><div class="n" data-k="total">0</div><div class="t">Usuarios de la plataforma</div></div></div>
 <div class="card"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg></div><div><div class="n" data-k="paises">0</div><div class="t">Países que ya usan la plataforma</div></div></div>
@@ -252,10 +255,13 @@ function render(data){
  if(S._seen){nT.textContent=fmt(total);nP.textContent=fmt(C.length)}
 }
 render(FALLBACK);
+// phone: the map is wider than the screen; start on Latin America
+var MX=S.querySelector('[data-mapx]');function irA(x){if(MX.scrollWidth>MX.clientWidth+4)MX.scrollTo({left:x/2000*MX.scrollWidth-MX.clientWidth/2,behavior:'smooth'})}
+setTimeout(function(){if(MX.scrollWidth>MX.clientWidth+4)MX.scrollLeft=0.29*MX.scrollWidth-MX.clientWidth/2},50);
 fetch('/data/estadisticas.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.paises&&d.paises.length)render(d)}).catch(function(){});
 // tap a flag: show its name and make its point on the map blink green
 function marcar(cod){S.querySelectorAll('.map .sel').forEach(function(x){x.classList.remove('sel')});if(cod)S.querySelectorAll('.map [data-c="'+cod+'"]').forEach(function(x){x.classList.add('sel')})}
-S.querySelectorAll('.flags-v').forEach(function(v){v.addEventListener('click',function(e){var f=e.target.closest('.flag');if(!f)return;var on=!f.classList.contains('on');S.querySelectorAll('.flag.on').forEach(function(x){x.classList.remove('on')});if(on)f.classList.add('on');marcar(on?f.dataset.c:null)});
+S.querySelectorAll('.flags-v').forEach(function(v){v.addEventListener('click',function(e){var f=e.target.closest('.flag');if(!f)return;var on=!f.classList.contains('on');S.querySelectorAll('.flag.on').forEach(function(x){x.classList.remove('on')});if(on)f.classList.add('on');marcar(on?f.dataset.c:null);if(on&&G[f.dataset.c])irA(G[f.dataset.c][2])});
  v.addEventListener('mouseover',function(e){var f=e.target.closest('.flag');if(f&&!S.querySelector('.flag.on'))marcar(f.dataset.c)});
  v.addEventListener('mouseleave',function(){if(!S.querySelector('.flag.on'))marcar(null)})});
 var T=document.getElementById('mundo-toast');function toast(m){T.textContent=m;T.classList.add('on');clearTimeout(T._h);T._h=setTimeout(function(){T.classList.remove('on')},2800)}
