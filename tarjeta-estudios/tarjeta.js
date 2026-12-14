@@ -148,15 +148,15 @@
     ctx.font = "800 38px 'TE Sans', sans-serif"; ctx.fillText("TU", W / 2, 222);
     ctx.fillRect(W / 2 - ancho / 2, 207, ancho / 2 - 42, 4); ctx.fillRect(W / 2 + 42, 207, ancho / 2 - 42, 4);
     // "Contáctanos" in the chosen colour, with a brush line
-    ctx.fillStyle = c.a; ctx.font = "700 80px 'TE Script', cursive"; ctx.fillText("Contáctanos", 372, 410);
+    ctx.fillStyle = c.a; ctx.font = "700 80px 'TE Script', cursive"; ctx.fillText("Contáctanos", 470, 408);
     ctx.strokeStyle = c.a; ctx.lineCap = "round";
-    ctx.beginPath(); ctx.moveTo(252, 444); ctx.quadraticCurveTo(372, 430, 492, 438);
+    ctx.beginPath(); ctx.moveTo(350, 442); ctx.quadraticCurveTo(470, 428, 590, 436);
     ctx.lineWidth = 8; ctx.stroke();
     // Rescate logo
     if (datos.logo !== false) {
       // lifebuoy (dark with yellow bands) on the left, then RESCATE
-      if (anilloColor) ctx.drawImage(anilloColor, 588, 420, 74, 74);
-      ctx.fillStyle = "#111111"; ctx.textAlign = "left"; ctx.font = "500 34px 'TE Serif', serif"; ctx.fillText("RESCATE", 670, 470);
+      if (anilloColor) ctx.drawImage(anilloColor, 40, 448, 70, 70);
+      ctx.fillStyle = "#111111"; ctx.textAlign = "left"; ctx.font = "500 34px 'TE Serif', serif"; ctx.fillText("RESCATE", 120, 496);
     }
     ctx.restore();
   }
