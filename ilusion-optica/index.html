@@ -108,13 +108,10 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
 <div class="acc">
 <button type="button" class="b-pdf" id="bpdf">Descargar PDF para imprimir</button>
 </div>
-<p class="nota">PDF tamaño carta de 2 páginas: 4 tarjetas (2 pares) por hoja. Imprime a doble cara (borde largo) en cartulina y recorta por el borde de cada tarjeta.</p>
+<p class="nota">PDF de una hoja tamaño carta: arriba el frente de las dos tarjetas y abajo su reverso. Recorta cada pieza y pega el reverso detrás de su tarjeta.</p>
 </form>
 <div class="vista" aria-live="polite">
-<p class="et">Frente</p>
-<canvas id="c1" role="img" aria-label="Vista previa del frente de la hoja"></canvas>
-<p class="et">Reverso</p>
-<canvas id="c2" role="img" aria-label="Vista previa del reverso de la hoja"></canvas>
+<canvas id="c1" role="img" aria-label="Vista previa de la hoja: frente arriba y reverso abajo"></canvas>
 </div>
 </div>
 </main>
@@ -172,7 +169,7 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
 <script>document.querySelectorAll(".pfb .foto").forEach(function(f){f.addEventListener("click",function(){f.classList.toggle("flota")})});</script>
 </footer>
 <script src="qrcode.js"></script>
-<script src="ilusion.js"></script>
+<script src="ilusion.js?v=2"></script>
 <script src="jspdf.umd.min.js"></script>
 <script>
 (function () {
@@ -180,7 +177,7 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
   function $(id) { return document.getElementById(id); }
   var color = "azul";
   function datos() { return { nombre: $("nombre").value.trim(), tel: $("tel").value.trim(), verso: +$("verso").value, color: color, qrwa: $("dwa").getAttribute("aria-pressed") === "true" }; }
-  function dibujar() { Ilusion.cargar().then(function () { var d = datos(); Ilusion.pagina($("c1"), "frente", d, 4); Ilusion.pagina($("c2"), "reverso", d, 4); }); }
+  function dibujar() { Ilusion.cargar().then(function () { var d = datos(); Ilusion.pagina($("c1"), "hoja", d, 4); }); }
   $("nombre").oninput = $("tel").oninput = dibujar; $("verso").onchange = dibujar;
   $("dwa").onclick = function () { this.setAttribute("aria-pressed", this.getAttribute("aria-pressed") !== "true"); dibujar(); };
   [].forEach.call(document.querySelectorAll(".colores button"), function (b) {
@@ -196,8 +193,7 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
     var b = this, t = b.textContent; b.disabled = true; b.textContent = "Preparando…";
     Ilusion.cargar().then(function () {
       var d = datos(), doc = new window.jspdf.jsPDF({ unit: "mm", format: "letter" }), c = document.createElement("canvas");
-      Ilusion.pagina(c, "frente", d, 11.8); doc.addImage(c.toDataURL("image/jpeg", 0.9), "JPEG", 0, 0, Ilusion.PW, Ilusion.PH);
-      doc.addPage(); Ilusion.pagina(c, "reverso", d, 11.8); doc.addImage(c.toDataURL("image/jpeg", 0.9), "JPEG", 0, 0, Ilusion.PW, Ilusion.PH);
+      Ilusion.pagina(c, "hoja", d, 11.8); doc.addImage(c.toDataURL("image/jpeg", 0.9), "JPEG", 0, 0, Ilusion.PW, Ilusion.PH);
       guardar(doc.output("blob"), "Tarjetas-Ilusion-Optica.pdf");
     }).then(function () { b.disabled = false; b.textContent = t; });
   };

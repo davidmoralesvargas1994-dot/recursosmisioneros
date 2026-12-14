@@ -16,7 +16,7 @@
     { t: "Hay camino que al hombre parece derecho; empero su fin son caminos de muerte.", r: "Proverbios 14:12" }
   ];
   // centres of curvature of the four cards on the front page
-  var CX = [172, 237], CY = [75, 205];
+  var CX = [172, 237], CY = [82, 212];
   var base = (document.currentScript && document.currentScript.src || "").replace(/[^/]*$/, "");
   var listas = null;
   function cargar() {
@@ -68,23 +68,22 @@
     bloques.forEach(function (b) { yy += (b.gap || 1); ctx.font = b.f; b.l.forEach(function (l) { yy += b.lh; ctx.fillText(l, x, yy - 0.8); }); });
     if (conQR) qr(ctx, x - qs / 2, yy + 2, qs, "https://wa.me/" + n);
   }
-  // one page: lado "frente" or "reverso"; k = pixels per mm
+  // one sheet: one pair (front) on top and its back below
   function pagina(canvas, lado, datos, k) {
     canvas.width = Math.round(PW * k); canvas.height = Math.round(PH * k);
     var ctx = canvas.getContext("2d"), par = PARES[datos.color] || PARES.azul;
     ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.save(); ctx.scale(k, k);
-    CY.forEach(function (cy) {
-      CX.forEach(function (cx, i) {
-        if (lado === "frente") { forma(ctx, cx, cy, 1); relleno(ctx, par[i]); }
-        else {
-          var mx = PW - cx; forma(ctx, mx, cy, -1); relleno(ctx, par[i]);
-          reverso(ctx, mx + (R + r) / 2 * Math.cos(0) - 0, cy, datos);
-        }
-      });
-    });
-    ctx.fillStyle = "#8a90a0"; ctx.textAlign = "center"; ctx.font = "500 3px 'IO Sans', sans-serif";
-    ctx.fillText(lado === "frente" ? "Recorta por el borde de cada tarjeta · recursosmisioneros.org" : "Reverso · imprime a doble cara (borde largo)", PW / 2, PH - 8);
+    function etiqueta(t, y) {
+      ctx.fillStyle = "#8a90a0"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+      ctx.font = "700 3.4px 'IO Sans', sans-serif"; ctx.fillText(t, PW / 2, y);
+    }
+    etiqueta("FRENTE", 22);
+    CX.forEach(function (cx, i) { forma(ctx, cx, CY[0], 1); relleno(ctx, par[i]); });
+    etiqueta("REVERSO", 152);
+    CX.forEach(function (cx, i) { var mx = PW - cx; forma(ctx, mx, CY[1], -1); relleno(ctx, par[i]); reverso(ctx, mx + (R + r) / 2, CY[1], datos); });
+    ctx.fillStyle = "#8a90a0"; ctx.font = "500 3px 'IO Sans', sans-serif";
+    ctx.fillText("Recorta cada tarjeta por su borde · recursosmisioneros.org", PW / 2, PH - 8);
     ctx.restore();
   }
   global.Ilusion = { PW: PW, PH: PH, PARES: PARES, VERSOS: VERSOS, cargar: cargar, pagina: pagina };
