@@ -748,7 +748,6 @@ play();})();
 .vrb .vbook.ab .vleaf{transform:translateZ(2px) rotateY(-180deg)}
 .vrb .vhint{display:block;margin-top:22px;text-align:center;font-size:13px;font-weight:600;letter-spacing:.06em;color:#5a6478}
 .vrb .vbook:focus-visible .vb{outline:3px solid #2b4c9b;outline-offset:6px}
-@media (prefers-reduced-motion:reduce){.vrb .vb,.vrb .vleaf{transition:none}}
 @media (max-width:900px){.vrb{padding:56px 16px}.vrb .card{grid-template-columns:1fr}.vrb .im{order:-1;padding-top:28px}.vrb .vbook{max-width:420px;padding:16px 12px 6px}.vrb .tx{padding:30px 22px 36px}@media (prefers-reduced-motion:reduce){.vrb .bt{transition:none}.vrb .bt:hover{transform:none}}
 </style>
 <div class="card">
@@ -773,11 +772,11 @@ play();})();
 </div>
 <script>
 /* Leaflet opens and closes by itself; a tap opens or closes it */
-(function(){var b=document.getElementById("vbook");if(!b)return;var h=b.querySelector(".vhint"),auto=!matchMedia("(prefers-reduced-motion: reduce)").matches,quieto=0,ver=true;
+(function(){var b=document.getElementById("vbook");if(!b)return;var h=b.querySelector(".vhint"),auto=true,quieto=0,ver=true;
 function poner(a){b.classList.toggle("ab",a);b.setAttribute("aria-pressed",a);b.setAttribute("aria-label",a?"Cerrar el volante":"Abrir el volante para ver su contenido");h.textContent=a?"Toca para cerrar el volante":"Toca para abrir el volante"}
 b.addEventListener("click",function(){poner(!b.classList.contains("ab"));quieto=Date.now()+12000});
 if("IntersectionObserver"in window)new IntersectionObserver(function(e){ver=e[0].isIntersecting}).observe(b);
-if(auto){var t=0;setInterval(function(){if(!ver||document.hidden||Date.now()<quieto)return;t++;var a=b.classList.contains("ab");if((a&&t>=4)||(!a&&t>=2)){poner(!a);t=0}},1000)}})();
+if(auto){var t=0;setInterval(function(){if(!ver||document.hidden||Date.now()<quieto)return;t++;var a=b.classList.contains("ab");if((a&&t>=4)||(!a&&t>=3)){poner(!a);t=0}},1000)}})();
 </script>
 </section>
 
