@@ -72,11 +72,12 @@
     if (tel) {
       ctx.fillStyle = "#1c2232";
       ajustar(ctx, tel, "italic 400 {px}px 'JC Phone', sans-serif", 50, 1120);
+      ctx.textAlign = "center"; ctx.fillText(tel, 648, 467); tel = "";
     } else {
       ctx.fillStyle = "#7d7d7d"; tel = "Tu número de teléfono aquí";
       ctx.font = "italic 400 40px 'JC Phone', sans-serif";
     }
-    ctx.fillText(tel, 1250, 467);
+    if (tel) ctx.fillText(tel, 1250, 467);
     // name: spaced capitals in gold
     var nombre = ((datos.nombre || "").trim() || "Tu nombre aquí").toLocaleUpperCase("es");
     ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
