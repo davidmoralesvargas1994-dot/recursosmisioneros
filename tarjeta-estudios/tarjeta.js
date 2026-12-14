@@ -1,0 +1,153 @@
+/* Tarjeta "Estudios bíblicos / Conoce tu Biblia": draws front and back on a canvas.
+   Drawing units: 900 x 550 (a 90 x 55 mm business card). */
+(function (global) {
+  "use strict";
+
+  var W = 900, H = 550;
+  var COLORES = {
+    azul:    { a: "#0b2f6b", b: "#86a9d8" },
+    negro:   { a: "#141414", b: "#a3a3a3" },
+    verde:   { a: "#0e5a35", b: "#86c49c" },
+    naranja: { a: "#b5460f", b: "#f2a46f" }
+  };
+  var base = (document.currentScript && document.currentScript.src || "").replace(/[^/]*$/, "");
+  var FUENTES = [
+    ["TE Sans", "fuentes/montserrat-latin-500-normal.woff2", "500"],
+    ["TE Sans", "fuentes/montserrat-latin-700-normal.woff2", "700"],
+    ["TE Sans", "fuentes/montserrat-latin-800-normal.woff2", "800"],
+    ["TE Sans", "fuentes/montserrat-latin-900-normal.woff2", "900"],
+    ["TE Script", "fuentes/dancing-script-latin-700-normal.woff2", "700"],
+    ["TE Serif", "fuentes/eb-garamond-latin-500-normal.woff2", "500"]
+  ];
+  var anillo = null, listas = null;
+
+  function cargar() {
+    if (listas) return listas;
+    var f = FUENTES.map(function (x) {
+      var ff = new FontFace(x[0], "url(" + base + x[1] + ")", { weight: x[2] });
+      return ff.load().then(function (y) { document.fonts.add(y); }).catch(function () {});
+    });
+    f.push(new Promise(function (ok) { var i = new Image(); i.onload = function () { anillo = i; ok(); }; i.onerror = ok; i.src = base + "anillo.png"; }));
+    listas = Promise.all(f);
+    return listas;
+  }
+
+  function col(datos) { return COLORES[datos.color] || COLORES.azul; }
+
+  // ring logo tinted with a colour
+  function logo(ctx, x, y, d, color) {
+    if (!anillo) return;
+    var c = document.createElement("canvas"); c.width = c.height = 400;
+    var g = c.getContext("2d"); g.drawImage(anillo, 0, 0, 400, 400);
+    g.globalCompositeOperation = "source-in"; g.fillStyle = color; g.fillRect(0, 0, 400, 400);
+    ctx.drawImage(c, x - d / 2, y - d / 2, d, d);
+  }
+
+  // corner swooshes: dark wedge with a lighter band
+  function esquinas(ctx, c) {
+    function una() {
+      ctx.fillStyle = c.b;
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(300, 0); ctx.quadraticCurveTo(110, 18, 0, 140); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = c.a;
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(225, 0); ctx.quadraticCurveTo(70, 22, 0, 108); ctx.closePath(); ctx.fill();
+    }
+    ctx.save(); una(); ctx.translate(W, H); ctx.rotate(Math.PI); una(); ctx.restore();
+  }
+
+  function fondo(ctx, c) { ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H); esquinas(ctx, c); }
+
+  function ajustar(ctx, t, fuente, px, max) {
+    do { ctx.font = fuente.replace("{px}", px); px -= 1; } while (ctx.measureText(t).width > max && px > 8);
+  }
+
+  function solo(n) { return (n || "").replace(/[^\d]/g, ""); }
+
+  // where the QR leads: WhatsApp of the phone, else the web page, else the site
+  function destino(datos) {
+    var n = solo(datos.tel);
+    if (n.length >= 7) return "https://wa.me/" + n;
+    var w = (datos.web || "").trim();
+    if (w) return /^https?:\/\//i.test(w) ? w : "https://" + w;
+    return "https://www.recursosmisioneros.org";
+  }
+
+  function qr(ctx, x, y, s, texto, color) {
+    var q = qrcode(0, "H"); q.addData(texto); q.make();
+    var n = q.getModuleCount(), m = s / n;
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(x, y, s, s);
+    ctx.fillStyle = "#111111";
+    for (var r = 0; r < n; r++) for (var k = 0; k < n; k++) {
+      if (q.isDark(r, k)) ctx.fillRect(x + k * m, y + r * m, Math.ceil(m), Math.ceil(m));
+    }
+    // logo in the centre (error correction H keeps it readable)
+    var d = s * 0.22, cx = x + s / 2, cy = y + s / 2;
+    ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(cx, cy, d * 0.62, 0, Math.PI * 2); ctx.fill();
+    logo(ctx, cx, cy, d, color);
+  }
+
+  function whatsapp(ctx, x, y, d, color) {   // simple WhatsApp-style glyph
+    ctx.save(); ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = d * 0.09;
+    ctx.beginPath(); ctx.arc(x, y, d * 0.42, Math.PI * 0.78, Math.PI * 2.62); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x - d * 0.31, y + d * 0.27); ctx.lineTo(x - d * 0.44, y + d * 0.46); ctx.lineTo(x - d * 0.2, y + d * 0.39); ctx.closePath(); ctx.fill();
+    ctx.translate(x, y); ctx.rotate(-0.35);
+    ctx.beginPath(); ctx.moveTo(-d * 0.15, -d * 0.2);
+    ctx.quadraticCurveTo(-d * 0.24, d * 0.08, d * 0.12, d * 0.22);
+    ctx.lineWidth = d * 0.13; ctx.lineCap = "round"; ctx.stroke();
+    ctx.restore();
+  }
+
+  function frente(canvas, datos) {
+    var ctx = canvas.getContext("2d"), c = col(datos);
+    ctx.save(); ctx.scale(canvas.width / W, canvas.height / H);
+    fondo(ctx, c);
+    qr(ctx, 56, 104, 360, destino(datos), "#111111");
+    var x = 462, max = W - x - 34;
+    ctx.fillStyle = "#111111"; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    ajustar(ctx, "ESTUDIOS", "700 {px}px 'TE Sans', sans-serif", 60, max); ctx.fillText("ESTUDIOS", x, 205);
+    ctx.fillText("BÍBLICOS", x, 270);
+    ajustar(ctx, "Por correspondencia o en persona", "500 {px}px 'TE Sans', sans-serif", 22, max);
+    ctx.fillText("Por correspondencia o en persona", x, 312);
+    var y = 368, tel = (datos.tel || "").trim();
+    if (tel) {
+      whatsapp(ctx, x + 17, y - 12, 34, "#111111");
+      ajustar(ctx, tel, "500 {px}px 'TE Sans', sans-serif", 34, max - 46); ctx.fillText(tel, x + 46, y);
+    } else {
+      whatsapp(ctx, x + 17, y - 12, 34, "#111111");
+      ctx.strokeStyle = "#9aa0aa"; ctx.lineWidth = 2; ctx.setLineDash([4, 6]);
+      ctx.beginPath(); ctx.moveTo(x + 48, y + 2); ctx.lineTo(W - 40, y + 2); ctx.stroke(); ctx.setLineDash([]);
+    }
+    ctx.fillStyle = "#111111"; y = 412;
+    [(datos.web || "").trim(), (datos.correo || "").trim()].forEach(function (t) {
+      if (!t) return; ajustar(ctx, t, "500 {px}px 'TE Sans', sans-serif", 22, max); ctx.fillText(t, x, y); y += 34;
+    });
+    ctx.restore();
+  }
+
+  function reverso(canvas, datos) {
+    var ctx = canvas.getContext("2d"), c = col(datos);
+    ctx.save(); ctx.scale(canvas.width / W, canvas.height / H);
+    fondo(ctx, c);
+    ctx.fillStyle = "#111111"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+    ctx.font = "800 112px 'TE Sans', sans-serif"; ctx.fillText("CONOCE", W / 2, 162);
+    var bw = ctx.measureText("CONOCE").width;
+    ctx.font = "800 120px 'TE Sans', sans-serif";
+    var bw2 = ctx.measureText("BIBLIA").width, ancho = Math.max(bw, bw2);
+    ctx.font = "800 120px 'TE Sans', sans-serif"; ctx.fillText("BIBLIA", W / 2, 322);
+    // "— TU —"
+    ctx.font = "800 38px 'TE Sans', sans-serif"; ctx.fillText("TU", W / 2, 222);
+    ctx.fillRect(W / 2 - ancho / 2, 207, ancho / 2 - 42, 4); ctx.fillRect(W / 2 + 42, 207, ancho / 2 - 42, 4);
+    // "Contáctanos" in the chosen colour, with a brush line
+    ctx.fillStyle = c.a; ctx.font = "700 80px 'TE Script', cursive"; ctx.fillText("Contáctanos", 420, 412);
+    ctx.strokeStyle = c.a; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(300, 446); ctx.quadraticCurveTo(420, 432, 540, 440);
+    ctx.lineWidth = 8; ctx.stroke();
+    // Rescate logo
+    if (datos.logo !== false) {
+      logo(ctx, 808, 462, 86, "#111111");
+      ctx.fillStyle = "#111111"; ctx.textAlign = "right"; ctx.font = "500 40px 'TE Serif', serif"; ctx.fillText("RESCATE", 762, 492);
+    }
+    ctx.restore();
+  }
+
+  global.TarjetaEstudios = { W: W, H: H, COLORES: COLORES, cargar: cargar, frente: frente, reverso: reverso, destino: destino };
+})(window);

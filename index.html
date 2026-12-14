@@ -438,6 +438,41 @@ setInterval(function(){if(on&&!document.hidden){girar(A[0]);setTimeout(function(
 </div>
 </section>
 
+<section id="tarjeta-estudios" class="rmjc rmte" aria-labelledby="rmte-t">
+<style>
+.rmte{background:#ffffff}
+@media (min-width:901px){.rmte .im{order:-1}}
+.rmte .im .f,.rmte .im .r{aspect-ratio:760/464!important}
+.rmte .im .fl img{border-radius:2.6%/4.3%!important}
+</style>
+<div class="w">
+<div class="tx">
+<p class="k">Herramientas misioneras</p>
+<h2 id="rmte-t"><span>ESTUDIOS BÍBLICOS</span>Conoce tu Biblia</h2>
+<p class="d">Una tarjeta de presentación para invitar a estudiar la Biblia, por correspondencia o en persona.</p>
+<p class="d">Pon tu número de WhatsApp: el código QR abre un chat contigo. Agrega tu página web o tu correo y elige el color: negro, azul oscuro, verde o naranja.</p>
+<div class="acts">
+<a class="bt dl" href="/tarjeta-estudios/" target="_blank" rel="noopener">PERSONALIZA Y DESCARGA<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg><span style="position:absolute;left:-9999px"> (se abre en otra pestaña)</span></a>
+</div>
+<p class="meta">Gratis · PDF tamaño carta, 8 tarjetas por hoja, o imagen</p>
+</div>
+<div class="im">
+<div class="r" id="rmte-flip2"><div class="fl"><img src="/tarjeta-estudios/portada-negro-reverso.webp" width="760" height="464" loading="lazy" alt="Reverso de la tarjeta: Conoce tu Biblia, contáctanos"><img class="b" src="/tarjeta-estudios/portada-negro-frente.webp" width="760" height="464" loading="lazy" alt="" aria-hidden="true"></div></div>
+<div class="f" id="rmte-flip"><div class="fl"><img src="/tarjeta-estudios/portada-azul-frente.webp" width="760" height="464" loading="lazy" alt="Frente de la tarjeta: Estudios bíblicos, con código QR y WhatsApp"><img class="b" src="/tarjeta-estudios/portada-azul-reverso.webp" width="760" height="464" loading="lazy" alt="" aria-hidden="true"></div></div>
+<script>
+/* Estudios card: top card blue then green, bottom card black then orange; each flip shows the next face */
+(function(){var T="/tarjeta-estudios/";
+var A=[{c:document.getElementById("rmte-flip"),f:[T+"portada-azul-frente.webp",T+"portada-azul-reverso.webp",T+"portada-verde-frente.webp",T+"portada-verde-reverso.webp"],k:0},
+       {c:document.getElementById("rmte-flip2"),f:[T+"portada-negro-reverso.webp",T+"portada-negro-frente.webp",T+"portada-naranja-reverso.webp",T+"portada-naranja-frente.webp"],k:0}];
+if(!A[0].c)return;A.forEach(function(a){a.f.forEach(function(u){var im=new Image();im.src=u})});
+function girar(a){var vuelta=a.c.classList.contains("v"),imgs=a.c.querySelectorAll(".fl img"),oculta=vuelta?imgs[0]:imgs[1];a.k=(a.k+1)%a.f.length;oculta.src=a.f[a.k];a.c.classList.toggle("v")}
+var on=true;if("IntersectionObserver"in window)new IntersectionObserver(function(e){on=e[0].isIntersecting}).observe(A[0].c);
+setInterval(function(){if(on&&!document.hidden){girar(A[0]);setTimeout(function(){girar(A[1])},1500)}},3000)})();
+</script>
+</div>
+</div>
+</section>
+
 <section class="rmtx" aria-label="Colección de textos misioneros" aria-live="polite">
 <style>
 .rmtx{position:relative;overflow:hidden;min-height:0;display:flex;align-items:center;justify-content:center;padding:96px 28px 88px;text-align:center;color:#fff;font-family:Montserrat,Outfit,system-ui,sans-serif;background:#0d1830}
