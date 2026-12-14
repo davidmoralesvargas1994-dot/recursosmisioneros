@@ -82,6 +82,34 @@ main{max-width:1200px;margin:-40px auto 0;padding:0 28px 80px}
  .nota{grid-template-columns:1fr;text-align:center}.nota .ic{margin:0 auto}
 }
 @media (prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover{transform:none}}
+
+/* Editor (same layout as the Jesus Card page) */
+#ve{background:#fff;border-radius:24px;box-shadow:0 10px 30px rgba(13,24,48,.10);padding:34px 30px 40px}
+#ve h2.vt{margin:0;text-align:center;font-size:clamp(26px,3.4vw,36px);line-height:1.15}
+#ve p.vs{margin:10px auto 0;max-width:640px;text-align:center;color:#4a5570;font-size:16px;line-height:1.55}
+#ve .zona{margin-top:30px;display:flex;flex-wrap:wrap;gap:36px;align-items:flex-start;justify-content:center}
+#ve .panel{flex:0 1 380px;min-width:0;background:#f7f5f0;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:16px}
+#ve .paso{display:flex;gap:10px;align-items:center;font-weight:700;font-size:17px}
+#ve .paso span{width:30px;height:30px;border-radius:50%;background:#0d1830;color:#F5C518;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+#ve label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4a556b}
+#ve input{height:48px;padding:0 14px;border-radius:12px;border:1px solid #d3d9e6;background:#fff;color:#0d1830;font:500 16px Outfit,sans-serif}
+#ve input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
+#ve .ayuda{margin:-8px 0 0;font-size:13px;line-height:1.45;color:#6b7590}
+#ve .vols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#ve .vols button{display:flex;flex-direction:column;gap:8px;align-items:center;padding:8px;border-radius:14px;border:2px solid #d3d9e6;background:#fff;cursor:pointer;font:600 13px Outfit,sans-serif;color:#0d1830}
+#ve .vols button img{width:100%;height:auto;border-radius:6px;display:block}
+#ve .vols button[aria-pressed="true"]{border-color:#0d1830;box-shadow:0 0 0 2px #F5C518}
+#ve .acc{display:flex;flex-direction:column;gap:8px}
+#ve .acc button{height:52px;border-radius:999px;border:0;cursor:pointer;font:800 13px Outfit,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+#ve .b-pdf{background:#F5C518;color:#0d1830}
+#ve .b-sin{background:#fff;border:2px solid #0d1830!important;color:#0d1830}
+#ve .acc button:disabled{opacity:.6;cursor:wait}
+#ve .nota{all:unset;display:block;font-size:13px;line-height:1.45;color:#6b7590}
+#ve .vista{flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:14px;align-items:center}
+#ve .vista canvas,#ve .vista img.p2{width:100%;max-width:640px;height:auto;border-radius:6px;box-shadow:0 20px 40px rgba(13,24,48,.2);background:#fff}
+#ve .vista .et{margin:6px 0 0;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6b7590}
+.grid.solo{grid-template-columns:1fr;max-width:460px;margin:40px auto 0}
+@media (max-width:760px){#ve{padding:26px 16px 30px}#ve .panel{padding:20px}}
 </style>
 </head>
 <body>
@@ -114,46 +142,40 @@ main{max-width:1200px;margin:-40px auto 0;padding:0 28px 80px}
 </header>
 
 <main id="descargas">
-  <div class="grid">
-
-    <article class="card">
-      <div class="pv">
-        <img src="/img/volante-rescate-1.webp?v=2" width="910" height="563" loading="lazy" alt="Volante Rescate, cara exterior: portada con un faro en la tormenta y texto con Juan 3:16 y una oración">
-        <img src="/img/volante-rescate-2.webp" width="910" height="563" loading="lazy" alt="Volante Rescate, cara interior: diagrama del pecado que separa de Dios y Jesucristo como el puente">
-      </div>
-      <div class="bd">
-        <span class="tag pdf">PDF</span>
-        <h2>Volante Rescate</h2>
-        <p>Edición con el faro en medio de la tormenta. Dos caras, listo para imprimir.</p>
-        <span class="meta">PDF · 2 páginas · 1,1 MB · sin datos de contacto</span>
-        <div class="acts">
-          <a class="btn ed" href="/volante-editor/?v=faro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>EDITAR</a>
-          <a class="btn dl" href="/descargas/Volante-Rescate.pdf?descargar=1&amp;v=2" download>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>DESCARGAR</a>
-          <a class="btn ver" href="/descargas/Volante-Rescate.pdf?v=2" target="_blank" rel="noopener">VER<span class="sr" style="position:absolute;left:-9999px"> (se abre en otra pestaña)</span></a>
-        </div>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="pv">
-        <img src="/img/volante-col-1.webp?v=2" width="910" height="563" loading="lazy" alt="Volante Rescate versión Colombia, cara exterior: faro al atardecer y una niña orando">
-        <img src="/img/volante-col-2.webp" width="910" height="563" loading="lazy" alt="Volante Rescate versión Colombia, cara interior: diagrama del pecado, la muerte y Jesucristo como camino a Dios">
-      </div>
-      <div class="bd">
-        <span class="tag pdf">PDF</span>
-        <h2>Volante Rescate · Versión Colombia</h2>
-        <p>Edición con el faro al atardecer. Dos caras, lista para imprimir.</p>
-        <span class="meta">PDF · 2 páginas · 0,9 MB · sin datos de contacto</span>
-        <div class="acts">
-          <a class="btn ed" href="/volante-editor/?v=col"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>EDITAR</a>
-          <a class="btn dl" href="/descargas/Volante-Rescate-Colombia.pdf?descargar=1&amp;v=2" download>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>DESCARGAR</a>
-          <a class="btn ver" href="/descargas/Volante-Rescate-Colombia.pdf?v=2" target="_blank" rel="noopener">VER<span class="sr" style="position:absolute;left:-9999px"> (se abre en otra pestaña)</span></a>
-        </div>
-      </div>
-    </article>
-
+  <section id="ve" aria-labelledby="ve-t">
+  <h2 class="vt" id="ve-t">Edita y descarga el volante</h2>
+  <p class="vs">Agrega tu teléfono y tu dirección junto a «Contáctanos:». Todo es opcional: también lo puedes descargar sin datos de contacto.</p>
+  <div class="zona">
+<form class="panel" id="f" onsubmit="return false">
+<div class="paso"><span>1</span>Elige el volante</div>
+<div class="vols" role="group" aria-label="Volante">
+<button type="button" data-v="faro" aria-pressed="true"><img src="/img/volante-rescate-1.webp?v=2" alt="" width="910" height="563">Faro en la tormenta</button>
+<button type="button" data-v="col" aria-pressed="false"><img src="/img/volante-col-1.webp?v=2" alt="" width="910" height="563">Edición Colombia</button>
+</div>
+<div class="paso"><span>2</span>Tus datos de contacto</div>
+<label>Teléfono o WhatsApp <span style="font-weight:400">(opcional)</span>
+<input id="tel" maxlength="24" placeholder="+57 320 000 0000" inputmode="tel" autocomplete="tel">
+</label>
+<label>Dirección <span style="font-weight:400">(opcional)</span>
+<input id="dir" maxlength="80" placeholder="Ej.: Calle 10 # 5-20, Iglesia Central" autocomplete="street-address">
+</label>
+<p class="ayuda">El teléfono aparece junto a «Contáctanos:» y la dirección al lado del código QR. Si los dejas en blanco, queda el espacio libre para escribirlos a mano.</p>
+<div class="paso"><span>3</span>Descarga</div>
+<div class="acc">
+<button type="button" class="b-pdf" id="bcon">Descargar con mis datos</button>
+<button type="button" class="b-sin" id="bsin">Descargar sin datos de contacto</button>
+</div>
+<p class="nota">PDF de 2 páginas (exterior e interior). Imprime a doble cara y dobla por la mitad. El código QR lleva a recursosmisioneros.org.</p>
+</form>
+<div class="vista" aria-live="polite">
+<p class="et">Exterior</p>
+<canvas id="c1" width="2482" height="1535" role="img" aria-label="Vista previa del exterior del volante con tus datos"></canvas>
+<p class="et">Interior</p>
+<img class="p2" id="p2" src="/volante-editor/faro-2.jpg" width="2482" height="1535" alt="Interior del volante: el pecado nos separa de Dios y Jesucristo es el puente">
+</div>
+</div>
+  </section>
+  <div class="grid solo">
     <article class="card">
       <div class="pv">
         <img src="/img/presentacion-rescate.webp?v=2" width="1200" height="675" loading="lazy" alt="Portada de la presentación del volante Rescate">
@@ -255,6 +277,79 @@ main{max-width:1200px;margin:-40px auto 0;padding:0 28px 80px}
       a.innerHTML=txt; a.style.opacity=""; a.removeAttribute("aria-busy");
     });
   });
+})();
+</script>
+<script src="/volante-editor/jspdf.umd.min.js"></script>
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  // page size in points (same as the original PDFs) and where the contact goes
+  var VOL = {
+    faro: { W: 595.5, H: 368.25, p1: "/volante-editor/faro-1.jpg", p2: "/volante-editor/faro-2.jpg", nombre: "Volante-Rescate",
+      tel: { x: 157.2, y: 294.4, font: "italic 700 9.4px 'VE Sans'" },
+      dir: { cx: 176, y: 314, lh: 11.5, font: "400 8.8px 'VE Sans'", max: 190 }, color: "#141414" },
+    col: { W: 595.276, H: 368.504, p1: "/volante-editor/col-1.jpg", p2: "/volante-editor/col-2.jpg", nombre: "Volante-Rescate-Colombia",
+      tel: { x: 167.6, y: 270, font: "500 10.6px 'VE Serif'" },
+      dir: { cx: 180, y: 292, lh: 13, font: "400 10.2px 'VE Serif'", max: 175 }, color: "#0a0a0a" }
+  };
+  var FUENTES = [["VE Sans", "/volante-editor/fuentes/open-sans-latin-400-normal.woff2", "400", "normal"], ["VE Sans", "/volante-editor/fuentes/open-sans-latin-700-italic.woff2", "700", "italic"],
+    ["VE Serif", "/volante-editor/fuentes/eb-garamond-latin-400-normal.woff2", "400", "normal"], ["VE Serif", "/volante-editor/fuentes/eb-garamond-latin-500-normal.woff2", "500", "normal"]];
+  var img = {}, actual = "faro";
+  function cargar(src) { return img[src] ? Promise.resolve(img[src]) : new Promise(function (ok) { var i = new Image(); i.onload = function () { img[src] = i; ok(i); }; i.onerror = function () { ok(null); }; i.src = src; }); }
+  var listas = Promise.all(FUENTES.map(function (x) { var f = new FontFace(x[0], "url(" + x[1] + ")", { weight: x[2], style: x[3] }); return f.load().then(function (y) { document.fonts.add(y); }).catch(function () {}); }));
+
+  function lineas(ctx, t, max) {
+    var out = [], l = "";
+    t.split(/\s+/).forEach(function (p) { var pr = l ? l + " " + p : p; if (ctx.measureText(pr).width > max && l) { out.push(l); l = p; } else l = pr; });
+    if (l) out.push(l); return out.slice(0, 2);
+  }
+  function dibujar(c, datos) {
+    var v = VOL[actual], ctx = c.getContext("2d"), base = img[v.p1];
+    if (!base) return;
+    c.width = base.naturalWidth; c.height = base.naturalHeight;
+    ctx.drawImage(base, 0, 0);
+    var k = c.width / v.W; ctx.save(); ctx.scale(k, k); ctx.fillStyle = v.color;
+    if (datos.tel) { ctx.font = v.tel.font; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic"; ctx.fillText(datos.tel, v.tel.x, v.tel.y); }
+    if (datos.dir) {
+      ctx.font = v.dir.font; ctx.textAlign = "center";
+      lineas(ctx, datos.dir, v.dir.max).forEach(function (l, i) { ctx.fillText(l, v.dir.cx, v.dir.y + i * v.dir.lh); });
+    }
+    ctx.restore();
+  }
+  function datos() { return { tel: $("tel").value.trim(), dir: $("dir").value.trim() }; }
+  function vista() { Promise.all([listas, cargar(VOL[actual].p1)]).then(function () { dibujar($("c1"), datos()); }); }
+  function elegir(v) {
+    actual = VOL[v] ? v : "faro";
+    [].forEach.call(document.querySelectorAll(".vols button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-v") === actual); });
+    $("p2").src = VOL[actual].p2; vista();
+  }
+  [].forEach.call(document.querySelectorAll(".vols button"), function (b) { b.onclick = function () { elegir(b.getAttribute("data-v")); }; });
+  $("tel").oninput = $("dir").oninput = vista;
+
+  function guardar(blob, nombre) {
+    blob = new Blob([blob], { type: "application/octet-stream" });   // iPhone saves instead of only previewing
+    var u = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = u; a.download = nombre; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(u); a.remove(); }, 60000);
+  }
+  function pdf(b, conDatos) {
+    var t = b.textContent; b.disabled = true; b.textContent = "Preparando…";
+    var v = VOL[actual];
+    Promise.all([listas, cargar(v.p1), cargar(v.p2)]).then(function () {
+      var c = document.createElement("canvas"), d = conDatos ? datos() : {};
+      dibujar(c, d);
+      var c2 = document.createElement("canvas"), i2 = img[v.p2]; c2.width = i2.naturalWidth; c2.height = i2.naturalHeight; c2.getContext("2d").drawImage(i2, 0, 0);
+      var doc = new window.jspdf.jsPDF({ orientation: "landscape", unit: "pt", format: [v.W, v.H] });
+      doc.addImage(c.toDataURL("image/jpeg", 0.9), "JPEG", 0, 0, v.W, v.H);
+      doc.addPage([v.W, v.H], "landscape");
+      doc.addImage(c2.toDataURL("image/jpeg", 0.9), "JPEG", 0, 0, v.W, v.H);
+      guardar(doc.output("blob"), v.nombre + (conDatos && (d.tel || d.dir) ? "-personalizado" : "") + ".pdf");
+    }).catch(function () { alert("No se pudo crear el PDF. Intenta de nuevo."); }).then(function () { b.disabled = false; b.textContent = t; });
+  }
+  $("bcon").onclick = function () { pdf(this, true); };
+  $("bsin").onclick = function () { pdf(this, false); };
+  elegir((location.search.match(/[?&]v=(\w+)/) || [])[1]);
 })();
 </script>
 </body>
