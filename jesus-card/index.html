@@ -32,6 +32,10 @@ main{max-width:1160px;margin:0 auto;padding:56px 20px 80px}
 .paso{display:flex;gap:10px;align-items:center;font-weight:600;font-size:17px}
 .paso span{width:30px;height:30px;border-radius:50%;background:#0d1830;color:#F5C518;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
 label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4a556b}
+select,textarea{padding:12px 14px;border-radius:12px;border:1px solid #d3d9e6;background:#f8f9fc;color:#0d1830;font:500 16px Outfit,sans-serif}
+textarea{resize:vertical;min-height:84px;line-height:1.4}
+select{height:48px;padding:0 12px}
+select:focus,textarea:focus{outline:2px solid #2b4c9b;outline-offset:1px}
 input{height:48px;padding:0 14px;border-radius:12px;border:1px solid #d3d9e6;background:#f8f9fc;color:#0d1830;font:500 16px Outfit,sans-serif}
 input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
 .ayuda{margin:-8px 0 0;font-size:13px;color:#6b7590}
@@ -80,7 +84,31 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
 <button type="button" id="ft" aria-pressed="true">Tarjeta impresa</button>
 <button type="button" id="fe" aria-pressed="false">Estado de WhatsApp</button>
 </div>
-<div class="paso"><span>3</span>Descarga y comparte</div>
+<div class="paso"><span>3</span>Cambia el versículo</div>
+<label>Versículo del reverso
+<select id="verso">
+<option value="0">Proverbios 10:22 RVC</option>
+<option value="1">Juan 3:16</option>
+<option value="2">Apocalipsis 3:20</option>
+<option value="3">Juan 14:6</option>
+<option value="4">Romanos 6:23</option>
+<option value="5">Romanos 10:9</option>
+<option value="6">Hechos 16:31</option>
+<option value="7">Mateo 11:28</option>
+<option value="8">Salmos 23:1</option>
+<option value="9">Proverbios 10:22 RVR1909</option>
+<option value="otro">Escribir otro versículo…</option>
+</select>
+</label>
+<div id="votro" hidden style="display:flex;flex-direction:column;gap:12px">
+<label>Texto del versículo
+<textarea id="vtexto" maxlength="220" placeholder="Escribe el versículo"></textarea>
+</label>
+<label>Cita
+<input id="vref" maxlength="34" placeholder="Ej.: Isaías 41:10 RVR1909" autocomplete="off">
+</label>
+</div>
+<div class="paso"><span>4</span>Descarga y comparte</div>
 <div class="acc">
 <button type="button" class="b-pdf" id="bpdf">Descargar PDF para imprimir</button>
 <button type="button" class="b-img" id="bimg">Descargar imagen</button>
@@ -95,13 +123,15 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
 </div>
 </div>
 </main>
-<script src="tarjeta.js?v=4"></script>
+<script src="tarjeta.js?v=6"></script>
 <script src="jspdf.umd.min.js" defer></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var formato = "tarjeta";
-  function datos() { return { nombre: $("nombre").value.trim(), contacto: $("contacto").value.trim() }; }
+  var VERSOS = [{"t": "La bendición del Señor es un tesoro; nunca viene acompañada de tristeza", "r": "Proverbios 10:22 RVC"}, {"t": "Porque de tal manera amó Dios al mundo, que ha dado a su Hijo unigénito, para que todo aquel que en él cree, no se pierda, mas tenga vida eterna", "r": "Juan 3:16 RVR1909"}, {"t": "He aquí, yo estoy a la puerta y llamo: si alguno oyere mi voz y abriere la puerta, entraré a él, y cenaré con él, y él conmigo", "r": "Apocalipsis 3:20 RVR1909"}, {"t": "Yo soy el camino, y la verdad, y la vida: nadie viene al Padre, sino por mí", "r": "Juan 14:6 RVR1909"}, {"t": "Porque la paga del pecado es muerte: mas la dádiva de Dios es vida eterna en Cristo Jesús Señor nuestro", "r": "Romanos 6:23 RVR1909"}, {"t": "Que si confesares con tu boca al Señor Jesús, y creyeres en tu corazón que Dios le levantó de los muertos, serás salvo", "r": "Romanos 10:9 RVR1909"}, {"t": "Cree en el Señor Jesucristo, y serás salvo tú, y tu casa", "r": "Hechos 16:31 RVR1909"}, {"t": "Venid a mí todos los que estáis trabajados y cargados, que yo os haré descansar", "r": "Mateo 11:28 RVR1909"}, {"t": "Jehová es mi pastor; nada me faltará", "r": "Salmos 23:1 RVR1909"}, {"t": "La bendición de Jehová es la que enriquece, y no añade tristeza con ella", "r": "Proverbios 10:22 RVR1909"}];
+  function verso() { var v = $("verso").value; return v === "otro" ? { t: $("vtexto").value, r: $("vref").value } : VERSOS[+v]; }
+  function datos() { return { nombre: $("nombre").value.trim(), contacto: $("contacto").value.trim(), verso: verso() }; }
   function limpiar(c) { c.getContext("2d").clearRect(0, 0, c.width, c.height); }
   function dibujar() {
     var d = datos();
@@ -121,7 +151,8 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
   }
   $("ft").onclick = function () { verFormato("tarjeta"); };
   $("fe").onclick = function () { verFormato("estado"); };
-  $("nombre").oninput = $("contacto").oninput = dibujar;
+  $("nombre").oninput = $("contacto").oninput = $("vtexto").oninput = $("vref").oninput = dibujar;
+  $("verso").onchange = function () { $("votro").hidden = this.value !== "otro"; dibujar(); };
 
   function nombreArchivo(ext) {
     var n = datos().nombre.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

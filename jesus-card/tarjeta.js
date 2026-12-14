@@ -13,6 +13,7 @@
     ["JC Name", "fuentes/great-vibes-latin-400-normal.woff2", "400", "normal"],
     ["JC Caps", "fuentes/montserrat-latin-500-normal.woff2", "500", "normal"],
     ["JC Phone", "fuentes/poppins-latin-400-italic.woff2", "400", "italic"],
+    ["JC Ref", "fuentes/poppins-latin-600-normal.woff2", "600", "normal"],
     ["JC Sans", "fuentes/outfit-latin-400-normal.woff2", "400", "normal"],
     ["JC Sans", "fuentes/outfit-latin-600-normal.woff2", "600", "normal"]
   ];
@@ -66,6 +67,7 @@
   function reverso(canvas, datos) {
     var ctx = base_(canvas, "reverso");
     ctx.scale(canvas.width / RW, canvas.height / RH);
+    versiculo(ctx, datos.verso || VERSO);
     // phone in the white strip
     var tel = (datos.contacto || "").trim();
     ctx.textBaseline = "middle"; ctx.textAlign = "right";
@@ -95,6 +97,43 @@
   function espaciado(ctx, t, esp, cx, y) {
     var x = cx - ancho(ctx, t, esp) / 2;
     for (var i = 0; i < t.length; i++) { ctx.fillText(t[i], x, y); x += ctx.measureText(t[i]).width + esp; }
+  }
+
+  var VERSO = { t: "La bendición del Señor es un tesoro; nunca viene acompañada de tristeza", r: "Proverbios 10:22 RVC" };
+
+  // verse (italic, in quotes) + reference (bold), centred in the black band
+  function versiculo(ctx, v) {
+    var t = (v.t || "").trim().replace(/^["“]|["”]$/g, ""), r = (v.r || "").trim();
+    if (!t) return;
+    var pal = ("“" + t + "”" + (r ? "." : "")).split(/\s+/).map(function (w) { return { w: w, b: false }; });
+    if (r) pal.push({ w: r.replace(/\s+/g, " "), b: true });   // the reference never splits
+    var px = 42, filas, lh;
+    function fuente(b) { return b ? "600 " + px + "px 'JC Ref', sans-serif" : "italic 400 " + px + "px 'JC Phone', sans-serif"; }
+    function med(p) { ctx.font = fuente(p.b); return ctx.measureText(p.w).width; }
+    function partir() {
+      var out = [], l = [], w = 0, sp;
+      pal.forEach(function (p) {
+        ctx.font = fuente(p.b); sp = ctx.measureText(" ").width;
+        var m = med(p);
+        if (l.length && w + sp + m > 1180) { out.push({ p: l, w: w }); l = []; w = 0; }
+        w += (l.length ? sp : 0) + m; l.push(p);
+      });
+      if (l.length) out.push({ p: l, w: w });
+      return out;
+    }
+    do { filas = partir(); lh = px * 1.28; px -= 1; } while ((filas.length * lh > 138 || filas.length > 4) && px > 16);
+    px += 1;
+    ctx.fillStyle = "#ffffff"; ctx.textBaseline = "middle"; ctx.textAlign = "left";
+    var y = 287 - (filas.length - 1) * lh / 2;
+    filas.forEach(function (f) {
+      var x = 665 - f.w / 2;
+      f.p.forEach(function (p, i) {
+        ctx.font = fuente(p.b); var sp = ctx.measureText(" ").width;
+        if (i) x += sp;
+        ctx.fillText(p.w, x, y); x += ctx.measureText(p.w).width;
+      });
+      y += lh;
+    });
   }
 
   function tarjeta(dibujo, datos, w) {
