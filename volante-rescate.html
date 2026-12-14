@@ -114,6 +114,7 @@ main{max-width:1200px;margin:-40px auto 0;padding:0 28px 80px}
 #ve .tg i{flex:none;position:relative;width:44px;height:26px;border-radius:999px;background:#cfd5e2;transition:background .2s}
 #ve .tg i:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
 #ve .tg[aria-pressed="true"] i{background:#F5C518}#ve .tg[aria-pressed="true"] i:after{transform:translateX(18px)}
+#ve .qrn{margin:0;padding:12px 14px;border-radius:12px;background:#fff6d1;border-left:4px solid #F5C518;font:600 14px Outfit,sans-serif;color:#0d1830}#ve .qrn b{color:#2b4c9b}
 </style>
 </head>
 <body>
@@ -164,13 +165,15 @@ main{max-width:1200px;margin:-40px auto 0;padding:0 28px 80px}
 <input id="dir" maxlength="80" placeholder="Ej.: Calle 10 # 5-20, Iglesia Central" autocomplete="street-address">
 </label>
 <button type="button" class="tg" id="dlab" aria-pressed="false"><i aria-hidden="true"></i>Mostrar la palabra «Dirección:» en el volante</button>
+<button type="button" class="tg" id="dqr" aria-pressed="true"><i aria-hidden="true"></i>Incluir el código QR</button>
 <p class="ayuda">El teléfono aparece junto a «Contáctanos:» y la dirección al lado del código QR. Si los dejas en blanco, queda el espacio libre para escribirlos a mano.</p>
 <div class="paso"><span>3</span>Descarga</div>
 <div class="acc">
 <button type="button" class="b-pdf" id="bcon">Descargar con mis datos</button>
 <button type="button" class="b-sin" id="bsin">Descargar sin datos de contacto</button>
 </div>
-<p class="nota">PDF de 2 páginas (exterior e interior). Imprime a doble cara y dobla por la mitad. El código QR lleva a recursosmisioneros.org.</p>
+<p class="nota">PDF de 2 páginas (exterior e interior). Imprime a doble cara y dobla por la mitad.</p>
+<p class="qrn">El código QR lleva a <b>recursosmisioneros.org</b></p>
 </form>
 <div class="vista" aria-live="polite">
 <p class="et">Exterior</p>
@@ -291,10 +294,10 @@ main{max-width:1200px;margin:-40px auto 0;padding:0 28px 80px}
   function $(id) { return document.getElementById(id); }
   // page size in points (same as the original PDFs) and where the contact goes
   var VOL = {
-    faro: { W: 595.5, H: 368.25, p1: "/volante-editor/faro-1.jpg?v=2", p2: "/volante-editor/faro-2.jpg", nombre: "Volante-Rescate",
+    faro: { W: 595.5, H: 368.25, p1: "/volante-editor/faro-1.jpg?v=2", p1q: "/volante-editor/faro-1-sinqr.jpg", p2: "/volante-editor/faro-2.jpg", nombre: "Volante-Rescate",
       tel: { x: 157.2, y: 298.4, font: "italic 700 9.4px 'VE Sans'" },
       dir: { cx: 176, x0: 84, y: 318, lh: 11.5, font: "400 8.8px 'VE Sans'", max: 190 }, color: "#141414" },
-    col: { W: 595.276, H: 368.504, p1: "/volante-editor/col-1.jpg?v=2", p2: "/volante-editor/col-2.jpg", nombre: "Volante-Rescate-Colombia",
+    col: { W: 595.276, H: 368.504, p1: "/volante-editor/col-1.jpg?v=2", p1q: "/volante-editor/col-1-sinqr.jpg", p2: "/volante-editor/col-2.jpg", nombre: "Volante-Rescate-Colombia",
       tel: { x: 167.6, y: 274, font: "500 10.6px 'VE Serif'" },
       dir: { cx: 180, x0: 96, y: 297, lh: 13, font: "400 10.2px 'VE Serif'", max: 175 }, color: "#0a0a0a" }
   };
@@ -310,7 +313,7 @@ main{max-width:1200px;margin:-40px auto 0;padding:0 28px 80px}
     if (l) out.push(l); return out.slice(0, 2);
   }
   function dibujar(c, datos) {
-    var v = VOL[actual], ctx = c.getContext("2d"), base = img[v.p1];
+    var v = VOL[actual], ctx = c.getContext("2d"), base = img[datos.qr === false ? v.p1q : v.p1];
     if (!base) return;
     c.width = base.naturalWidth; c.height = base.naturalHeight;
     ctx.drawImage(base, 0, 0);
@@ -325,8 +328,8 @@ main{max-width:1200px;margin:-40px auto 0;padding:0 28px 80px}
     }
     ctx.restore();
   }
-  function datos() { return { tel: $("tel").value.trim(), dir: $("dir").value.trim(), lab: $("dlab").getAttribute("aria-pressed") === "true" }; }
-  function vista() { Promise.all([listas, cargar(VOL[actual].p1)]).then(function () { dibujar($("c1"), datos()); }); }
+  function datos() { return { tel: $("tel").value.trim(), dir: $("dir").value.trim(), lab: $("dlab").getAttribute("aria-pressed") === "true", qr: $("dqr").getAttribute("aria-pressed") === "true" }; }
+  function vista() { Promise.all([listas, cargar(VOL[actual].p1), cargar(VOL[actual].p1q)]).then(function () { dibujar($("c1"), datos()); }); }
   function elegir(v) {
     actual = VOL[v] ? v : "faro";
     [].forEach.call(document.querySelectorAll(".vols button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-v") === actual); });
@@ -334,6 +337,7 @@ main{max-width:1200px;margin:-40px auto 0;padding:0 28px 80px}
   }
   [].forEach.call(document.querySelectorAll(".vols button"), function (b) { b.onclick = function () { elegir(b.getAttribute("data-v")); }; });
   $("tel").oninput = $("dir").oninput = vista;
+  $("dqr").onclick = function () { this.setAttribute("aria-pressed", this.getAttribute("aria-pressed") !== "true"); vista(); };
   $("dlab").onclick = function () { this.setAttribute("aria-pressed", this.getAttribute("aria-pressed") !== "true"); vista(); };
 
   function guardar(blob, nombre) {
@@ -345,8 +349,8 @@ main{max-width:1200px;margin:-40px auto 0;padding:0 28px 80px}
   function pdf(b, conDatos) {
     var t = b.textContent; b.disabled = true; b.textContent = "Preparando…";
     var v = VOL[actual];
-    Promise.all([listas, cargar(v.p1), cargar(v.p2)]).then(function () {
-      var c = document.createElement("canvas"), d = conDatos ? datos() : {};
+    Promise.all([listas, cargar(v.p1), cargar(v.p1q), cargar(v.p2)]).then(function () {
+      var c = document.createElement("canvas"), d = conDatos ? datos() : { qr: datos().qr };
       dibujar(c, d);
       var c2 = document.createElement("canvas"), i2 = img[v.p2]; c2.width = i2.naturalWidth; c2.height = i2.naturalHeight; c2.getContext("2d").drawImage(i2, 0, 0);
       var doc = new window.jspdf.jsPDF({ orientation: "landscape", unit: "pt", format: [v.W, v.H] });
