@@ -28,7 +28,7 @@
       return ff.load().then(function (y) { document.fonts.add(y); }).catch(function () {});
     });
     f.push(new Promise(function (ok) { var i = new Image(); i.onload = function () { anillo = i; ok(); }; i.onerror = ok; i.src = base + "anillo.png"; }));
-    f.push(new Promise(function (ok) { var i = new Image(); i.onload = function () { anilloColor = i; ok(); }; i.onerror = ok; i.src = base + "anillo-color.png?v=1"; }));
+    f.push(new Promise(function (ok) { var i = new Image(); i.onload = function () { anilloColor = i; ok(); }; i.onerror = ok; i.src = base + "anillo-gris.png?v=1"; }));
     f.push(new Promise(function (ok) { var i = new Image(); i.onload = function () { papel = i; ok(); }; i.onerror = ok; i.src = base + "papel.jpg"; }));
     listas = Promise.all(f);
     return listas;
@@ -155,8 +155,11 @@
     // Rescate logo
     if (datos.logo !== false) {
       // lifebuoy (dark with yellow bands) on the left, then RESCATE
-      if (anilloColor) ctx.drawImage(anilloColor, 40, 448, 70, 70);
-      ctx.fillStyle = "#111111"; ctx.textAlign = "left"; ctx.font = "500 34px 'TE Serif', serif"; ctx.fillText("RESCATE", 120, 496);
+      // logo like the brand: ring, divider, RESCATE and the tagline
+      if (anilloColor) ctx.drawImage(anilloColor, 38, 446, 70, 70);
+      ctx.fillStyle = "#111111"; ctx.fillRect(118, 450, 2.5, 62);
+      ctx.textAlign = "left"; ctx.font = "500 40px 'TE Serif', serif"; ctx.fillText("RESCATE", 130, 489);
+      ctx.font = "500 11.5px 'TE Sans', sans-serif"; ctx.fillText("ESPERANZA  |  PROPÓSITO  |  VIDA", 131, 507);
     }
     ctx.restore();
   }

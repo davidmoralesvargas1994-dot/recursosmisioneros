@@ -407,13 +407,13 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
 <p class="meta">Gratis · PDF tamaño carta, 8 tarjetas por hoja, o imagen</p>
 </div>
 <div class="im">
-<div class="r" id="rmte-flip2"><div class="fl"><img src="/tarjeta-estudios/portada-negro-frente.webp?v=7" width="760" height="464" loading="lazy" alt="Frente de la tarjeta: Estudios bíblicos, con código QR y WhatsApp"><img class="b" src="/tarjeta-estudios/portada-negro-reverso.webp?v=6" width="760" height="464" loading="lazy" alt="" aria-hidden="true"></div></div>
-<div class="f" id="rmte-flip"><div class="fl"><img src="/tarjeta-estudios/portada-azul-reverso.webp?v=6" width="760" height="464" loading="lazy" alt="Reverso de la tarjeta: Conoce tu Biblia, contáctanos"><img class="b" src="/tarjeta-estudios/portada-azul-frente.webp?v=7" width="760" height="464" loading="lazy" alt="" aria-hidden="true"></div></div>
+<div class="r" id="rmte-flip2"><div class="fl"><img src="/tarjeta-estudios/portada-negro-frente.webp?v=8" width="760" height="464" loading="lazy" alt="Frente de la tarjeta: Estudios bíblicos, con código QR y WhatsApp"><img class="b" src="/tarjeta-estudios/portada-negro-reverso.webp?v=7" width="760" height="464" loading="lazy" alt="" aria-hidden="true"></div></div>
+<div class="f" id="rmte-flip"><div class="fl"><img src="/tarjeta-estudios/portada-azul-reverso.webp?v=7" width="760" height="464" loading="lazy" alt="Reverso de la tarjeta: Conoce tu Biblia, contáctanos"><img class="b" src="/tarjeta-estudios/portada-azul-frente.webp?v=8" width="760" height="464" loading="lazy" alt="" aria-hidden="true"></div></div>
 <script>
 /* Estudios card: top card blue then green, bottom card black then orange; each flip shows the next face */
 (function(){var T="/tarjeta-estudios/";
-var A=[{c:document.getElementById("rmte-flip"),f:[T+"portada-azul-reverso.webp?v=6",T+"portada-azul-frente.webp?v=7",T+"portada-verde-reverso.webp?v=6",T+"portada-verde-frente.webp?v=7"],k:0},
-       {c:document.getElementById("rmte-flip2"),f:[T+"portada-negro-frente.webp?v=7",T+"portada-negro-reverso.webp?v=6",T+"portada-naranja-frente.webp?v=7",T+"portada-naranja-reverso.webp?v=6"],k:0}];
+var A=[{c:document.getElementById("rmte-flip"),f:[T+"portada-azul-reverso.webp?v=7",T+"portada-azul-frente.webp?v=8",T+"portada-verde-reverso.webp?v=7",T+"portada-verde-frente.webp?v=8"],k:0},
+       {c:document.getElementById("rmte-flip2"),f:[T+"portada-negro-frente.webp?v=8",T+"portada-negro-reverso.webp?v=7",T+"portada-naranja-frente.webp?v=8",T+"portada-naranja-reverso.webp?v=7"],k:0}];
 if(!A[0].c)return;A.forEach(function(a){a.f.forEach(function(u){var im=new Image();im.src=u})});
 function girar(a){var vuelta=a.c.classList.contains("v"),imgs=a.c.querySelectorAll(".fl img"),oculta=vuelta?imgs[0]:imgs[1];a.k=(a.k+1)%a.f.length;oculta.src=a.f[a.k];a.c.classList.toggle("v")}
 var on=true;if("IntersectionObserver"in window)new IntersectionObserver(function(e){on=e[0].isIntersecting}).observe(A[0].c);
@@ -465,7 +465,7 @@ setInterval(function(){if(on&&!document.hidden){girar(A[0]);setTimeout(function(
 /* Jesus Card: each flip shows the next face. Top card: blue front, blue back, black front, black back.
    Bottom card: white back, white front, purple back, purple front. */
 (function(){var J="/jesus-card/";
-var A=[{c:document.getElementById("rmjc-flip"),f:[J+"portada-frente.webp?v=2",J+"portada-reverso.webp?v=8",J+"portada-negro-frente.webp?v=7",J+"portada-negro-reverso.webp?v=6"],k:0},
+var A=[{c:document.getElementById("rmjc-flip"),f:[J+"portada-frente.webp?v=2",J+"portada-reverso.webp?v=8",J+"portada-negro-frente.webp?v=8",J+"portada-negro-reverso.webp?v=7"],k:0},
        {c:document.getElementById("rmjc-flip2"),f:[J+"portada-blanco-reverso.webp",J+"portada-blanco-frente.webp",J+"portada-morado-reverso.webp",J+"portada-morado-frente.webp"],k:0}];
 if(!A[0].c)return;A.forEach(function(a){a.f.forEach(function(u){var im=new Image();im.src=u})});
 function girar(a){if(!a.c)return;var vuelta=a.c.classList.contains("v"),imgs=a.c.querySelectorAll(".fl img"),oculta=vuelta?imgs[0]:imgs[1];
