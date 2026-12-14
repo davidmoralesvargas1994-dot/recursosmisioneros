@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Personaliza tu Jesus Card · Recursos Misioneros</title>
-<meta name="description" content="Escribe el nombre y tu WhatsApp, y descarga gratis la Jesus Card para imprimir o para tus estados de WhatsApp.">
+<meta name="description" content="Escribe tu nombre y tu WhatsApp, y descarga gratis la Jesus Card para imprimir o para tus estados de WhatsApp.">
 <meta property="og:title" content="Personaliza tu Jesus Card · Recursos Misioneros">
 <meta property="og:description" content="Una tarjeta para el evangelismo personal: personalízala y descárgala gratis.">
 <meta property="og:url" content="https://recursosmisioneros.org/jesus-card/">
@@ -68,13 +68,13 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
 <div class="zona">
 <form class="panel" id="f" onsubmit="return false">
 <div class="paso"><span>1</span>Personaliza</div>
-<label>Nombre en la tarjeta
-<input id="nombre" maxlength="26" placeholder="Esto es para ti" autocomplete="off">
+<label>Tu nombre
+<input id="nombre" maxlength="24" placeholder="Tu Nombre Aquí" autocomplete="name">
 </label>
-<label>Tu WhatsApp, teléfono o el de tu iglesia
-<input id="contacto" maxlength="28" placeholder="+57 320 000 0000" inputmode="tel" autocomplete="tel">
+<label>Tu número de WhatsApp o teléfono
+<input id="contacto" maxlength="22" placeholder="+57 320 000 0000" inputmode="tel" autocomplete="tel">
 </label>
-<p class="ayuda">Si lo dejas en blanco, la tarjeta trae una línea para escribirlo a mano.</p>
+<p class="ayuda">Tu nombre aparece en dorado y tu número en la franja blanca del reverso.</p>
 <div class="paso"><span>2</span>Elige el formato</div>
 <div class="formatos" role="group" aria-label="Formato">
 <button type="button" id="ft" aria-pressed="true">Tarjeta impresa</button>
@@ -95,7 +95,7 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
 </div>
 </div>
 </main>
-<script src="tarjeta.js"></script>
+<script src="tarjeta.js?v=2"></script>
 <script src="jspdf.umd.min.js" defer></script>
 <script>
 (function () {
