@@ -11,6 +11,7 @@
   var base = (document.currentScript && document.currentScript.src || "").replace(/[^/]*$/, "");
   var FUENTES = [
     ["JC Name", "fuentes/great-vibes-latin-400-normal.woff2", "400", "normal"],
+    ["JC Caps", "fuentes/montserrat-latin-500-normal.woff2", "500", "normal"],
     ["JC Phone", "fuentes/poppins-latin-400-italic.woff2", "400", "italic"],
     ["JC Sans", "fuentes/outfit-latin-400-normal.woff2", "400", "normal"],
     ["JC Sans", "fuentes/outfit-latin-600-normal.woff2", "600", "normal"]
@@ -76,15 +77,23 @@
       ctx.font = "italic 400 40px 'JC Phone', sans-serif";
     }
     ctx.fillText(tel, 1250, 467);
-    // name in gold script
-    var nombre = (datos.nombre || "").trim() || "Tu  Nombre  Aquí";
-    ctx.textBaseline = "alphabetic"; ctx.textAlign = "center";
-    ajustar(ctx, nombre, "400 {px}px 'JC Name', cursive", 80, 1150);
-    var g = ctx.createLinearGradient(0, 570, 0, 664);
+    // name: spaced capitals in gold
+    var nombre = ((datos.nombre || "").trim() || "Tu nombre aquí").toLocaleUpperCase("es");
+    ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
+    var px = 46, esp;
+    do { ctx.font = "500 " + px + "px 'JC Caps', sans-serif"; esp = px * 0.32; px -= 1; } while (ancho(ctx, nombre, esp) > 1150 && px > 14);
+    var g = ctx.createLinearGradient(0, 590, 0, 636);
     g.addColorStop(0, ORO_A); g.addColorStop(1, ORO_B);
-    ctx.shadowColor = "rgba(0,0,0,.6)"; ctx.shadowBlur = 10; ctx.shadowOffsetY = 4;
-    ctx.fillStyle = g; ctx.fillText(nombre, 655, 632);
+    ctx.shadowColor = "rgba(0,0,0,.55)"; ctx.shadowBlur = 8; ctx.shadowOffsetY = 3;
+    ctx.fillStyle = g; espaciado(ctx, nombre, esp, 655, 632);
     ctx.restore();
+  }
+
+  // text with letter spacing, centred on cx (drawn letter by letter, works in every browser)
+  function ancho(ctx, t, esp) { var w = 0; for (var i = 0; i < t.length; i++) w += ctx.measureText(t[i]).width; return w + esp * (t.length - 1); }
+  function espaciado(ctx, t, esp, cx, y) {
+    var x = cx - ancho(ctx, t, esp) / 2;
+    for (var i = 0; i < t.length; i++) { ctx.fillText(t[i], x, y); x += ctx.measureText(t[i]).width + esp; }
   }
 
   function tarjeta(dibujo, datos, w) {
