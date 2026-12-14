@@ -49,6 +49,7 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
 .acc{display:flex;flex-direction:column;gap:8px}
 .acc button{height:52px;border-radius:999px;border:0;cursor:pointer;font:700 14px Montserrat,Outfit,sans-serif;letter-spacing:.1em;text-transform:uppercase}
 .b-pdf{background:#F5C518;color:#0d1830}
+.b-var{background:#fff;border:2px solid #F5C518!important;color:#0d1830}
 .b-img{background:#0d1830;color:#fff}
 .b-wa{background:#1f7a4d;color:#fff;letter-spacing:.02em!important;text-transform:none!important;font-family:Outfit,sans-serif!important;font-size:15px!important}
 .acc button:disabled{opacity:.6;cursor:wait}
@@ -91,43 +92,52 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
 <div class="paso"><span>3</span>Cambia el versículo</div>
 <label>Versículo del reverso
 <select id="verso">
-<optgroup label="Tu diseño">
+<optgroup label="Diseño original">
 <option value="0">Proverbios 10:22 (RVC)</option>
-<option value="1">Proverbios 10:22</option>
 </optgroup>
 <optgroup label="El amor de Dios">
-<option value="2">Juan 3:16</option>
-<option value="3">Romanos 5:8</option>
+<option value="1">Juan 3:16</option>
+<option value="2">Romanos 5:8</option>
+<option value="3">1 Juan 4:19</option>
 <option value="4">1 Juan 4:8</option>
 <option value="5">1 Juan 4:9</option>
 <option value="6">1 Juan 3:1</option>
 <option value="7">Jeremías 31:3</option>
 <option value="8">Juan 15:13</option>
 <option value="9">Gálatas 2:20</option>
-<option value="10">Efesios 2:8</option>
-<option value="11">Lamentaciones 3:22</option>
-<option value="12">Salmos 136:1</option>
+<option value="10">Lamentaciones 3:22</option>
+<option value="11">Salmos 136:1</option>
 </optgroup>
-<optgroup label="Invitación a Jesús">
-<option value="13">Apocalipsis 3:20</option>
-<option value="14">Juan 14:6</option>
+<optgroup label="Salvación e invitación">
+<option value="12">Apocalipsis 3:20</option>
+<option value="13">Juan 14:6</option>
+<option value="14">Juan 6:37</option>
 <option value="15">Mateo 11:28</option>
-<option value="16">Romanos 6:23</option>
-<option value="17">Romanos 10:9</option>
-<option value="18">Hechos 16:31</option>
-<option value="19">Salmos 23:1</option>
+<option value="16">Lucas 19:10</option>
+<option value="17">Juan 10:10</option>
+<option value="18">Isaías 1:18</option>
+<option value="19">Ezequiel 36:26</option>
+<option value="20">Romanos 6:23</option>
+<option value="21">Romanos 10:9</option>
+<option value="22">Efesios 2:8</option>
+<option value="23">Hechos 16:31</option>
 </optgroup>
-<option value="otro">Escribir otro versículo…</option>
+<optgroup label="Consuelo y esperanza">
+<option value="24">Proverbios 10:22</option>
+<option value="25">Juan 14:27</option>
+<option value="26">Salmos 147:3</option>
+<option value="27">Salmos 34:18</option>
+<option value="28">1 Pedro 5:7</option>
+<option value="29">Salmos 55:22</option>
+<option value="30">Salmos 23:1</option>
+<option value="31">Jeremías 33:3</option>
+<option value="32">Isaías 41:10</option>
+<option value="33">Isaías 43:2</option>
+<option value="34">Salmos 46:1</option>
+<option value="35">Filipenses 4:13</option>
+</optgroup>
 </select>
 </label>
-<div id="votro" hidden style="display:flex;flex-direction:column;gap:12px">
-<label>Texto del versículo
-<textarea id="vtexto" maxlength="220" placeholder="Escribe el versículo"></textarea>
-</label>
-<label>Cita
-<input id="vref" maxlength="34" placeholder="Ej.: Isaías 41:10 RVR1909" autocomplete="off">
-</label>
-</div>
 <div class="paso"><span>4</span>Elige el color</div>
 <div class="colores" role="group" aria-label="Color de la tarjeta">
 <button type="button" data-tema="azul" aria-pressed="true"><i style="background:linear-gradient(135deg,#0d1f4a,#1d4fb8)"></i>Azul</button>
@@ -137,11 +147,12 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
 </div>
 <div class="paso"><span>5</span>Descarga y comparte</div>
 <div class="acc">
-<button type="button" class="b-pdf" id="bpdf">Descargar PDF para imprimir</button>
+<button type="button" class="b-pdf" id="bpdf">PDF con este versículo</button>
+<button type="button" class="b-pdf b-var" id="bvar">PDF con versículos variados</button>
 <button type="button" class="b-img" id="bimg">Descargar imagen</button>
 <button type="button" class="b-wa" id="bwa">Compartir por WhatsApp</button>
 </div>
-<p class="nota" id="nota">PDF tamaño carta: 8 tarjetas por hoja, frente y reverso. Imprime a doble cara (borde largo) en cartulina y recorta por las marcas.</p>
+<p class="nota" id="nota">PDF tamaño carta: 8 tarjetas por hoja, frente y reverso. Con «versículos variados» cada tarjeta lleva un versículo distinto. Imprime a doble cara (borde largo) en cartulina y recorta por las marcas.</p>
 </form>
 <div class="vista" aria-live="polite">
 <canvas id="cf" width="1012" height="637" role="img" aria-label="Frente de la Jesus Card"></canvas>
@@ -156,8 +167,8 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var formato = "tarjeta";
-  var VERSOS = [{"t": "La bendición del Señor es un tesoro; nunca viene acompañada de tristeza", "r": "Proverbios 10:22 RVC"}, {"t": "La bendición de Jehová es la que enriquece, y no añade tristeza con ella", "r": "Proverbios 10:22 RVR1909"}, {"t": "Porque de tal manera amó Dios al mundo, que ha dado a su Hijo unigénito, para que todo aquel que en él cree, no se pierda, mas tenga vida eterna", "r": "Juan 3:16 RVR1909"}, {"t": "Mas Dios encarece su caridad para con nosotros, porque siendo aún pecadores, Cristo murió por nosotros", "r": "Romanos 5:8 RVR1909"}, {"t": "El que no ama, no conoce a Dios; porque Dios es amor", "r": "1 Juan 4:8 RVR1909"}, {"t": "En esto se mostró la caridad de Dios para con nosotros, en que Dios envió su Hijo unigénito al mundo, para que vivamos por él", "r": "1 Juan 4:9 RVR1909"}, {"t": "Mirad cuál amor nos ha dado el Padre, que seamos llamados hijos de Dios", "r": "1 Juan 3:1 RVR1909"}, {"t": "Con amor eterno te he amado; por tanto te soporté con misericordia", "r": "Jeremías 31:3 RVR1909"}, {"t": "Nadie tiene mayor amor que éste, que ponga alguno su vida por sus amigos", "r": "Juan 15:13 RVR1909"}, {"t": "El Hijo de Dios, el cual me amó, y se entregó a sí mismo por mí", "r": "Gálatas 2:20 RVR1909"}, {"t": "Porque por gracia sois salvos por la fe; y esto no de vosotros, pues es don de Dios", "r": "Efesios 2:8 RVR1909"}, {"t": "Es por la misericordia de Jehová que no somos consumidos, porque nunca decayeron sus misericordias", "r": "Lamentaciones 3:22 RVR1909"}, {"t": "Alabad a Jehová, porque es bueno; porque para siempre es su misericordia", "r": "Salmos 136:1 RVR1909"}, {"t": "He aquí, yo estoy a la puerta y llamo: si alguno oyere mi voz y abriere la puerta, entraré a él, y cenaré con él, y él conmigo", "r": "Apocalipsis 3:20 RVR1909"}, {"t": "Yo soy el camino, y la verdad, y la vida: nadie viene al Padre, sino por mí", "r": "Juan 14:6 RVR1909"}, {"t": "Venid a mí todos los que estáis trabajados y cargados, que yo os haré descansar", "r": "Mateo 11:28 RVR1909"}, {"t": "Porque la paga del pecado es muerte: mas la dádiva de Dios es vida eterna en Cristo Jesús Señor nuestro", "r": "Romanos 6:23 RVR1909"}, {"t": "Que si confesares con tu boca al Señor Jesús, y creyeres en tu corazón que Dios le levantó de los muertos, serás salvo", "r": "Romanos 10:9 RVR1909"}, {"t": "Cree en el Señor Jesucristo, y serás salvo tú, y tu casa", "r": "Hechos 16:31 RVR1909"}, {"t": "Jehová es mi pastor; nada me faltará", "r": "Salmos 23:1 RVR1909"}];
-  function verso() { var v = $("verso").value; return v === "otro" ? { t: $("vtexto").value, r: $("vref").value } : VERSOS[+v]; }
+  var VERSOS = [{"t": "La bendición del Señor es un tesoro; nunca viene acompañada de tristeza", "r": "Proverbios 10:22 RVC"}, {"t": "Porque de tal manera amó Dios al mundo, que ha dado a su Hijo unigénito, para que todo aquel que en él cree, no se pierda, mas tenga vida eterna", "r": "Juan 3:16 RVR1909"}, {"t": "Mas Dios encarece su caridad para con nosotros, porque siendo aún pecadores, Cristo murió por nosotros", "r": "Romanos 5:8 RVR1909"}, {"t": "Nosotros le amamos a él, porque él nos amó primero", "r": "1 Juan 4:19 RVR1909"}, {"t": "El que no ama, no conoce a Dios; porque Dios es amor", "r": "1 Juan 4:8 RVR1909"}, {"t": "En esto se mostró la caridad de Dios para con nosotros, en que Dios envió su Hijo unigénito al mundo, para que vivamos por él", "r": "1 Juan 4:9 RVR1909"}, {"t": "Mirad cuál amor nos ha dado el Padre, que seamos llamados hijos de Dios", "r": "1 Juan 3:1 RVR1909"}, {"t": "Con amor eterno te he amado; por tanto, te soporté con misericordia", "r": "Jeremías 31:3 RVR1909"}, {"t": "Nadie tiene mayor amor que éste, que ponga alguno su vida por sus amigos", "r": "Juan 15:13 RVR1909"}, {"t": "El Hijo de Dios, el cual me amó, y se entregó a sí mismo por mí", "r": "Gálatas 2:20 RVR1909"}, {"t": "Es por la misericordia de Jehová que no somos consumidos, porque nunca decayeron sus misericordias", "r": "Lamentaciones 3:22 RVR1909"}, {"t": "Alabad a Jehová, porque es bueno; porque para siempre es su misericordia", "r": "Salmos 136:1 RVR1909"}, {"t": "He aquí, yo estoy a la puerta y llamo: si alguno oyere mi voz y abriere la puerta, entraré a él, y cenaré con él, y él conmigo", "r": "Apocalipsis 3:20 RVR1909"}, {"t": "Yo soy el camino, y la verdad, y la vida: nadie viene al Padre, sino por mí", "r": "Juan 14:6 RVR1909"}, {"t": "Al que a mí viene, no le echo fuera", "r": "Juan 6:37 RVR1909"}, {"t": "Venid a mí todos los que estáis trabajados y cargados, que yo os haré descansar", "r": "Mateo 11:28 RVR1909"}, {"t": "Porque el Hijo del hombre vino a buscar y a salvar lo que se había perdido", "r": "Lucas 19:10 RVR1909"}, {"t": "Yo he venido para que tengan vida, y para que la tengan en abundancia", "r": "Juan 10:10 RVR1909"}, {"t": "Si vuestros pecados fueren como la grana, como la nieve serán emblanquecidos", "r": "Isaías 1:18 RVR1909"}, {"t": "Y os daré corazón nuevo, y pondré espíritu nuevo dentro de vosotros", "r": "Ezequiel 36:26 RVR1909"}, {"t": "Porque la paga del pecado es muerte: mas la dádiva de Dios es vida eterna en Cristo Jesús Señor nuestro", "r": "Romanos 6:23 RVR1909"}, {"t": "Que si confesares con tu boca al Señor Jesús, y creyeres en tu corazón que Dios le levantó de los muertos, serás salvo", "r": "Romanos 10:9 RVR1909"}, {"t": "Porque por gracia sois salvos por la fe; y esto no de vosotros, pues es don de Dios", "r": "Efesios 2:8 RVR1909"}, {"t": "Cree en el Señor Jesucristo, y serás salvo tú, y tu casa", "r": "Hechos 16:31 RVR1909"}, {"t": "La bendición de Jehová es la que enriquece, y no añade tristeza con ella", "r": "Proverbios 10:22 RVR1909"}, {"t": "La paz os dejo, mi paz os doy: no como el mundo la da, yo os la doy", "r": "Juan 14:27 RVR1909"}, {"t": "Él sana a los quebrantados de corazón, y liga sus heridas", "r": "Salmos 147:3 RVR1909"}, {"t": "Cercano está Jehová a los quebrantados de corazón", "r": "Salmos 34:18 RVR1909"}, {"t": "Echando toda vuestra solicitud en él, porque él tiene cuidado de vosotros", "r": "1 Pedro 5:7 RVR1909"}, {"t": "Echa sobre Jehová tu carga, y él te sustentará", "r": "Salmos 55:22 RVR1909"}, {"t": "Jehová es mi pastor; nada me faltará", "r": "Salmos 23:1 RVR1909"}, {"t": "Clama a mí, y te responderé, y te enseñaré cosas grandes y dificultosas que tú no sabes", "r": "Jeremías 33:3 RVR1909"}, {"t": "No temas, que yo soy contigo; no desmayes, que yo soy tu Dios que te esfuerzo", "r": "Isaías 41:10 RVR1909"}, {"t": "Cuando pasares por las aguas, yo seré contigo", "r": "Isaías 43:2 RVR1909"}, {"t": "Dios es nuestro amparo y fortaleza, nuestro pronto auxilio en las tribulaciones", "r": "Salmos 46:1 RVR1909"}, {"t": "Todo lo puedo en Cristo que me fortalece", "r": "Filipenses 4:13 RVR1909"}];
+  function verso() { return VERSOS[+$("verso").value] || VERSOS[0]; }
   var tema = "azul";
   function datos() { return { nombre: $("nombre").value.trim(), contacto: $("contacto").value.trim(), verso: verso(), tema: tema }; }
   function limpiar(c) { c.getContext("2d").clearRect(0, 0, c.width, c.height); }
@@ -171,15 +182,15 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
     formato = f;
     $("ft").setAttribute("aria-pressed", f === "tarjeta"); $("fe").setAttribute("aria-pressed", f === "estado");
     $("cf").hidden = $("cr").hidden = f !== "tarjeta"; $("ce").hidden = f !== "estado";
-    $("bpdf").hidden = f !== "tarjeta";
+    $("bpdf").hidden = $("bvar").hidden = f !== "tarjeta";
     $("nota").textContent = f === "tarjeta"
-      ? "PDF tamaño carta: 8 tarjetas por hoja, frente y reverso. Imprime a doble cara (borde largo) en cartulina y recorta por las marcas."
+      ? "PDF tamaño carta: 8 tarjetas por hoja, frente y reverso. Con «versículos variados» cada tarjeta lleva un versículo distinto. Imprime a doble cara (borde largo) en cartulina y recorta por las marcas."
       : "Imagen vertical (1080 × 1920) lista para tus estados de WhatsApp, Instagram o Facebook.";
     dibujar();
   }
   $("ft").onclick = function () { verFormato("tarjeta"); };
   $("fe").onclick = function () { verFormato("estado"); };
-  $("nombre").oninput = $("contacto").oninput = $("vtexto").oninput = $("vref").oninput = dibujar;
+  $("nombre").oninput = $("contacto").oninput = dibujar;
   [].forEach.call(document.querySelectorAll(".colores button"), function (b) {
     b.onclick = function () {
       tema = b.getAttribute("data-tema");
@@ -187,7 +198,7 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
       JesusCard.cargarTema(tema).then(dibujar);
     };
   });
-  $("verso").onchange = function () { $("votro").hidden = this.value !== "otro"; dibujar(); };
+  $("verso").onchange = dibujar;
 
   function nombreArchivo(ext) {
     var n = datos().nombre.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -214,8 +225,10 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
     aBlob(c, "image/png").then(function (bl) { guardar(bl, nombreArchivo(formato === "estado" ? "-estado.png" : ".png")); ocupado(b, false, t); });
   };
 
-  $("bpdf").onclick = function () {
-    var b = this, t = b.textContent;
+  $("bpdf").onclick = function () { pdf(this, false); };
+  $("bvar").onclick = function () { pdf(this, true); };
+  function pdf(b, variados) {
+    var t = b.textContent;
     if (!window.jspdf) { alert("Un momento: se está cargando el generador de PDF. Inténtalo de nuevo."); return; }
     ocupado(b, true, "Creando PDF…");
     setTimeout(function () {
@@ -227,12 +240,19 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
         var x = t.getContext("2d"); x.fillStyle = "#ffffff"; x.fillRect(0, 0, t.width, t.height); x.drawImage(c, 0, 0);
         return t.toDataURL("image/jpeg", 0.95);
       }
-      var fr = jpg($("cf")), re = jpg($("cr"));
+      var fr = jpg($("cf")), re = [];
+      if (variados) {   // 8 different verses, starting with the chosen one
+        var d = datos(), i0 = +$("verso").value || 0;
+        for (var n = 0; n < 8; n++) {
+          var c = document.createElement("canvas"); c.width = $("cr").width; c.height = $("cr").height;
+          d.verso = VERSOS[(i0 + n) % VERSOS.length]; JesusCard.reverso(c, d); re.push(jpg(c));
+        }
+      } else re = [jpg($("cr"))];
       function hoja(img, espejo) {
         doc.setDrawColor(170); doc.setLineWidth(0.2);
         for (var f = 0; f < filas; f++) for (var k = 0; k < cols; k++) {
           var col = espejo ? cols - 1 - k : k, x = mx + col * (cw + gx), y = my + f * (ch + gy);
-          doc.addImage(img, "JPEG", x, y, cw, ch);
+          doc.addImage(typeof img === "string" ? img : img[(f * cols + k) % img.length], "JPEG", x, y, cw, ch);
           [[x, y], [x + cw, y], [x, y + ch], [x + cw, y + ch]].forEach(function (p) {   // crop marks
             var sx = p[0] === x ? -1 : 1, sy = p[1] === y ? -1 : 1;
             doc.line(p[0] + sx * 1, p[1], p[0] + sx * 4, p[1]); doc.line(p[0], p[1] + sy * 1, p[0], p[1] + sy * 4);
@@ -242,10 +262,10 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
         doc.text("Jesus Card · recursosmisioneros.org · " + (espejo ? "Reverso" : "Frente: imprime a doble cara (borde largo) y recorta por las marcas"), 107.95, 274, { align: "center" });
       }
       hoja(fr, false); doc.addPage(); hoja(re, true);
-      guardar(doc.output("blob"), nombreArchivo(".pdf"));
+      guardar(doc.output("blob"), nombreArchivo(variados ? "-variados.pdf" : ".pdf"));
       ocupado(b, false, t);
     }, 30);
-  };
+  }
 
   $("bwa").onclick = function () {
     var b = this, t = b.textContent;
