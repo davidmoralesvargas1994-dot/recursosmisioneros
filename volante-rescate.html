@@ -110,6 +110,10 @@ main{max-width:1200px;margin:-40px auto 0;padding:0 28px 80px}
 #ve .vista .et{margin:6px 0 0;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6b7590}
 .grid.solo{grid-template-columns:1fr;max-width:460px;margin:40px auto 0}
 @media (max-width:760px){#ve{padding:26px 16px 30px}#ve .panel{padding:20px}}
+#ve .tg{display:flex;align-items:center;gap:12px;margin-top:-4px;padding:0;border:0;background:none;cursor:pointer;font:600 14px Outfit,sans-serif;color:#0d1830;text-align:left}
+#ve .tg i{flex:none;position:relative;width:44px;height:26px;border-radius:999px;background:#cfd5e2;transition:background .2s}
+#ve .tg i:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+#ve .tg[aria-pressed="true"] i{background:#F5C518}#ve .tg[aria-pressed="true"] i:after{transform:translateX(18px)}
 </style>
 </head>
 <body>
@@ -159,6 +163,7 @@ main{max-width:1200px;margin:-40px auto 0;padding:0 28px 80px}
 <label>Dirección <span style="font-weight:400">(opcional)</span>
 <input id="dir" maxlength="80" placeholder="Ej.: Calle 10 # 5-20, Iglesia Central" autocomplete="street-address">
 </label>
+<button type="button" class="tg" id="dlab" aria-pressed="false"><i aria-hidden="true"></i>Mostrar la palabra «Dirección:» en el volante</button>
 <p class="ayuda">El teléfono aparece junto a «Contáctanos:» y la dirección al lado del código QR. Si los dejas en blanco, queda el espacio libre para escribirlos a mano.</p>
 <div class="paso"><span>3</span>Descarga</div>
 <div class="acc">
@@ -288,10 +293,10 @@ main{max-width:1200px;margin:-40px auto 0;padding:0 28px 80px}
   var VOL = {
     faro: { W: 595.5, H: 368.25, p1: "/volante-editor/faro-1.jpg?v=2", p2: "/volante-editor/faro-2.jpg", nombre: "Volante-Rescate",
       tel: { x: 157.2, y: 298.4, font: "italic 700 9.4px 'VE Sans'" },
-      dir: { cx: 176, y: 318, lh: 11.5, font: "400 8.8px 'VE Sans'", max: 190 }, color: "#141414" },
+      dir: { cx: 176, x0: 84, y: 318, lh: 11.5, font: "400 8.8px 'VE Sans'", max: 190 }, color: "#141414" },
     col: { W: 595.276, H: 368.504, p1: "/volante-editor/col-1.jpg?v=2", p2: "/volante-editor/col-2.jpg", nombre: "Volante-Rescate-Colombia",
       tel: { x: 167.6, y: 274, font: "500 10.6px 'VE Serif'" },
-      dir: { cx: 180, y: 297, lh: 13, font: "400 10.2px 'VE Serif'", max: 175 }, color: "#0a0a0a" }
+      dir: { cx: 180, x0: 96, y: 297, lh: 13, font: "400 10.2px 'VE Serif'", max: 175 }, color: "#0a0a0a" }
   };
   var FUENTES = [["VE Sans", "/volante-editor/fuentes/open-sans-latin-400-normal.woff2", "400", "normal"], ["VE Sans", "/volante-editor/fuentes/open-sans-latin-700-italic.woff2", "700", "italic"],
     ["VE Serif", "/volante-editor/fuentes/eb-garamond-latin-400-normal.woff2", "400", "normal"], ["VE Serif", "/volante-editor/fuentes/eb-garamond-latin-500-normal.woff2", "500", "normal"]];
@@ -311,13 +316,16 @@ main{max-width:1200px;margin:-40px auto 0;padding:0 28px 80px}
     ctx.drawImage(base, 0, 0);
     var k = c.width / v.W; ctx.save(); ctx.scale(k, k); ctx.fillStyle = v.color;
     if (datos.tel) { ctx.font = v.tel.font; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic"; ctx.fillText(datos.tel, v.tel.x, v.tel.y); }
-    if (datos.dir) {
+    if (datos.lab) {   // "Dirección:" label, then the address (or blank space to write by hand)
+      ctx.font = v.dir.font; ctx.textAlign = "left";
+      lineas(ctx, "Dirección: " + (datos.dir || ""), v.dir.max).forEach(function (l, i) { ctx.fillText(l, v.dir.x0, v.dir.y + i * v.dir.lh); });
+    } else if (datos.dir) {
       ctx.font = v.dir.font; ctx.textAlign = "center";
       lineas(ctx, datos.dir, v.dir.max).forEach(function (l, i) { ctx.fillText(l, v.dir.cx, v.dir.y + i * v.dir.lh); });
     }
     ctx.restore();
   }
-  function datos() { return { tel: $("tel").value.trim(), dir: $("dir").value.trim() }; }
+  function datos() { return { tel: $("tel").value.trim(), dir: $("dir").value.trim(), lab: $("dlab").getAttribute("aria-pressed") === "true" }; }
   function vista() { Promise.all([listas, cargar(VOL[actual].p1)]).then(function () { dibujar($("c1"), datos()); }); }
   function elegir(v) {
     actual = VOL[v] ? v : "faro";
@@ -326,6 +334,7 @@ main{max-width:1200px;margin:-40px auto 0;padding:0 28px 80px}
   }
   [].forEach.call(document.querySelectorAll(".vols button"), function (b) { b.onclick = function () { elegir(b.getAttribute("data-v")); }; });
   $("tel").oninput = $("dir").oninput = vista;
+  $("dlab").onclick = function () { this.setAttribute("aria-pressed", this.getAttribute("aria-pressed") !== "true"); vista(); };
 
   function guardar(blob, nombre) {
     blob = new Blob([blob], { type: "application/octet-stream" });   // iPhone saves instead of only previewing
