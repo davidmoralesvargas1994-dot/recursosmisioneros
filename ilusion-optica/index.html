@@ -58,6 +58,7 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
 .vista canvas{width:100%;max-width:520px;height:auto;border-radius:0;box-shadow:0 22px 44px rgba(13,24,48,.22)}
 .vista canvas.estado{max-width:300px;border-radius:30px;border:12px solid #0d1830}
 [hidden]{display:none!important}
+.pasos3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pasos3 div{background:linear-gradient(135deg,#1d3263,#0d1830);border:1px solid rgba(245,197,24,.35);border-radius:14px;padding:12px}.pasos3 b{display:block;font:800 22px Montserrat,Outfit,sans-serif;color:#F5C518}.pasos3 span{display:block;margin-top:2px;font-size:12.5px;line-height:1.35;font-weight:700;color:#e5e9f2}
 @media (min-width:901px){main{max-width:1240px!important}.vista canvas{max-width:600px!important}}
 .vista canvas{max-width:430px;border-radius:4px!important;background:#fff}
 .vista .et{margin:0;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6b7590}
@@ -100,6 +101,8 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
 <button type="button" class="b-pdf" id="bpdf">Descargar PDF para imprimir</button>
 </div>
 <p class="nota">PDF de una hoja tamaño carta: arriba el frente de las dos tarjetas y abajo su reverso. Recorta cada pieza y pega el reverso detrás de su tarjeta.</p>
+<p class="et" style="margin:6px 0 -4px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#4a556b">Cómo usarlas</p>
+<div class="pasos3"><div><b>1</b><span>Muestra las dos tarjetas y pregunta</span></div><div><b>2</b><span>Júntalas y revela que son iguales</span></div><div><b>3</b><span>Habla de la verdad que no engaña: Jesús</span></div></div>
 </form>
 <div class="vista" aria-live="polite">
 <canvas id="c1" role="img" aria-label="Vista previa de la hoja: frente arriba y reverso abajo"></canvas>
