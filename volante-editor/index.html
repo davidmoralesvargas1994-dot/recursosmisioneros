@@ -86,8 +86,8 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
 <form class="panel" id="f" onsubmit="return false">
 <div class="paso"><span>1</span>Elige el volante</div>
 <div class="vols" role="group" aria-label="Volante">
-<button type="button" data-v="faro" aria-pressed="true"><img src="/img/volante-rescate-1.webp?v=2" alt="" width="910" height="563">Faro en la tormenta</button>
-<button type="button" data-v="col" aria-pressed="false"><img src="/img/volante-col-1.webp?v=2" alt="" width="910" height="563">Edición Colombia</button>
+<button type="button" data-v="faro" aria-pressed="true"><img src="/img/volante-rescate-1.webp?v=3" alt="" width="910" height="563">Faro en la tormenta</button>
+<button type="button" data-v="col" aria-pressed="false"><img src="/img/volante-col-1.webp?v=3" alt="" width="910" height="563">Edición Colombia</button>
 </div>
 <div class="paso"><span>2</span>Tus datos de contacto</div>
 <label>Teléfono o WhatsApp <span style="font-weight:400">(opcional)</span>
@@ -172,12 +172,12 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
   function $(id) { return document.getElementById(id); }
   // page size in points (same as the original PDFs) and where the contact goes
   var VOL = {
-    faro: { W: 595.5, H: 368.25, p1: "faro-1.jpg", p2: "faro-2.jpg", nombre: "Volante-Rescate",
-      tel: { x: 157.2, y: 294.4, font: "italic 700 9.4px 'VE Sans'" },
-      dir: { cx: 176, y: 314, lh: 11.5, font: "400 8.8px 'VE Sans'", max: 190 }, color: "#141414" },
-    col: { W: 595.276, H: 368.504, p1: "col-1.jpg", p2: "col-2.jpg", nombre: "Volante-Rescate-Colombia",
-      tel: { x: 167.6, y: 270, font: "500 10.6px 'VE Serif'" },
-      dir: { cx: 180, y: 292, lh: 13, font: "400 10.2px 'VE Serif'", max: 175 }, color: "#0a0a0a" }
+    faro: { W: 595.5, H: 368.25, p1: "faro-1.jpg?v=2", p2: "faro-2.jpg", nombre: "Volante-Rescate",
+      tel: { x: 157.2, y: 298.4, font: "italic 700 9.4px 'VE Sans'" },
+      dir: { cx: 176, y: 318, lh: 11.5, font: "400 8.8px 'VE Sans'", max: 190 }, color: "#141414" },
+    col: { W: 595.276, H: 368.504, p1: "col-1.jpg?v=2", p2: "col-2.jpg", nombre: "Volante-Rescate-Colombia",
+      tel: { x: 167.6, y: 274, font: "500 10.6px 'VE Serif'" },
+      dir: { cx: 180, y: 297, lh: 13, font: "400 10.2px 'VE Serif'", max: 175 }, color: "#0a0a0a" }
   };
   var FUENTES = [["VE Sans", "fuentes/open-sans-latin-400-normal.woff2", "400", "normal"], ["VE Sans", "fuentes/open-sans-latin-700-italic.woff2", "700", "italic"],
     ["VE Serif", "fuentes/eb-garamond-latin-400-normal.woff2", "400", "normal"], ["VE Serif", "fuentes/eb-garamond-latin-500-normal.woff2", "500", "normal"]];
