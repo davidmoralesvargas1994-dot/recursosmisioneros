@@ -115,7 +115,9 @@ main{max-width:1200px;margin:-40px auto 0;padding:0 28px 80px}
 #ve .tg i:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
 #ve .tg[aria-pressed="true"] i{background:#F5C518}#ve .tg[aria-pressed="true"] i:after{transform:translateX(18px)}
 #ve .qrn{margin:0;padding:12px 14px;border-radius:12px;background:#fff6d1;border-left:4px solid #F5C518;font:600 14px Outfit,sans-serif;color:#0d1830}#ve .qrn b{color:#2b4c9b}
-#ve .waq{margin:-2px 0 0;padding:12px 14px;border-radius:12px;background:#e7f7ee;border-left:4px solid #1f9d55}#ve .waq .tg{margin:0}#ve .waq .tg[aria-pressed="true"] i{background:#1f9d55}#ve .waq p{margin:8px 0 0;font-size:13.5px;line-height:1.45;color:#1b4d33}#ve .waq b{color:#13693a}
+#ve .waq{margin:-2px 0 0;padding:12px 14px;border-radius:12px;background:#e7f7ee;border-left:4px solid #1f9d55}#ve .waq .tg{margin:0}
+.waq .wam{margin-top:10px;color:#1b4d33}.waq textarea{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1px solid #bfe3cd;background:#fff;color:#0d1830;font:500 16px Outfit,sans-serif;resize:vertical;min-height:64px;line-height:1.4}
+#ve .waq .tg[aria-pressed="true"] i{background:#1f9d55}#ve .waq p{margin:8px 0 0;font-size:13.5px;line-height:1.45;color:#1b4d33}#ve .waq b{color:#13693a}
 .ppt-w{display:grid;grid-template-columns:1fr 460px;gap:48px;align-items:center;max-width:1100px;margin:56px auto 0}
 .ppt-w .grid.solo{margin:0;max-width:none}
 .ppt-k{margin:0;font-size:13px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#2b4c9b}
@@ -177,7 +179,7 @@ main{max-width:1200px;margin:-40px auto 0;padding:0 28px 80px}
 </label>
 <button type="button" class="tg" id="dlab" aria-pressed="false"><i aria-hidden="true"></i>Mostrar la palabra «Dirección:» en el volante</button>
 <button type="button" class="tg" id="dqr" aria-pressed="true"><i aria-hidden="true"></i>Incluir el código QR</button>
-<div class="waq"><button type="button" class="tg" id="dwa" aria-pressed="false"><i aria-hidden="true"></i>El QR abre mi WhatsApp</button><p><b>✓ Al escanearlo, se abre un chat de WhatsApp contigo automáticamente.</b> Escribe tu número con el código de tu país (el código de área). Si lo apagas, el QR lleva a recursosmisioneros.org.</p></div>
+<div class="waq"><button type="button" class="tg" id="dwa" aria-pressed="false"><i aria-hidden="true"></i>El QR abre mi WhatsApp</button><p><b>✓ Al escanearlo, se abre un chat de WhatsApp contigo automáticamente.</b> Escribe tu número con el código de tu país (el código de área). Si lo apagas, el QR lleva a recursosmisioneros.org.</p><label class="wam">Mensaje que llegará a tu WhatsApp<textarea id="wamsg" maxlength="120" rows="2">Hola, recibí el Volante Rescate y quiero más información</textarea></label></div>
 <p class="ayuda">El teléfono aparece junto a «Contáctanos:» y la dirección al lado del código QR. Si los dejas en blanco, queda el espacio libre para escribirlos a mano.</p>
 <div class="paso"><span>3</span>Descarga</div>
 <div class="acc">
@@ -345,7 +347,7 @@ main{max-width:1200px;margin:-40px auto 0;padding:0 28px 80px}
     var k = c.width / v.W; ctx.save(); ctx.scale(k, k);
     var n = (datos.tel || "").replace(/[^\d]/g, "");
     if (datos.qr !== false && datos.qrwa && n.length >= 7) {   // QR that opens a WhatsApp chat with this number
-      var q = qrcode(0, "M"); q.addData("https://wa.me/" + n); q.make();
+      var tx = (datos.msg || "").trim(); var q = qrcode(0, tx ? "L" : "M"); q.addData("https://wa.me/" + n + (tx ? "?text=" + encodeURIComponent(tx) : "")); q.make();
       var m = q.getModuleCount(), cel = v.qr.s / (m + 2), x0 = v.qr.cx - v.qr.s / 2, y0 = v.qr.cy - v.qr.s / 2;
       ctx.fillStyle = "#ffffff"; ctx.fillRect(x0 - 1, y0 - 1, v.qr.s + 2, v.qr.s + 2); ctx.fillStyle = "#000000";
       for (var r = 0; r < m; r++) for (var cc = 0; cc < m; cc++) if (q.isDark(r, cc)) ctx.fillRect(x0 + (cc + 1) * cel, y0 + (r + 1) * cel, cel + 0.05, cel + 0.05);
@@ -361,9 +363,9 @@ main{max-width:1200px;margin:-40px auto 0;padding:0 28px 80px}
     }
     ctx.restore();
   }
-  function datos() { return { tel: $("tel").value.trim(), dir: $("dir").value.trim(), lab: $("dlab").getAttribute("aria-pressed") === "true", qr: $("dqr").getAttribute("aria-pressed") === "true", qrwa: $("dwa").getAttribute("aria-pressed") === "true" }; }
+  function datos() { return { tel: $("tel").value.trim(), dir: $("dir").value.trim(), lab: $("dlab").getAttribute("aria-pressed") === "true", qr: $("dqr").getAttribute("aria-pressed") === "true", qrwa: $("dwa").getAttribute("aria-pressed") === "true", msg: $("wamsg").value }; }
   function nota() { var d = datos(), n = d.tel.replace(/[^\d]/g, ""), q = $("qrn");
-    q.hidden = !d.qr; q.innerHTML = d.qrwa && n.length >= 7 ? "El código QR abre un chat de WhatsApp con <b>" + d.tel.replace(/</g, "") + "</b>" : "El código QR lleva a <b>recursosmisioneros.org</b>"; }
+    q.hidden = !d.qr; q.innerHTML = d.qrwa && n.length >= 7 ? "El código QR abre un chat de WhatsApp con <b>" + d.tel.replace(/</g, "") + "</b>" + (d.msg.trim() ? " y el mensaje «" + d.msg.trim().replace(/</g, "") + "»" : "") : "El código QR lleva a <b>recursosmisioneros.org</b>"; }
   function vista() { nota(); Promise.all([listas, cargar(VOL[actual].p1), cargar(VOL[actual].p1q)]).then(function () { dibujar($("c1"), datos()); }); }
   function elegir(v) {
     actual = VOL[v] ? v : "faro";
@@ -371,7 +373,7 @@ main{max-width:1200px;margin:-40px auto 0;padding:0 28px 80px}
     $("p2").src = VOL[actual].p2; vista();
   }
   [].forEach.call(document.querySelectorAll(".vols button"), function (b) { b.onclick = function () { elegir(b.getAttribute("data-v")); }; });
-  $("tel").oninput = $("dir").oninput = vista;
+  $("tel").oninput = $("dir").oninput = $("wamsg").oninput = vista;
   $("dwa").onclick = function () { this.setAttribute("aria-pressed", this.getAttribute("aria-pressed") !== "true"); vista(); };
   $("dqr").onclick = function () { this.setAttribute("aria-pressed", this.getAttribute("aria-pressed") !== "true"); vista(); };
   $("dlab").onclick = function () { this.setAttribute("aria-pressed", this.getAttribute("aria-pressed") !== "true"); vista(); };

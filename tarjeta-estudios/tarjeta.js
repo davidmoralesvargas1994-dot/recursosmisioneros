@@ -67,7 +67,7 @@
   // where the QR leads: WhatsApp of the phone, else the web page, else the site
   function destino(datos) {
     var n = solo(datos.tel);
-    if (n.length >= 7) return "https://wa.me/" + n;
+    if (n.length >= 7) { var tx = (datos.msg || "").trim(); return "https://wa.me/" + n + (tx ? "?text=" + encodeURIComponent(tx) : ""); }
     var w = (datos.web || "").trim();
     if (w && w.indexOf("@") > 0) return "mailto:" + w;
     if (w) return /^https?:\/\//i.test(w) ? w : "https://" + w;

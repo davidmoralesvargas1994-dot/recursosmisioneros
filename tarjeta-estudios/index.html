@@ -82,6 +82,9 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
 <input id="tel" maxlength="22" placeholder="(+57) 322 883 9180" inputmode="tel" autocomplete="tel">
 </label>
 <p class="plus"><b>✓ El código QR abre un chat de WhatsApp contigo automáticamente.</b> Escribe el número con el código de tu país (el código de área).</p>
+<label>Mensaje que llegará a tu WhatsApp
+<textarea id="msg" maxlength="120" rows="2">Hola, quiero recibir estudios bíblicos</textarea>
+</label>
 <label>Tu nombre <span style="font-weight:400">(opcional)</span>
 <input id="nombre" maxlength="30" placeholder="Tu nombre aquí" autocomplete="name">
 </label>
@@ -169,21 +172,21 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
 <script>document.querySelectorAll(".pfb .foto").forEach(function(f){f.addEventListener("click",function(){f.classList.toggle("flota")})});</script>
 </footer>
 <script src="qrcode.js"></script>
-<script src="tarjeta.js?v=13"></script>
+<script src="tarjeta.js?v=14"></script>
 <script src="jspdf.umd.min.js"></script>
 <script>
 (function () {
   "use strict";
   function $(id) { return document.getElementById(id); }
   var color = "azul", logo = true;
-  function datos() { return { nombre: $("nombre").value.trim(), tel: $("tel").value.trim(), web: $("web").value.trim(), correo: "", color: color, logo: logo }; }
+  function datos() { return { nombre: $("nombre").value.trim(), tel: $("tel").value.trim(), web: $("web").value.trim(), msg: $("msg").value, correo: "", color: color, logo: logo }; }
   function dibujar() {
     TarjetaEstudios.cargar().then(function () {
       var d = datos(); TarjetaEstudios.frente($("cf"), d); TarjetaEstudios.reverso($("cr"), d);
-      $("dest").textContent = "El código QR lleva a: " + TarjetaEstudios.destino(d).replace(/^https:\/\//, "");
+      var u = TarjetaEstudios.destino(d); $("dest").textContent = /wa\.me/.test(u) ? "El código QR abre WhatsApp con el número +" + u.split("wa.me/")[1].split("?")[0] + (d.msg.trim() ? " y el mensaje: «" + d.msg.trim() + "»" : "") : "El código QR lleva a: " + u.replace(/^https:\/\//, "");
     });
   }
-  $("nombre").oninput = $("tel").oninput = $("web").oninput = dibujar;
+  $("nombre").oninput = $("tel").oninput = $("web").oninput = $("msg").oninput = dibujar;
   [].forEach.call(document.querySelectorAll(".colores button"), function (b) {
     b.onclick = function () { color = b.getAttribute("data-c"); [].forEach.call(document.querySelectorAll(".colores button"), function (x) { x.setAttribute("aria-pressed", x === b); }); dibujar(); };
   });
