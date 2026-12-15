@@ -1,30 +1,45 @@
 <?php
 // Contact form handler for recursosmisioneros.org
-// Set the address that receives the messages:
-$destino = ''; // e.g. 'contacto@recursosmisioneros.org'
+// "Correo" messages are emailed here; "WhatsApp" opens a chat with the number below.
+$destino  = 'davidmoralesvargas1994@gmail.com';
+$whatsapp = '573204202079';
 
 function limpiar($texto) {
   return trim(str_replace(["\r", "\n"], ' ', strip_tags($texto ?? '')));
 }
 
+$json = stripos($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json') !== false;
 $enviado = false;
 $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-  $nombre  = limpiar($_POST['nombre'] ?? '');
+  $nombre  = mb_substr(limpiar($_POST['nombre'] ?? ''), 0, 80);
+  $via     = ($_POST['via'] ?? 'correo') === 'whatsapp' ? 'whatsapp' : 'correo';
   $correo  = filter_var(trim($_POST['correo'] ?? ''), FILTER_VALIDATE_EMAIL);
-  $mensaje = trim(strip_tags($_POST['mensaje'] ?? ''));
+  $mensaje = mb_substr(trim(strip_tags($_POST['mensaje'] ?? '')), 0, 2000);
 
-  if ($nombre === '' || !$correo || $mensaje === '') {
-    $error = 'Por favor completa tu nombre, un correo válido y tu mensaje.';
-  } elseif ($destino === '') {
-    $error = 'El formulario de contacto todavía se está configurando. Inténtalo de nuevo pronto.';
+  if (trim($_POST['sitio'] ?? '') !== '') {
+    $enviado = true;                       // honeypot filled: a bot; pretend success, send nothing
+  } elseif ($via === 'whatsapp') {         // only without JavaScript: send the visitor to the chat
+    if ($nombre !== '' && $mensaje !== '') {
+      header('Location: https://wa.me/' . $whatsapp . '?text=' . rawurlencode("Hola, soy $nombre. $mensaje"));
+      exit;
+    }
+    $error = 'Por favor escribe tu nombre y tu mensaje.';
+  } elseif ($nombre === '' || !$correo || $mensaje === '') {
+    $error = 'Por favor escribe tu nombre, un correo válido y tu mensaje.';
   } else {
-    $asunto = 'Mensaje desde recursosmisioneros.org';
-    $cuerpo = "Nombre: $nombre\nCorreo: $correo\n\n$mensaje\n";
+    $asunto = 'Nuevo mensaje de ' . $nombre . ' · recursosmisioneros.org';
+    $cuerpo = "Nombre: $nombre\nCorreo: $correo\n\nMensaje:\n$mensaje\n\n— Enviado desde el formulario de contacto de recursosmisioneros.org\n";
     $cabeceras = "From: Recursos Misioneros <no-reply@recursosmisioneros.org>\r\nReply-To: $correo\r\nContent-Type: text/plain; charset=UTF-8";
     $enviado = mail($destino, '=?UTF-8?B?' . base64_encode($asunto) . '?=', $cuerpo, $cabeceras);
-    if (!$enviado) $error = 'No pudimos enviar tu mensaje. Inténtalo de nuevo más tarde.';
+    if (!$enviado) $error = 'No pudimos enviar tu mensaje. Inténtalo de nuevo más tarde o escríbenos por WhatsApp.';
+  }
+
+  if ($json) {
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode(['ok' => $enviado, 'error' => $error], JSON_UNESCAPED_UNICODE);
+    exit;
   }
 }
 ?>
@@ -42,7 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <p style="font-size:18px;line-height:1.6;color:#c9cfc4;font-weight:300">
 <?php echo $enviado ? 'Recibimos tu mensaje y te responderemos pronto.' : htmlspecialchars($error ?: 'Usa el formulario de la página de inicio para escribirnos.'); ?>
 </p>
-<a href="/" style="display:inline-block;margin-top:12px;background:#2b4c9b;color:#fff;text-decoration:none;padding:14px 24px;border-radius:8px;font-weight:500">Volver al inicio</a>
+<a href="/#contacto" style="display:inline-block;margin-top:12px;background:#F5C518;color:#0d1830;text-decoration:none;padding:14px 24px;border-radius:999px;font-weight:600">Volver al inicio</a>
 </div>
 </body>
 </html>
