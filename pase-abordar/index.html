@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pase de abordar a la vida eterna · Recursos Misioneros</title>
+<meta name="description" content="Personaliza gratis el pase de abordar a la vida eterna con tu nombre y WhatsApp: el código QR abre una conversación contigo.">
+<meta property="og:title" content="Pase de abordar a la vida eterna · Recursos Misioneros">
+<meta property="og:description" content="Un boleto misionero con destino a la vida eterna. Personalízalo y descárgalo gratis.">
+<meta property="og:url" content="https://recursosmisioneros.org/pase-abordar/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://recursosmisioneros.org/pase-abordar/portada-fusion.webp">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Instrument+Serif&family=Covered+By+Your+Grace&family=Montserrat:wght@700;800&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f5f0;color:#0d1830;font-family:Outfit,system-ui,sans-serif}
+.topbar{background:#0d1830;padding:20px 24px}
+.top{max-width:1160px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.top a{text-decoration:none;display:inline-flex;align-items:center;min-height:42px;padding:0 20px;border-radius:999px;background:#f4f2ec;color:#0d1830;font-size:15px;font-weight:700}
+.top a.rm-brand{background:none;padding:0;gap:12px;color:#fff;font-size:22px}
+.top a.rm-brand img{width:46px;height:auto}
+@media (max-width:760px){.top a.rm-brand{order:-1;width:100%;justify-content:center}}
+main{max-width:1160px;margin:0 auto;padding:56px 20px 80px}
+.cab{text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+.cab .k{margin:0;font-family:'Covered By Your Grace',cursive;font-size:30px;color:#2b4c9b}
+.cab h1{margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(38px,6vw,60px);line-height:1.02}
+.cab p.d{margin:0;max-width:640px;font-size:18px;line-height:1.55;color:#4a556b;font-weight:300}
+.zona{margin-top:40px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start;justify-content:center}
+.panel{flex:0 1 380px;min-width:0;background:#fff;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:16px;box-shadow:0 16px 40px rgba(13,24,48,.08)}
+.paso{display:flex;gap:10px;align-items:center;font-weight:600;font-size:17px}
+.paso span{width:30px;height:30px;border-radius:50%;background:#0d1830;color:#F5C518;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4a556b}
+select,textarea{padding:12px 14px;border-radius:12px;border:1px solid #d3d9e6;background:#f8f9fc;color:#0d1830;font:500 16px Outfit,sans-serif}
+textarea{resize:vertical;min-height:84px;line-height:1.4}
+select{height:48px;padding:0 12px}
+select:focus,textarea:focus{outline:2px solid #2b4c9b;outline-offset:1px}
+input{height:48px;padding:0 14px;border-radius:12px;border:1px solid #d3d9e6;background:#f8f9fc;color:#0d1830;font:500 16px Outfit,sans-serif}
+input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
+.ayuda{margin:-8px 0 0;font-size:13px;color:#6b7590}
+.formatos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.formatos button{height:46px;border-radius:12px;font:600 14px Outfit,sans-serif;cursor:pointer;border:2px solid #d3d9e6;background:#fff;color:#0d1830}
+.formatos button[aria-pressed="true"]{border-color:#0d1830;background:#0d1830;color:#fff}
+.colores{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.colores button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px;border-radius:12px;border:2px solid #d3d9e6;background:#fff;cursor:pointer;font:600 13px Outfit,sans-serif;color:#0d1830}
+.colores button i{width:38px;height:24px;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(13,24,48,.18)}
+.colores button[aria-pressed="true"]{border-color:#0d1830;box-shadow:0 0 0 2px #F5C518}
+.acc{display:flex;flex-direction:column;gap:8px}
+.acc button{height:52px;border-radius:999px;border:0;cursor:pointer;font:700 14px Montserrat,Outfit,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.b-pdf{background:#F5C518;color:#0d1830}
+.b-var{background:#fff;border:2px solid #F5C518!important;color:#0d1830}
+.b-img{background:#0d1830;color:#fff}
+.b-wa{background:#1f7a4d;color:#fff;letter-spacing:.02em!important;text-transform:none!important;font-family:Outfit,sans-serif!important;font-size:15px!important}
+.acc button:disabled{opacity:.6;cursor:wait}
+.nota{margin:0;font-size:13px;line-height:1.45;color:#6b7590}
+.vista{flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:22px;align-items:center}
+.vista canvas{width:100%;max-width:520px;height:auto;border-radius:0;box-shadow:0 22px 44px rgba(13,24,48,.22)}
+.vista canvas.estado{max-width:300px;border-radius:30px;border:12px solid #0d1830}
+[hidden]{display:none!important}
+.plus{margin:-6px 0 0;padding:12px 14px;border-radius:12px;background:#e7f7ee;border-left:4px solid #1f9d55;font-size:14px;line-height:1.45;color:#1b4d33}.plus b{display:block;color:#13693a;font-size:15px}
+
+.disenos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.disenos button{display:flex;flex-direction:column;gap:6px;padding:6px;border-radius:12px;border:2px solid #d3d9e6;background:#fff;cursor:pointer;font:600 13px Outfit,sans-serif;color:#0d1830;text-align:left}
+.disenos button img{width:100%;height:auto;display:block;border-radius:6px}
+.disenos button span{padding:0 4px 2px}
+.disenos button[aria-pressed="true"]{border-color:#0d1830;box-shadow:0 0 0 2px #F5C518}
+.vista canvas{max-width:760px!important;border-radius:2.2%/5.2%!important;box-shadow:0 22px 44px rgba(13,24,48,.2)!important;background:transparent}
+.vista .ej{width:100%;max-width:760px;margin:0;font-size:14px;color:#4a556b;text-align:center}
+.panel{flex:0 1 400px}
+.vista{flex:1 1 560px}
+@media (min-width:1000px){.vista{position:sticky;top:24px}}
+.uso{max-width:1000px;margin:64px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.uso div{background:#fff;border-radius:20px;padding:24px;box-shadow:0 12px 30px rgba(13,24,48,.07)}
+.uso b{display:flex;width:40px;height:40px;border-radius:50%;background:#0d1830;color:#F5C518;align-items:center;justify-content:center;font:800 18px Montserrat,sans-serif;margin-bottom:12px}
+.uso h3{margin:0 0 6px;font-size:18px}
+.uso p{margin:0;font-size:15px;line-height:1.55;color:#4a556b}
+.uso-t{text-align:center;margin:72px 0 0;font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(26px,3.4vw,36px)}
+@media (max-width:760px){.uso{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topbar">
+<nav class="top" aria-label="Navegación">
+<a href="/">← Recursos Misioneros</a>
+<a class="rm-brand" href="/" aria-label="Recursos Misioneros: ir a la página principal"><img src="/img/logo-rm.webp" alt="" width="46"><span>Recursos Misioneros</span></a>
+<a href="/ilustraciones/">Ilustraciones</a>
+</nav>
+</header>
+<main>
+<div class="cab">
+<p class="k">Herramientas misioneras</p>
+<h1>Pase de abordar a la vida eterna</h1>
+<p class="d">Elige uno de los 4 diseños, escribe tu nombre y tu WhatsApp, y descárgalo gratis. El código QR abre un chat contigo con el mensaje ya escrito.</p>
+</div>
+<div class="zona">
+<form class="panel" id="f" onsubmit="return false">
+<div class="paso"><span>1</span>Elige el diseño</div>
+<div class="disenos" role="group" aria-label="Diseño del pase">
+<button type="button" data-d="cielo" aria-pressed="false"><img src="mini-cielo.webp" alt="" width="280" height="116"><span>Opción 1 · Boleto al cielo</span></button>
+<button type="button" data-d="fusion" aria-pressed="true"><img src="mini-fusion.webp" alt="" width="280" height="116"><span>Opción 2 · Tierra ✈ Cielo</span></button>
+<button type="button" data-d="clasico" aria-pressed="false"><img src="mini-clasico.webp" alt="" width="280" height="116"><span>Opción 3 · Clásico</span></button>
+<button type="button" data-d="digital" aria-pressed="false"><img src="mini-digital.webp" alt="" width="280" height="116"><span>Opción 4 · Pase digital</span></button>
+</div>
+<div class="paso"><span>2</span>Tus datos</div>
+<label>Tu nombre <span style="font-weight:400">(opcional)</span>
+<input id="nombre" maxlength="32" placeholder="Tu nombre aquí" autocomplete="name">
+</label>
+<label>Tu WhatsApp o teléfono
+<input id="tel" maxlength="22" placeholder="(+57) 322 883 9180" inputmode="tel" autocomplete="tel">
+</label>
+<p class="plus"><b>✓ El código QR abre un chat de WhatsApp contigo.</b> Escribe el número con el código de tu país (el código de área). Sin número, el QR lleva a recursosmisioneros.org.</p>
+<label>Mensaje que llegará a tu WhatsApp
+<textarea id="msg" maxlength="120" rows="2"></textarea>
+</label>
+<p class="ayuda" style="margin:-6px 0 0">Si dejas el nombre y el teléfono en blanco, las líneas quedan libres para escribirlos a mano.</p>
+<div class="paso"><span>3</span>Descarga</div>
+<div class="acc">
+<button type="button" class="b-pdf" id="bpdf">PDF para imprimir</button>
+<button type="button" class="b-img" id="bimg">Descargar imagen</button>
+</div>
+<p class="nota">PDF tamaño carta: 3 pases por hoja (20 × 8,3 cm) con marcas de corte. La imagen sirve para enviarla por WhatsApp o redes.</p>
+<p class="nota" id="dest" style="font-weight:600;color:#0d1830;word-break:break-word"></p>
+</form>
+<div class="vista" aria-live="polite">
+<canvas id="cv" width="2800" height="1160" role="img" aria-label="Vista previa del pase de abordar"></canvas>
+<p class="ej">Vista previa · así quedará tu pase</p>
+</div>
+</div>
+<h2 class="uso-t">Cómo usarlo</h2>
+<div class="uso">
+<div><b>1</b><h3>Entrégalo con una sonrisa</h3><p>«Te regalo un pase de abordar. El destino es la vida eterna, y ya está pagado.»</p></div>
+<div><b>2</b><h3>Lee el pase con la persona</h3><p>Pasajero: tú. Precio: pagado por Jesús. Comparte Juan 14:2 y pregunta: «¿Ya tienes tu lugar reservado?»</p></div>
+<div><b>3</b><h3>Invítala a escribirte</h3><p>Con el código QR te escribe por WhatsApp y puedes acompañarla a conocer más de Jesús.</p></div>
+</div>
+</main>
+<footer class="pfb" aria-label="Mensaje del pastor y créditos">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Montserrat:wght@800&family=Instrument+Serif:ital@0;1&family=Covered+By+Your+Grace&display=swap">
+<style>
+.pfb{position:relative;background:linear-gradient(180deg,#ffffff 0%,#eef2fb 100%);color:#0d1830;font-family:Outfit,system-ui,sans-serif;overflow:hidden}
+.pfb .band{position:relative;background:#0d1830;color:#fff;text-align:center;padding:54px 24px 60px;overflow:hidden}
+.pfb .band:after{content:"";position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);width:120px;height:4px;background:#F5C518;border-radius:4px 4px 0 0}
+.pfb .band .mk{position:absolute;left:50%;top:-40px;transform:translateX(-50%);font-family:'Instrument Serif',Georgia,serif;font-size:260px;line-height:1;color:rgba(245,197,24,.10)}
+.pfb .band q{position:relative;display:block;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:42px;line-height:1.2;color:#fff;quotes:none}
+.pfb .band q span{color:#F5C518}
+.pfb .band small{position:relative;display:block;margin-top:12px;font-size:13px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#a9b4c8}
+.pfb .w{max-width:1100px;margin:0 auto;padding:76px 28px 0;display:grid;grid-template-columns:400px 1fr;gap:64px;align-items:center}
+.pfb .foto{position:relative;justify-self:center}
+.pfb .foto:before{content:"";position:absolute;inset:22px -22px -22px 22px;border:2px solid #F5C518;border-radius:28px}
+.pfb .foto:after{content:"";position:absolute;inset:-18px auto auto -18px;width:110px;height:110px;background-image:radial-gradient(#2b4c9b 2px,transparent 2.5px);background-size:16px 16px;opacity:.35}
+.pfb .foto img{position:relative;z-index:1;display:block;width:320px;height:380px;object-fit:cover;object-position:50% 18%;border-radius:28px;box-shadow:0 34px 60px -18px rgba(13,24,48,.45)}
+.pfb .foto .tag{position:absolute;z-index:2;left:-14px;bottom:28px;background:#F5C518;color:#0d1830;padding:12px 18px;border-radius:14px;box-shadow:0 14px 28px rgba(13,24,48,.22);font-weight:800;font-size:15px;line-height:1.2}
+.pfb h3{margin:0;text-align:left;font-family:Montserrat,Outfit,sans-serif;font-weight:800;font-size:46px;line-height:1.05;letter-spacing:-.01em;color:#0d1830}
+.pfb h3 span{background:linear-gradient(transparent 62%,rgba(245,197,24,.55) 62%)}
+.pfb p.sal{margin:24px 0 8px;font-weight:700;font-size:17px}
+.pfb p{font-weight:400;letter-spacing:0;text-transform:none;margin:0 0 12px;font-size:16.5px;line-height:1.7;color:#3c4760}
+.pfb .dest{margin:22px 0;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:24px;line-height:1.3;color:#0d1830}
+.pfb .fir{margin:26px 0 0;padding-top:20px;border-top:2px solid #F5C518;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.pfb .fir span{font-size:15px;color:#6b7489}
+.pfb .fir i{display:block;font-family:'Covered By Your Grace',cursive;font-style:normal;font-size:36px;line-height:1;color:#0d1830}
+.pfb .fir a{font-size:12px;font-weight:800;letter-spacing:.14em;text-decoration:none;color:#0d1830;background:#F5C518;border:2px solid #F5C518;border-radius:999px;padding:11px 20px;box-shadow:0 10px 22px -10px rgba(245,197,24,.8)}
+.pfb .fir a:hover{background:#e6b60f;border-color:#e6b60f;color:#0d1830}
+.pfb .pfb-cr{font-weight:400;max-width:1100px;margin:72px auto 0;padding:24px 28px 32px;border-top:1px solid #d6ddec;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;font-size:12.5px;line-height:1.6;color:#5a6478}
+.pfb .pfb-cr .l{text-align:left}.pfb .pfb-cr .r{text-align:right}
+.pfb .pfb-cr b{color:#0d1830}
+.pfb .foto img,.pfb .foto .tag{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s;cursor:pointer}
+.pfb .foto:hover img,.pfb .foto.flota img{transform:translateY(-10px);box-shadow:0 46px 70px -20px rgba(13,24,48,.5)}
+.pfb .foto:hover .tag,.pfb .foto.flota .tag{transform:translateY(-10px)}
+.pfb .foto.flota img,.pfb .foto.flota .tag{animation:pfb-flota 3.2s ease-in-out infinite}
+@keyframes pfb-flota{0%,100%{transform:translateY(-8px)}50%{transform:translateY(-14px)}}
+@media (prefers-reduced-motion:reduce){.pfb .foto img,.pfb .foto .tag{transition:none}.pfb .foto.flota img,.pfb .foto.flota .tag{animation:none}}
+@media (max-width:900px){.pfb .band{padding:42px 18px 46px}.pfb .band q{font-size:28px}.pfb .band .mk{font-size:180px}.pfb .w{grid-template-columns:1fr;gap:44px;padding-top:56px}.pfb .foto img{width:250px;height:300px}.pfb h3{font-size:34px}.pfb .dest{font-size:20px}.pfb .pfb-cr{margin-top:52px;flex-direction:column;align-items:flex-start}.pfb .pfb-cr .r{text-align:left}.pfb .fir{justify-content:flex-start;text-align:left}}
+</style>
+<div class="band"><div class="mk" aria-hidden="true">“</div><q>«Fuérzalos a entrar, <span>para que se llene mi casa.</span>»</q><small>Lucas 14:23 · RVR 1909</small></div>
+<div class="w">
+<div class="foto"><img src="/img/david-morales.webp" alt="Pr. David Morales V." width="320" height="380" loading="lazy"><div class="tag">Pr. David Morales V.</div></div>
+<div class="pfb-tx">
+<h3>¡Juntos, cumplamos <span>la misión!</span></h3>
+<p class="sal">Queridos amigos:</p>
+<p>Mi mayor deseo es que esta plataforma misionera sea una bendición para sus vidas y que encuentren aquí la inspiración, la motivación y las herramientas necesarias para compartir la Palabra de Dios con quienes les rodean.</p>
+<p>Los animo a aceptar el hermoso desafío de ser misioneros, poniendo sus dones y talentos al servicio del Señor. Permitan que Dios los utilice como instrumentos de esperanza para alcanzar corazones y llevar almas a Cristo.</p>
+<p class="dest">Recordemos que cada persona alcanzada para Jesús tiene un valor eterno.</p>
+<p>¡Que Dios los bendiga y fortalezca en el cumplimiento de esta gran misión!</p>
+<div class="fir"><div><span>Con aprecio cristiano,</span><i>David Morales V.</i></div><a href="https://wa.me/573204202079?text=Hola%2C%20vengo%20de%20recursosmisioneros.org" target="_blank" rel="noopener">ESCRÍBENOS<span style="position:absolute;left:-9999px"> por WhatsApp (se abre en otra pestaña)</span></a></div>
+</div>
+</div>
+<div class="pfb-cr"><div class="l">Una iniciativa de <b>Recursos Misioneros</b> | recursosmisioneros.org<br>Equipando a quienes han sido llamados a compartir el Evangelio.</div><div class="r">Diseño, elaboración y desarrollo web: <b>Pr. David Morales</b> <i style="font-weight:400">(Pasante de Ingeniería de Sistemas)</i><br>© 2026 Recursos Misioneros. Todos los derechos reservados.</div></div>
+<script>document.querySelectorAll(".pfb .foto").forEach(function(f){f.addEventListener("click",function(){f.classList.toggle("flota")})});</script>
+</footer>
+<script src="qrcode.js"></script>
+<script src="pase.js?v=1"></script>
+<script src="jspdf.umd.min.js"></script>
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  var diseno = "fusion";
+  var q = (location.hash || "").replace("#", "");
+  if (["cielo", "fusion", "clasico", "digital"].indexOf(q) >= 0) diseno = q;
+  $("msg").value = PaseAbordar.MSG;
+  function datos() { return { diseno: diseno, nombre: $("nombre").value, tel: $("tel").value, msg: $("msg").value }; }
+  function marcar() { [].forEach.call(document.querySelectorAll(".disenos button"), function (x) { x.setAttribute("aria-pressed", x.getAttribute("data-d") === diseno); }); }
+  function dibujar() {
+    PaseAbordar.cargar().then(function () {
+      var d = datos(); PaseAbordar.dibujar($("cv"), d);
+      var u = PaseAbordar.destino(d);
+      $("dest").textContent = /wa\.me/.test(u) ? "El código QR abre WhatsApp con el número +" + u.split("wa.me/")[1].split("?")[0] + " y el mensaje: «" + ($("msg").value.trim() || PaseAbordar.MSG) + "»" : "El código QR lleva a: recursosmisioneros.org";
+    });
+  }
+  $("nombre").oninput = $("tel").oninput = $("msg").oninput = dibujar;
+  [].forEach.call(document.querySelectorAll(".disenos button"), function (b) {
+    b.onclick = function () { diseno = b.getAttribute("data-d"); marcar(); dibujar(); };
+  });
+  function guardar(blob, nombre) {
+    if (/\.pdf$/i.test(nombre)) blob = new Blob([blob], { type: "application/octet-stream" });   // iPhone saves instead of only previewing
+    var u = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = u; a.download = nombre; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(u); a.remove(); }, 60000);
+  }
+  function ocupado(b, on, t) { b.disabled = on; b.textContent = on ? "Preparando…" : t; }
+  function conFondo(color, pad) {
+    var cv = $("cv"), c = document.createElement("canvas");
+    c.width = cv.width + 2 * pad; c.height = cv.height + 2 * pad;
+    var x = c.getContext("2d"); x.fillStyle = color; x.fillRect(0, 0, c.width, c.height); x.drawImage(cv, pad, pad);
+    return c;
+  }
+  $("bpdf").onclick = function () {
+    var b = this, t = b.textContent; ocupado(b, true, t);
+    setTimeout(function () {
+      var doc = new window.jspdf.jsPDF({ unit: "mm", format: "letter" });
+      var pw = 215.9, ph = 279.4, cw = 200, ch = cw * 580 / 1400, g = 8, n = 3;
+      var x = (pw - cw) / 2, y0 = (ph - n * ch - (n - 1) * g) / 2;
+      var im = conFondo("#ffffff", 0).toDataURL("image/jpeg", 0.92);
+      doc.setDrawColor(150); doc.setLineWidth(0.2);
+      for (var i = 0; i < n; i++) {
+        var y = y0 + i * (ch + g);
+        doc.addImage(im, "JPEG", x, y, cw, ch);
+        [[x, y, -1, -1], [x + cw, y, 1, -1], [x, y + ch, -1, 1], [x + cw, y + ch, 1, 1]].forEach(function (p) {
+          doc.line(p[0] + p[2], p[1], p[0] + p[2] * 4, p[1]); doc.line(p[0], p[1] + p[3], p[0], p[1] + p[3] * 3);
+        });
+      }
+      guardar(doc.output("blob"), "Pase-de-abordar.pdf");
+      ocupado(b, false, t);
+    }, 30);
+  };
+  $("bimg").onclick = function () {
+    conFondo("#eef3fb", 80).toBlob(function (bl) { guardar(bl, "Pase-de-abordar.png"); }, "image/png");
+  };
+  marcar(); dibujar();
+})();
+</script>
+</body>
+</html>
