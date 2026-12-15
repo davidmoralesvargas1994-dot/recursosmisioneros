@@ -535,7 +535,8 @@ m.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.prev
 .rmpa .pp{position:relative;width:100%;max-width:860px;margin:0 auto;aspect-ratio:1000/640}
 .rmpa .pp .sc{position:absolute;left:0;top:0;width:1000px;height:640px;transform-origin:0 0}
 .rmpa .pp .bk{z-index:2;position:absolute;left:130px;top:150px;width:740px;height:464px;transform:translateX(-215px);transition:transform 1.2s cubic-bezier(.45,.05,.25,1),opacity .9s,filter .9s;perspective:2200px}
-.rmpa .pp .pr{position:absolute;top:0;left:370px;width:370px;height:464px;box-sizing:border-box;border-radius:0 14px 14px 0;background:linear-gradient(160deg,#eef4fd 0%,#dce7f8 100%);background-image:repeating-radial-gradient(circle at 50% 50%,rgba(29,58,122,.07) 0 2px,transparent 2px 9px),linear-gradient(160deg,#eef4fd 0%,#dce7f8 100%);box-shadow:0 0 0 7px #13234f,0 34px 50px -18px rgba(13,24,48,.55);border-left:1px solid #b9c8e3}
+.rmpa .pp .pr{position:absolute;top:0;left:370px;width:370px;height:464px;box-sizing:border-box;border-radius:12px;background:linear-gradient(160deg,#eef4fd 0%,#dce7f8 100%);background-image:repeating-radial-gradient(circle at 50% 50%,rgba(29,58,122,.07) 0 2px,transparent 2px 9px),linear-gradient(160deg,#eef4fd 0%,#dce7f8 100%);box-shadow:0 34px 50px -18px rgba(13,24,48,.55);border-left:1px solid #b9c8e3;transition:box-shadow .5s .5s,border-radius .5s}
+.rmpa .pp.abierto .pr{border-radius:0 14px 14px 0;box-shadow:0 0 0 7px #13234f,0 34px 50px -18px rgba(13,24,48,.55)}
 .rmpa .pp .pr::before{content:"";position:absolute;inset:16px;border:1.5px dashed rgba(29,58,122,.35);border-radius:8px}
 .rmpa .pp .cv{position:absolute;left:370px;top:0;width:370px;height:464px;transform-origin:0 50%;transform-style:preserve-3d;transition:transform 1.2s cubic-bezier(.45,.05,.25,1);z-index:3}
 .rmpa .pp .f,.rmpa .pp .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
@@ -553,7 +554,8 @@ m.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.prev
 /* the boarding passes: peeking out behind the closed passport by default */
 .rmpa .pp .ps,.rmpa .pp .ps2{position:absolute;width:560px;aspect-ratio:1400/580;z-index:1;filter:drop-shadow(0 12px 18px rgba(13,24,48,.28));transition:left 1s cubic-bezier(.45,.05,.25,1),top 1s cubic-bezier(.45,.05,.25,1),width 1.1s cubic-bezier(.45,.05,.25,1),transform 1s cubic-bezier(.45,.05,.25,1),opacity .3s}
 .rmpa .pp .ps{left:660px;top:318px;transform:translate(-50%,-50%) rotate(96deg)}
-.rmpa .pp .ps2{left:588px;top:304px;transform:translate(-50%,-50%) rotate(84deg)}
+.rmpa .pp .ps2{left:588px;top:304px;transform:translate(-50%,-50%) rotate(-84deg)}
+.rmpa .pp.dentro .ps2{transform:translate(-50%,-50%) rotate(-90deg)!important}
 .rmpa .pp .ps2 img{position:absolute;inset:0;width:100%;height:100%;border-radius:2.2%/5.2%}
 .rmpa .pp .ps img{position:absolute;inset:0;width:100%;height:100%;border-radius:2.2%/5.2%;opacity:0;transition:opacity .6s}
 .rmpa .pp .ps img.on{opacity:1}
@@ -588,7 +590,7 @@ m.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.prev
 <div class="im2">
 <div class="pp" id="pp" aria-label="Pasaporte del Reino de los Cielos que se abre y muestra los 4 diseños del pase de abordar" role="img">
 <div class="sc" id="sc">
-<div class="ps2"><img loading="lazy" src="/pase-abordar/portada-cielo.webp" alt=""></div>
+<div class="ps2"><img loading="lazy" src="/pase-abordar/portada-digital.webp" alt=""></div>
 <div class="ps" id="ps">
 <img class="on" loading="lazy" src="/pase-abordar/portada-fusion.webp" alt="">
 <img loading="lazy" src="/pase-abordar/portada-cielo.webp" alt="">
