@@ -515,7 +515,7 @@ setInterval(function(){if(on&&!document.hidden){girar(A[0]);setTimeout(function(
 </div>
 </div>
 </section>
-<section id="ilusion-optica" data-t="7000" class="rmio" aria-labelledby="rmio-t">
+<section id="ilusion-optica" data-t="8000" class="rmio" aria-labelledby="rmio-t">
 <style>
 .rmio{background:radial-gradient(circle at 30% 45%,#1d3263 0%,#0d1830 55%,#08101f 100%);color:#fff;font-family:Outfit,system-ui,sans-serif;padding:96px 28px}
 .rmio .w{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
@@ -565,7 +565,12 @@ setInterval(function(){if(on&&!document.hidden){girar(A[0]);setTimeout(function(
 (function(){var m=document.getElementById("rmio-im"),t=document.getElementById("rmio-rv");if(!m)return;
 function poner(on){m.classList.toggle("on",on);m.setAttribute("aria-pressed",on);t.textContent=on?"¡SON IGUALES!":"TÓCALA Y DESCÚBRELO"}
 m.addEventListener("click",function(){poner(!m.classList.contains("on"))});
-var sec=m.closest("section"),tm;if(sec)sec.addEventListener("rhc-on",function(){clearTimeout(tm);poner(false);tm=setTimeout(function(){poner(true)},800)});
+/* loop: separate → join (1.1 s) → glow orange then blue (2.4 s) → separate again */
+var sec=m.closest("section"),t1,t2,iv;
+function ciclo(){poner(true);clearTimeout(t2);t2=setTimeout(function(){poner(false)},3800)}
+function arrancar(){clearTimeout(t1);clearTimeout(t2);clearInterval(iv);poner(false);t1=setTimeout(function(){ciclo();iv=setInterval(ciclo,5400)},700)}
+if(sec){sec.addEventListener("rhc-on",arrancar)}
+arrancar();
 m.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();poner(!m.classList.contains("on"))}});})();
 </script>
 </section>
