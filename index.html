@@ -638,6 +638,57 @@ m.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.prev
 </div>
 </section>
 
+<section id="que-ves-primero" class="rmjc rmqv" aria-labelledby="rmqv-t">
+<style>
+.rmqv{background:linear-gradient(180deg,#eef2fb 0%,#e4eaf7 100%)}
+.rmqv .w{grid-template-columns:1fr 1fr}
+.rmqv .ilu{display:flex;flex-direction:column;align-items:center;gap:18px}
+.rmqv .cq{position:relative;width:min(100%,440px);aspect-ratio:1;border:0;padding:0;background:none;cursor:pointer;border-radius:8.5%;box-shadow:0 34px 60px -24px rgba(13,24,48,.55);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.rmqv .cq:hover{transform:translateY(-6px)}
+.rmqv .cq:focus-visible{outline:3px solid #F5C518;outline-offset:6px}
+.rmqv .cq svg{display:block;width:100%;height:100%;border-radius:8.5%}
+.rmqv .cq .ro{fill:#111111;transition:fill .6s}
+.rmqv .cq .co{fill:#ffffff;transition:fill .6s}
+.rmqv .cq.copa .co{fill:#F5C518}.rmqv .cq.copa .ro{fill:#2a2f3a}
+.rmqv .cq.rostros .ro{fill:#F5C518}.rmqv .cq.rostros .co{fill:#e9edf5}
+.rmqv .lbl{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;background:#0d1830;color:#F5C518;border:2px solid #F5C518;font:800 14px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.rmqv h2 em{font-style:italic;text-decoration:underline;text-decoration-color:#F5C518;text-decoration-thickness:3px;text-underline-offset:8px}
+.rmqv .p3{margin-top:26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rmqv .p3 div{background:#fff;border-radius:16px;padding:16px;box-shadow:0 10px 24px -14px rgba(13,24,48,.3)}
+.rmqv .p3 b{display:block;font:800 13px Montserrat,sans-serif;letter-spacing:.12em;color:#b8860b;text-transform:uppercase}
+.rmqv .p3 span{display:block;margin-top:6px;font-weight:600;font-size:15px;line-height:1.4;color:#0d1830}
+@media (max-width:900px){.rmqv .w{grid-template-columns:1fr}.rmqv .p3{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.rmqv .cq,.rmqv .cq .ro,.rmqv .cq .co{transition:none}}
+</style>
+<div class="w">
+<div class="ilu">
+<button type="button" class="cq" id="rmqv-cq" aria-label="Ilusión de una copa y dos rostros. Tócala para descubrir las dos imágenes">
+<svg viewBox="0 0 400 400" aria-hidden="true"><rect class="ro" width="400" height="400"/><path class="co" d="M48 -4 C49.0 -1.3 48.0 4.7 54 12 C60.0 19.3 73.3 30.7 84 40 C94.7 49.3 109.8 57.3 118 68 C126.2 78.7 129.5 92.3 133 104 C136.5 115.7 135.8 129.3 139 138 C142.2 146.7 150.7 150.2 152 156 C153.3 161.8 146.5 166.0 147 173 C147.5 180.0 150.2 188.3 155 198 C159.8 207.7 173.7 223.7 176 231 C178.3 238.3 171.8 239.2 169 242 C166.2 244.8 159.8 245.2 159 248 C158.2 250.8 161.3 255.5 164 259 C166.7 262.5 174.7 265.5 175 269 C175.3 272.5 166.2 276.3 166 280 C165.8 283.7 174.7 286.8 174 291 C173.3 295.2 163.5 300.0 162 305 C160.5 310.0 165.7 315.3 165 321 C164.3 326.7 161.8 333.8 158 339 C154.2 344.2 147.0 347.8 142 352 C137.0 356.2 133.0 359.8 128 364 C123.0 368.2 119.3 372.7 112 377 C104.7 381.3 93.3 385.5 84 390 C74.7 394.5 60.7 401.7 56 404 L344 404 C339.3 401.7 325.3 394.5 316 390 C306.7 385.5 295.3 381.3 288 377 C280.7 372.7 277.0 368.2 272 364 C267.0 359.8 263.0 356.2 258 352 C253.0 347.8 245.8 344.2 242 339 C238.2 333.8 235.7 326.7 235 321 C234.3 315.3 239.5 310.0 238 305 C236.5 300.0 226.7 295.2 226 291 C225.3 286.8 234.2 283.7 234 280 C233.8 276.3 224.7 272.5 225 269 C225.3 265.5 233.3 262.5 236 259 C238.7 255.5 241.8 250.8 241 248 C240.2 245.2 233.8 244.8 231 242 C228.2 239.2 221.7 238.3 224 231 C226.3 223.7 240.2 207.7 245 198 C249.8 188.3 252.5 180.0 253 173 C253.5 166.0 246.7 161.8 248 156 C249.3 150.2 257.8 146.7 261 138 C264.2 129.3 263.5 115.7 267 104 C270.5 92.3 273.8 78.7 282 68 C290.2 57.3 305.3 49.3 316 40 C326.7 30.7 340.0 19.3 346 12 C352.0 4.7 351.0 -1.3 352 -4 Z"/></svg>
+</button>
+<span class="lbl" id="rmqv-lbl" aria-live="polite">Tócala y descúbrelo</span>
+</div>
+<div class="tx">
+<p class="k">Rompehielos visuales e interactivos</p>
+<h2 id="rmqv-t"><span>TARJETA CUADRADA</span>¿Qué ves <em>primero</em>?</h2>
+<p class="d">La clásica ilusión óptica de una copa y dos rostros. Muestra la tarjeta y pregunta: «¿Ves una copa o dos personas?». Cada uno ve primero algo distinto, y esa sorpresa abre la conversación: no siempre percibimos toda la realidad, pero Dios ve más allá de las apariencias.</p>
+<div class="p3">
+<div><b>Rompehielo</b><span>¿Ves una copa o dos personas?</span></div>
+<div><b>Enseñanza</b><span>Dios ve más allá de las apariencias</span></div>
+<div><b>Versículo</b><span>1 Samuel 16:7</span></div>
+</div>
+<div class="acts">
+<a class="bt dl" href="/que-ves-primero/" target="_blank" rel="noopener">PERSONALIZA Y DESCARGA<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg><span style="position:absolute;left:-9999px"> (se abre en otra pestaña)</span></a>
+</div>
+<p class="meta">Gratis · PDF para imprimir o imagen para el celular · Incluye guía para la conversación</p>
+</div>
+</div>
+<script>
+/* Tap cycles: both → the vase highlighted → the two faces highlighted → both. */
+(function(){var b=document.getElementById("rmqv-cq"),l=document.getElementById("rmqv-lbl");if(!b)return;var k=0,E=[["","Tócala y descúbrelo"],["copa","¡Una copa!"],["rostros","¡Dos rostros!"]];
+b.onclick=function(){k=(k+1)%3;b.className="cq "+E[k][0];l.textContent=E[k][1]}})();
+</script>
+</section>
+
 <section class="rmtx" aria-label="Colección de textos misioneros" aria-live="polite">
 <style>
 .rmtx{position:relative;overflow:hidden;min-height:0;display:flex;align-items:center;justify-content:center;padding:96px 28px 88px;text-align:center;color:#fff;font-family:Montserrat,Outfit,system-ui,sans-serif;background:#0d1830}

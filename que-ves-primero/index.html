@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Qué ves primero? · Recursos Misioneros</title>
+<meta name="description" content="Tarjeta cuadrada «¿Qué ves primero?»: la clásica ilusión de una copa y dos rostros para iniciar una conversación sobre Jesús. Personalízala y descárgala gratis.">
+<meta property="og:title" content="¿Qué ves primero? · Recursos Misioneros">
+<meta property="og:description" content="Lo que ves no siempre es la verdad. Un rompehielo para evangelizar.">
+<meta property="og:url" content="https://recursosmisioneros.org/que-ves-primero/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://recursosmisioneros.org/que-ves-primero/portada.png">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Instrument+Serif&family=Covered+By+Your+Grace&family=Montserrat:wght@700;800&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f5f0;color:#0d1830;font-family:Outfit,system-ui,sans-serif}
+.topbar{background:#0d1830;padding:20px 24px}
+.top{max-width:1160px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.top a{text-decoration:none;display:inline-flex;align-items:center;min-height:42px;padding:0 20px;border-radius:999px;background:#f4f2ec;color:#0d1830;font-size:15px;font-weight:700}
+.top a.rm-brand{background:none;padding:0;gap:12px;color:#fff;font-size:22px}
+.top a.rm-brand img{width:46px;height:auto}
+@media (max-width:760px){.top a.rm-brand{order:-1;width:100%;justify-content:center}}
+main{max-width:1160px;margin:0 auto;padding:56px 20px 80px}
+.cab{text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+.cab .k{margin:0;font-family:'Covered By Your Grace',cursive;font-size:30px;color:#2b4c9b}
+.cab h1{margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(38px,6vw,60px);line-height:1.02}
+.cab p.d{margin:0;max-width:640px;font-size:18px;line-height:1.55;color:#4a556b;font-weight:300}
+.zona{margin-top:40px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start;justify-content:center}
+.panel{flex:0 1 380px;min-width:0;background:#fff;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:16px;box-shadow:0 16px 40px rgba(13,24,48,.08)}
+.paso{display:flex;gap:10px;align-items:center;font-weight:600;font-size:17px}
+.paso span{width:30px;height:30px;border-radius:50%;background:#0d1830;color:#F5C518;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4a556b}
+select,textarea{padding:12px 14px;border-radius:12px;border:1px solid #d3d9e6;background:#f8f9fc;color:#0d1830;font:500 16px Outfit,sans-serif}
+textarea{resize:vertical;min-height:84px;line-height:1.4}
+select{height:48px;padding:0 12px}
+select:focus,textarea:focus{outline:2px solid #2b4c9b;outline-offset:1px}
+input{height:48px;padding:0 14px;border-radius:12px;border:1px solid #d3d9e6;background:#f8f9fc;color:#0d1830;font:500 16px Outfit,sans-serif}
+input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
+.ayuda{margin:-8px 0 0;font-size:13px;color:#6b7590}
+.formatos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.formatos button{height:46px;border-radius:12px;font:600 14px Outfit,sans-serif;cursor:pointer;border:2px solid #d3d9e6;background:#fff;color:#0d1830}
+.formatos button[aria-pressed="true"]{border-color:#0d1830;background:#0d1830;color:#fff}
+.colores{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.colores button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px;border-radius:12px;border:2px solid #d3d9e6;background:#fff;cursor:pointer;font:600 13px Outfit,sans-serif;color:#0d1830}
+.colores button i{width:38px;height:24px;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(13,24,48,.18)}
+.colores button[aria-pressed="true"]{border-color:#0d1830;box-shadow:0 0 0 2px #F5C518}
+.acc{display:flex;flex-direction:column;gap:8px}
+.acc button{height:52px;border-radius:999px;border:0;cursor:pointer;font:700 14px Montserrat,Outfit,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.b-pdf{background:#F5C518;color:#0d1830}
+.b-var{background:#fff;border:2px solid #F5C518!important;color:#0d1830}
+.b-img{background:#0d1830;color:#fff}
+.b-wa{background:#1f7a4d;color:#fff;letter-spacing:.02em!important;text-transform:none!important;font-family:Outfit,sans-serif!important;font-size:15px!important}
+.acc button:disabled{opacity:.6;cursor:wait}
+.nota{margin:0;font-size:13px;line-height:1.45;color:#6b7590}
+.vista{flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:22px;align-items:center}
+.vista canvas{width:100%;max-width:520px;height:auto;border-radius:0;box-shadow:0 22px 44px rgba(13,24,48,.22)}
+.vista canvas.estado{max-width:300px;border-radius:30px;border:12px solid #0d1830}
+[hidden]{display:none!important}
+#f.panel{background:linear-gradient(160deg,#1d3263 0%,#0d1830 70%);color:#fff;box-shadow:0 24px 50px -20px rgba(13,24,48,.6)}
+#f .paso{color:#fff}#f .paso span{background:#F5C518;color:#0d1830}
+#f label{color:#c9d1e3}#f .ayuda,#f .nota{color:#aab6cf}
+#f input{background:#fff;border-color:rgba(255,255,255,.25)}#f input:focus{outline-color:#F5C518}
+#f .colores button{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.2);color:#fff}
+#f .colores button[aria-pressed="true"]{border-color:#F5C518;box-shadow:0 0 0 2px #F5C518;background:rgba(245,197,24,.12)}
+.guia{max-width:860px;margin:64px auto 0;background:#fff;border-radius:24px;padding:40px 44px;box-shadow:0 16px 40px rgba(13,24,48,.08)}
+.guia>h2{margin:0 0 26px;text-align:center;font:800 clamp(26px,3vw,36px) Montserrat,Outfit,sans-serif;color:#0d1830}
+.guia .g{display:grid;grid-template-columns:48px 1fr;gap:18px;padding:22px 0;border-top:1px solid #e6e9f0}
+.guia .g:first-of-type{border-top:0}
+.guia .n{width:44px;height:44px;border-radius:50%;background:#0d1830;color:#F5C518;display:grid;place-items:center;font:800 20px Montserrat,Outfit,sans-serif}
+.guia h3{margin:8px 0 10px;font:800 20px Montserrat,Outfit,sans-serif;color:#0d1830}
+.guia p{margin:0 0 10px;font-size:17px;line-height:1.65;color:#3c4760}
+.guia p.di{color:#0d1830;font-weight:500}
+.guia blockquote{margin:0;padding:16px 20px;border-left:4px solid #F5C518;background:#fff8dc;border-radius:0 14px 14px 0;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:23px;line-height:1.4;color:#0d1830}
+.guia .fin{margin-top:6px;font:800 19px Montserrat,Outfit,sans-serif;color:#2b4c9b}
+@media (max-width:760px){.guia{padding:26px 20px;margin-top:40px}.guia .g{grid-template-columns:38px 1fr;gap:12px}.guia .n{width:36px;height:36px;font-size:16px}.guia h3{font-size:18px;margin-top:5px}.guia p{font-size:16px}.guia blockquote{font-size:20px}}
+.como{margin:56px auto 0;max-width:980px;text-align:center}.como h2{margin:0 0 22px;font:800 clamp(26px,3vw,36px) Montserrat,Outfit,sans-serif;color:#0d1830}
+.pasos3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;text-align:left}.pasos3 div{background:linear-gradient(135deg,#1d3263,#0d1830);border:1px solid rgba(245,197,24,.4);border-radius:22px;padding:28px 26px;box-shadow:0 20px 40px -20px rgba(13,24,48,.5)}.pasos3 b{display:block;font:800 46px Montserrat,Outfit,sans-serif;color:#F5C518;line-height:1}.pasos3 span{display:block;margin-top:12px;font-size:20px;line-height:1.35;font-weight:700;color:#fff}
+@media (max-width:760px){.pasos3{grid-template-columns:1fr}.pasos3 div{padding:20px}.pasos3 span{font-size:17px}}
+@media (min-width:901px){.vista canvas{width:auto!important;max-width:none!important}}
+@media (min-width:901px){main{max-width:1240px!important}.vista canvas{max-width:600px!important}}
+.vista canvas{max-width:430px;border-radius:4px!important;background:#fff}
+.vista .et{margin:0;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6b7590}
+.tg{display:flex;align-items:center;gap:12px;padding:0;border:0;background:none;cursor:pointer;font:600 14px Outfit,sans-serif;color:#0d1830;text-align:left}.tg i{flex:none;position:relative;width:44px;height:26px;border-radius:999px;background:#cfd5e2;transition:background .2s}.tg i:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}.tg[aria-pressed="true"] i{background:#1f9d55}.tg[aria-pressed="true"] i:after{transform:translateX(18px)}
+.plus{margin:-6px 0 0;padding:12px 14px;border-radius:12px;background:#e7f7ee;border-left:4px solid #1f9d55;font-size:14px;line-height:1.45;color:#1b4d33}.plus b{display:block;color:#13693a;font-size:15px}
+</style>
+<style>
+.qv-temas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.qv-temas button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 6px;border-radius:14px;border:2px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font:600 13px Outfit,sans-serif;cursor:pointer}
+.qv-temas button[aria-pressed="true"]{border-color:#F5C518;background:rgba(245,197,24,.12)}
+.qv-temas svg{width:54px;height:54px;border-radius:8px}
+.zona .vista canvas{width:100%;height:auto;border-radius:10px;box-shadow:0 18px 40px rgba(13,24,48,.16);background:#fff}
+.qv-prev{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+.qv-prev canvas{width:100%;height:auto;aspect-ratio:1;border-radius:8.5%!important;box-shadow:0 18px 34px rgba(13,24,48,.25)!important}
+#msg{min-height:64px;resize:vertical}
+.vista .qv-prev{width:100%;max-width:560px}
+.vista .qv-prev canvas{width:100%!important;max-width:none!important;height:auto!important}
+.vista #c1{width:100%!important;max-width:460px!important;height:auto!important;border-radius:6px!important}
+</style>
+</head>
+<body>
+<header class="topbar">
+<nav class="top" aria-label="Navegación">
+<a href="/">← Recursos Misioneros</a>
+<a class="rm-brand" href="/" aria-label="Recursos Misioneros: ir a la página principal"><img src="/img/logo-rm.webp" alt="" width="46"><span>Recursos Misioneros</span></a>
+<a href="/ilustraciones/">Ilustraciones</a>
+</nav>
+</header>
+<main>
+<div class="cab">
+<p class="k">Rompehielos visuales e interactivos</p>
+<h1>¿Qué ves primero?</h1>
+<p class="d">La clásica ilusión óptica de una copa y dos rostros. Pregunta «¿ves una copa o dos personas?» y habla de que Dios ve más allá de las apariencias. Tarjeta cuadrada para imprimir o para mostrar en tu celular.</p>
+</div>
+<div class="zona">
+<form class="panel" id="f" onsubmit="return false">
+<div class="paso"><span>1</span>Elige los colores</div>
+<div class="qv-temas" role="group" aria-label="Colores de la tarjeta">
+<button type="button" data-c="clasico" aria-pressed="true"><svg viewBox="0 0 400 400" aria-hidden="true"><rect width="400" height="400" fill="#111111"/><path d="M48 -4 C49.0 -1.3 48.0 4.7 54 12 C60.0 19.3 73.3 30.7 84 40 C94.7 49.3 109.8 57.3 118 68 C126.2 78.7 129.5 92.3 133 104 C136.5 115.7 135.8 129.3 139 138 C142.2 146.7 150.7 150.2 152 156 C153.3 161.8 146.5 166.0 147 173 C147.5 180.0 150.2 188.3 155 198 C159.8 207.7 173.7 223.7 176 231 C178.3 238.3 171.8 239.2 169 242 C166.2 244.8 159.8 245.2 159 248 C158.2 250.8 161.3 255.5 164 259 C166.7 262.5 174.7 265.5 175 269 C175.3 272.5 166.2 276.3 166 280 C165.8 283.7 174.7 286.8 174 291 C173.3 295.2 163.5 300.0 162 305 C160.5 310.0 165.7 315.3 165 321 C164.3 326.7 161.8 333.8 158 339 C154.2 344.2 147.0 347.8 142 352 C137.0 356.2 133.0 359.8 128 364 C123.0 368.2 119.3 372.7 112 377 C104.7 381.3 93.3 385.5 84 390 C74.7 394.5 60.7 401.7 56 404 L344 404 C339.3 401.7 325.3 394.5 316 390 C306.7 385.5 295.3 381.3 288 377 C280.7 372.7 277.0 368.2 272 364 C267.0 359.8 263.0 356.2 258 352 C253.0 347.8 245.8 344.2 242 339 C238.2 333.8 235.7 326.7 235 321 C234.3 315.3 239.5 310.0 238 305 C236.5 300.0 226.7 295.2 226 291 C225.3 286.8 234.2 283.7 234 280 C233.8 276.3 224.7 272.5 225 269 C225.3 265.5 233.3 262.5 236 259 C238.7 255.5 241.8 250.8 241 248 C240.2 245.2 233.8 244.8 231 242 C228.2 239.2 221.7 238.3 224 231 C226.3 223.7 240.2 207.7 245 198 C249.8 188.3 252.5 180.0 253 173 C253.5 166.0 246.7 161.8 248 156 C249.3 150.2 257.8 146.7 261 138 C264.2 129.3 263.5 115.7 267 104 C270.5 92.3 273.8 78.7 282 68 C290.2 57.3 305.3 49.3 316 40 C326.7 30.7 340.0 19.3 346 12 C352.0 4.7 351.0 -1.3 352 -4 Z" fill="#ffffff"/></svg>Clásico</button>
+<button type="button" data-c="azul" aria-pressed="false"><svg viewBox="0 0 400 400" aria-hidden="true"><rect width="400" height="400" fill="#0d1830"/><path d="M48 -4 C49.0 -1.3 48.0 4.7 54 12 C60.0 19.3 73.3 30.7 84 40 C94.7 49.3 109.8 57.3 118 68 C126.2 78.7 129.5 92.3 133 104 C136.5 115.7 135.8 129.3 139 138 C142.2 146.7 150.7 150.2 152 156 C153.3 161.8 146.5 166.0 147 173 C147.5 180.0 150.2 188.3 155 198 C159.8 207.7 173.7 223.7 176 231 C178.3 238.3 171.8 239.2 169 242 C166.2 244.8 159.8 245.2 159 248 C158.2 250.8 161.3 255.5 164 259 C166.7 262.5 174.7 265.5 175 269 C175.3 272.5 166.2 276.3 166 280 C165.8 283.7 174.7 286.8 174 291 C173.3 295.2 163.5 300.0 162 305 C160.5 310.0 165.7 315.3 165 321 C164.3 326.7 161.8 333.8 158 339 C154.2 344.2 147.0 347.8 142 352 C137.0 356.2 133.0 359.8 128 364 C123.0 368.2 119.3 372.7 112 377 C104.7 381.3 93.3 385.5 84 390 C74.7 394.5 60.7 401.7 56 404 L344 404 C339.3 401.7 325.3 394.5 316 390 C306.7 385.5 295.3 381.3 288 377 C280.7 372.7 277.0 368.2 272 364 C267.0 359.8 263.0 356.2 258 352 C253.0 347.8 245.8 344.2 242 339 C238.2 333.8 235.7 326.7 235 321 C234.3 315.3 239.5 310.0 238 305 C236.5 300.0 226.7 295.2 226 291 C225.3 286.8 234.2 283.7 234 280 C233.8 276.3 224.7 272.5 225 269 C225.3 265.5 233.3 262.5 236 259 C238.7 255.5 241.8 250.8 241 248 C240.2 245.2 233.8 244.8 231 242 C228.2 239.2 221.7 238.3 224 231 C226.3 223.7 240.2 207.7 245 198 C249.8 188.3 252.5 180.0 253 173 C253.5 166.0 246.7 161.8 248 156 C249.3 150.2 257.8 146.7 261 138 C264.2 129.3 263.5 115.7 267 104 C270.5 92.3 273.8 78.7 282 68 C290.2 57.3 305.3 49.3 316 40 C326.7 30.7 340.0 19.3 346 12 C352.0 4.7 351.0 -1.3 352 -4 Z" fill="#ffffff"/></svg>Azul marino</button>
+<button type="button" data-c="dorado" aria-pressed="false"><svg viewBox="0 0 400 400" aria-hidden="true"><rect width="400" height="400" fill="#0d1830"/><path d="M48 -4 C49.0 -1.3 48.0 4.7 54 12 C60.0 19.3 73.3 30.7 84 40 C94.7 49.3 109.8 57.3 118 68 C126.2 78.7 129.5 92.3 133 104 C136.5 115.7 135.8 129.3 139 138 C142.2 146.7 150.7 150.2 152 156 C153.3 161.8 146.5 166.0 147 173 C147.5 180.0 150.2 188.3 155 198 C159.8 207.7 173.7 223.7 176 231 C178.3 238.3 171.8 239.2 169 242 C166.2 244.8 159.8 245.2 159 248 C158.2 250.8 161.3 255.5 164 259 C166.7 262.5 174.7 265.5 175 269 C175.3 272.5 166.2 276.3 166 280 C165.8 283.7 174.7 286.8 174 291 C173.3 295.2 163.5 300.0 162 305 C160.5 310.0 165.7 315.3 165 321 C164.3 326.7 161.8 333.8 158 339 C154.2 344.2 147.0 347.8 142 352 C137.0 356.2 133.0 359.8 128 364 C123.0 368.2 119.3 372.7 112 377 C104.7 381.3 93.3 385.5 84 390 C74.7 394.5 60.7 401.7 56 404 L344 404 C339.3 401.7 325.3 394.5 316 390 C306.7 385.5 295.3 381.3 288 377 C280.7 372.7 277.0 368.2 272 364 C267.0 359.8 263.0 356.2 258 352 C253.0 347.8 245.8 344.2 242 339 C238.2 333.8 235.7 326.7 235 321 C234.3 315.3 239.5 310.0 238 305 C236.5 300.0 226.7 295.2 226 291 C225.3 286.8 234.2 283.7 234 280 C233.8 276.3 224.7 272.5 225 269 C225.3 265.5 233.3 262.5 236 259 C238.7 255.5 241.8 250.8 241 248 C240.2 245.2 233.8 244.8 231 242 C228.2 239.2 221.7 238.3 224 231 C226.3 223.7 240.2 207.7 245 198 C249.8 188.3 252.5 180.0 253 173 C253.5 166.0 246.7 161.8 248 156 C249.3 150.2 257.8 146.7 261 138 C264.2 129.3 263.5 115.7 267 104 C270.5 92.3 273.8 78.7 282 68 C290.2 57.3 305.3 49.3 316 40 C326.7 30.7 340.0 19.3 346 12 C352.0 4.7 351.0 -1.3 352 -4 Z" fill="#F2C230"/></svg>Azul y dorado</button>
+</div>
+<div class="paso"><span>2</span>Tus datos para el reverso</div>
+<p class="ayuda" style="margin:-6px 0 0">Son opcionales. Si escribes tu WhatsApp, el reverso lleva un código QR que abre un chat contigo.</p>
+<label>Tu nombre <span style="font-weight:400">(opcional)</span>
+<input id="nombre" maxlength="26" placeholder="Tu nombre aquí" autocomplete="name">
+</label>
+<label>Tu WhatsApp o teléfono <span style="font-weight:400">(opcional)</span>
+<input id="tel" maxlength="22" placeholder="+57 320 000 0000" inputmode="tel" autocomplete="tel">
+</label>
+<label>Mensaje que llegará a tu WhatsApp
+<textarea id="msg" maxlength="120" rows="2"></textarea>
+</label>
+<div class="paso"><span>3</span>Descarga</div>
+<div class="acc">
+<button type="button" class="b-pdf" id="bpdf">PDF para imprimir</button>
+<button type="button" class="b-img" id="bimg">Imagen para el celular</button>
+</div>
+<p class="nota">PDF tamaño carta con 3 tarjetas de 8,2 × 8,2 cm. Recorta cada fila, dóblala por la mitad (frente y reverso) y pégala. La imagen sirve para mostrar la ilusión en tu celular o enviarla por WhatsApp.</p>
+<p class="nota" id="dest" style="font-weight:600;word-break:break-word"></p>
+</form>
+<div class="vista" aria-live="polite">
+<div class="qv-prev"><canvas id="cf" role="img" aria-label="Frente de la tarjeta"></canvas><canvas id="cr" role="img" aria-label="Reverso de la tarjeta"></canvas></div>
+<canvas id="c1" role="img" aria-label="Vista previa de la hoja para imprimir"></canvas>
+</div>
+</div>
+
+<section class="como" aria-labelledby="como-t">
+<h2 id="como-t">Cómo usarla</h2>
+<div class="pasos3"><div><b>1</b><span>Muestra la tarjeta y pregunta qué ve primero</span></div><div><b>2</b><span>Ayúdale a descubrir la otra imagen</span></div><div><b>3</b><span>Habla de cómo Dios mira el corazón</span></div></div>
+</section>
+
+<section class="guia" aria-labelledby="guia-t">
+<h2 id="guia-t">Guía para la conversación</h2>
+<div class="g"><span class="n">1</span><div><h3>Rompehielo</h3>
+<p>Acércate amablemente a una persona, muéstrale la tarjeta y pregúntale:</p>
+<p class="di">— ¿Puedo mostrarte algo curioso? Mira esta imagen unos segundos. ¿Qué ves primero: una copa o dos personas?</p>
+<p>Escucha su respuesta y ayúdale a descubrir la otra imagen: si vio la copa, señala los dos rostros que se miran; si vio los rostros, muéstrale la copa en el centro.</p></div></div>
+<div class="g"><span class="n">2</span><div><h3>Reflexión espiritual</h3>
+<p class="di">— ¡Es la misma imagen! Pero cada uno ve primero algo distinto. Así nos pasa en la vida: no siempre percibimos toda la realidad. Juzgamos a otros, y a nosotros mismos, por lo que vemos por fuera. Pero Dios ve más allá de las apariencias.</p></div></div>
+<div class="g ve"><span class="n">3</span><div><h3>Versículo bíblico: 1 Samuel 16:7</h3>
+<blockquote>«Jehová mira no lo que el hombre mira; pues que el hombre mira lo que está delante de sus ojos, mas Jehová mira el corazón».</blockquote></div></div>
+<div class="g"><span class="n">4</span><div><h3>Pregunta de conexión</h3>
+<p class="di">— ¿Sabías que Dios te conoce por completo y aun así te ama? ¿Qué crees que ve Él cuando mira tu corazón?</p></div></div>
+<div class="g"><span class="n">5</span><div><h3>Cierre e invitación misionera</h3>
+<p class="di">— Las personas pueden quedarse con lo que ven por fuera, pero Dios mira el corazón y quiere darte uno nuevo por medio de Jesús.</p>
+<p class="di">— Te regalo esta tarjeta para que recuerdes que Dios ve más allá de las apariencias.</p>
+<p class="di">— Me gustaría compartir contigo más de lo que dice la Biblia. ¿Cuándo podríamos conversar de nuevo?</p>
+<p class="di">— En el reverso están mis datos de contacto. Puedes escribirme cuando quieras.</p>
+<p class="fin">¡Será un gusto ayudarte a conocer más de Jesús!</p></div></div>
+</section>
+</main>
+<footer class="pfb" aria-label="Mensaje del pastor y créditos">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Montserrat:wght@800&family=Instrument+Serif:ital@0;1&family=Covered+By+Your+Grace&display=swap">
+<style>
+.pfb{position:relative;background:linear-gradient(180deg,#ffffff 0%,#eef2fb 100%);color:#0d1830;font-family:Outfit,system-ui,sans-serif;overflow:hidden}
+.pfb .band{position:relative;background:#0d1830;color:#fff;text-align:center;padding:54px 24px 60px;overflow:hidden}
+.pfb .band:after{content:"";position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);width:120px;height:4px;background:#F5C518;border-radius:4px 4px 0 0}
+.pfb .band .mk{position:absolute;left:50%;top:-40px;transform:translateX(-50%);font-family:'Instrument Serif',Georgia,serif;font-size:260px;line-height:1;color:rgba(245,197,24,.10)}
+.pfb .band q{position:relative;display:block;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:42px;line-height:1.2;color:#fff;quotes:none}
+.pfb .band q span{color:#F5C518}
+.pfb .band small{position:relative;display:block;margin-top:12px;font-size:13px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#a9b4c8}
+.pfb .w{max-width:1100px;margin:0 auto;padding:76px 28px 0;display:grid;grid-template-columns:400px 1fr;gap:64px;align-items:center}
+.pfb .foto{position:relative;justify-self:center}
+.pfb .foto:before{content:"";position:absolute;inset:22px -22px -22px 22px;border:2px solid #F5C518;border-radius:28px}
+.pfb .foto:after{content:"";position:absolute;inset:-18px auto auto -18px;width:110px;height:110px;background-image:radial-gradient(#2b4c9b 2px,transparent 2.5px);background-size:16px 16px;opacity:.35}
+.pfb .foto img{position:relative;z-index:1;display:block;width:320px;height:380px;object-fit:cover;object-position:50% 18%;border-radius:28px;box-shadow:0 34px 60px -18px rgba(13,24,48,.45)}
+.pfb .foto .tag{position:absolute;z-index:2;left:-14px;bottom:28px;background:#F5C518;color:#0d1830;padding:12px 18px;border-radius:14px;box-shadow:0 14px 28px rgba(13,24,48,.22);font-weight:800;font-size:15px;line-height:1.2}
+.pfb h3{margin:0;text-align:left;font-family:Montserrat,Outfit,sans-serif;font-weight:800;font-size:46px;line-height:1.05;letter-spacing:-.01em;color:#0d1830}
+.pfb h3 span{background:linear-gradient(transparent 62%,rgba(245,197,24,.55) 62%)}
+.pfb p.sal{margin:24px 0 8px;font-weight:700;font-size:17px}
+.pfb p{font-weight:400;letter-spacing:0;text-transform:none;margin:0 0 12px;font-size:16.5px;line-height:1.7;color:#3c4760}
+.pfb .dest{margin:22px 0;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:24px;line-height:1.3;color:#0d1830}
+.pfb .fir{margin:26px 0 0;padding-top:20px;border-top:2px solid #F5C518;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.pfb .fir span{font-size:15px;color:#6b7489}
+.pfb .fir i{display:block;font-family:'Covered By Your Grace',cursive;font-style:normal;font-size:36px;line-height:1;color:#0d1830}
+.pfb .fir a{font-size:12px;font-weight:800;letter-spacing:.14em;text-decoration:none;color:#0d1830;background:#F5C518;border:2px solid #F5C518;border-radius:999px;padding:11px 20px;box-shadow:0 10px 22px -10px rgba(245,197,24,.8)}
+.pfb .fir a:hover{background:#e6b60f;border-color:#e6b60f;color:#0d1830}
+.pfb .pfb-cr{font-weight:400;max-width:1100px;margin:72px auto 0;padding:24px 28px 32px;border-top:1px solid #d6ddec;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;font-size:12.5px;line-height:1.6;color:#5a6478}
+.pfb .pfb-cr .l{text-align:left}.pfb .pfb-cr .r{text-align:right}
+.pfb .pfb-cr b{color:#0d1830}
+.pfb .foto img,.pfb .foto .tag{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s;cursor:pointer}
+.pfb .foto:hover img,.pfb .foto.flota img{transform:translateY(-10px);box-shadow:0 46px 70px -20px rgba(13,24,48,.5)}
+.pfb .foto:hover .tag,.pfb .foto.flota .tag{transform:translateY(-10px)}
+.pfb .foto.flota img,.pfb .foto.flota .tag{animation:pfb-flota 3.2s ease-in-out infinite}
+@keyframes pfb-flota{0%,100%{transform:translateY(-8px)}50%{transform:translateY(-14px)}}
+@media (prefers-reduced-motion:reduce){.pfb .foto img,.pfb .foto .tag{transition:none}.pfb .foto.flota img,.pfb .foto.flota .tag{animation:none}}
+@media (max-width:900px){.pfb .band{padding:42px 18px 46px}.pfb .band q{font-size:28px}.pfb .band .mk{font-size:180px}.pfb .w{grid-template-columns:1fr;gap:44px;padding-top:56px}.pfb .foto img{width:250px;height:300px}.pfb h3{font-size:34px}.pfb .dest{font-size:20px}.pfb .pfb-cr{margin-top:52px;flex-direction:column;align-items:flex-start}.pfb .pfb-cr .r{text-align:left}.pfb .fir{justify-content:flex-start;text-align:left}}
+</style>
+<div class="band"><div class="mk" aria-hidden="true">“</div><q>«Fuérzalos a entrar, <span>para que se llene mi casa.</span>»</q><small>Lucas 14:23 · RVR 1909</small></div>
+<div class="w">
+<div class="foto"><img src="/img/david-morales.webp" alt="Pr. David Morales V." width="320" height="380" loading="lazy"><div class="tag">Pr. David Morales V.</div></div>
+<div class="pfb-tx">
+<h3>¡Juntos, cumplamos <span>la misión!</span></h3>
+<p class="sal">Queridos amigos:</p>
+<p>Mi mayor deseo es que esta plataforma misionera sea una bendición para sus vidas y que encuentren aquí la inspiración, la motivación y las herramientas necesarias para compartir la Palabra de Dios con quienes les rodean.</p>
+<p>Los animo a aceptar el hermoso desafío de ser misioneros, poniendo sus dones y talentos al servicio del Señor. Permitan que Dios los utilice como instrumentos de esperanza para alcanzar corazones y llevar almas a Cristo.</p>
+<p class="dest">Recordemos que cada persona alcanzada para Jesús tiene un valor eterno.</p>
+<p>¡Que Dios los bendiga y fortalezca en el cumplimiento de esta gran misión!</p>
+<div class="fir"><div><span>Con aprecio cristiano,</span><i>David Morales V.</i></div><a href="https://wa.me/573204202079?text=Hola%20Pr.%20David%2C%20he%20visto%20tu%20p%C3%A1gina%20recursosmisioneros.org%20y%20me%20gustar%C3%ADa%20conversar%20contigo." target="_blank" rel="noopener">ESCRÍBENOS<span style="position:absolute;left:-9999px"> por WhatsApp (se abre en otra pestaña)</span></a></div>
+</div>
+</div>
+<div class="pfb-cr"><div class="l">Una iniciativa de <b>Recursos Misioneros</b> | recursosmisioneros.org<br>Equipando a quienes han sido llamados a compartir el Evangelio.</div><div class="r">Diseño, elaboración y desarrollo web: <b>Pr. David Morales</b> <i style="font-weight:400">(Pasante de Ingeniería de Sistemas)</i><br>© 2026 Recursos Misioneros. Todos los derechos reservados.</div></div>
+<script>document.querySelectorAll(".pfb .foto").forEach(function(f){f.addEventListener("click",function(){f.classList.toggle("flota")})});</script>
+</footer>
+<script src="qrcode.js"></script>
+<script src="copa.js?v=1"></script>
+<script src="jspdf.umd.min.js"></script>
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  var color = "clasico";
+  $("msg").value = CopaRostros.MSG;
+  function datos() { return { nombre: $("nombre").value.trim(), tel: $("tel").value.trim(), msg: $("msg").value, color: color }; }
+  function dibujar() {
+    CopaRostros.cargar().then(function () {
+      var d = datos();
+      CopaRostros.imagen($("cf"), d, "frente", 700); CopaRostros.imagen($("cr"), d, "reverso", 700);
+      CopaRostros.hoja($("c1"), d, 4);
+      var u = CopaRostros.destino(d);
+      $("dest").textContent = /wa\.me/.test(u) ? "El código QR abre WhatsApp con el número +" + u.split("wa.me/")[1].split("?")[0] + " y el mensaje: «" + (d.msg.trim() || CopaRostros.MSG) + "»" : "";
+    });
+  }
+  $("nombre").oninput = $("tel").oninput = $("msg").oninput = dibujar;
+  [].forEach.call(document.querySelectorAll(".qv-temas button"), function (b) {
+    b.onclick = function () { color = b.getAttribute("data-c"); [].forEach.call(document.querySelectorAll(".qv-temas button"), function (x) { x.setAttribute("aria-pressed", x === b); }); dibujar(); };
+  });
+  function guardar(blob, nombre) {
+    if (/\.pdf$/i.test(nombre)) blob = new Blob([blob], { type: "application/octet-stream" });   // iPhone saves instead of only previewing
+    var u = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = u; a.download = nombre; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(u); a.remove(); }, 60000);
+  }
+  $("bpdf").onclick = function () {
+    var b = this, t = b.textContent; b.disabled = true; b.textContent = "Preparando…";
+    CopaRostros.cargar().then(function () {
+      var doc = new window.jspdf.jsPDF({ unit: "mm", format: "letter" }), c = document.createElement("canvas");
+      CopaRostros.hoja(c, datos(), 11.8); doc.addImage(c.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, CopaRostros.PW, CopaRostros.PH);
+      guardar(doc.output("blob"), "Que-ves-primero.pdf");
+    }).then(function () { b.disabled = false; b.textContent = t; });
+  };
+  $("bimg").onclick = function () {
+    CopaRostros.cargar().then(function () {
+      var c = document.createElement("canvas"); CopaRostros.imagen(c, datos(), "frente", 1080);
+      c.toBlob(function (bl) { guardar(bl, "Que-ves-primero.png"); }, "image/png");
+    });
+  };
+  dibujar();
+})();
+</script>
+</body>
+</html>
