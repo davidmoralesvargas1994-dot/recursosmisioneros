@@ -968,14 +968,13 @@ function pon(i){k=i;b.className="cq "+E[k][0];l.textContent=E[k][1]}var sec=b.cl
   var NAV=120;function alto(){var m=0;sl.forEach(function(s){if(s._pb==null){s._pb=parseFloat(getComputedStyle(s).paddingBottom)||0}s.style.paddingBottom=(s._pb+NAV)+"px";s.style.position="relative";s.style.visibility="hidden";s.style.minHeight="0";m=Math.max(m,s.offsetHeight);s.style.position="";s.style.visibility="";s.style.minHeight=""});tr.style.height=m+"px"}
   function ver(i,user){k=(i+sl.length)%sl.length;sl.forEach(function(s,j){s.classList.toggle("on",j===k);s.setAttribute("aria-hidden",j!==k)});
     ch.forEach(function(c,j){c.setAttribute("aria-selected",j===k)});try{sl[k].dispatchEvent(new Event("rhc-on"))}catch(e){}var c=ch[k],p=c.parentNode;setTimeout(function(){var a=c.getBoundingClientRect(),b=p.getBoundingClientRect();p.scrollTo({left:p.scrollLeft+(a.left+a.width/2)-(b.left+b.width/2),behavior:"smooth"})},40);
-    if(user)hold=Date.now()+15000;go()}
+    if(user)hold=Date.now()+8000;go()}
   function go(){clearTimeout(timer);bar.classList.remove("run");void bar.offsetWidth;
     var wait=Math.max(+(sl[k].getAttribute("data-t")||T),hold-Date.now());if(hover||!vis||document.hidden){bar.style.width="0";return}
     bar.style.width="";bar.style.animationDuration=wait+"ms";bar.classList.add("run");timer=setTimeout(function(){ver(k+1)},wait)}
   document.getElementById("rhc-prev").onclick=function(){ver(k-1,true)};document.getElementById("rhc-izq").onclick=function(e){e.stopPropagation();ver(k-1,true)};document.getElementById("rhc-der").onclick=function(e){e.stopPropagation();ver(k+1,true)};document.getElementById("rhc-next").onclick=function(){ver(k+1,true)};
   ch.forEach(function(c,j){c.onclick=function(){ver(j,true)}});
-  tr.addEventListener("mouseenter",function(){hover=true;go()});tr.addEventListener("mouseleave",function(){hover=false;go()});
-  tr.addEventListener("click",function(){hold=Date.now()+15000;go()});
+    tr.addEventListener("click",function(e){if(e.target.closest(".cq,.ilu,button")){hold=Date.now()+8000;go()}});
   if("IntersectionObserver"in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;go()}).observe(tr);
   document.addEventListener("visibilitychange",go);
   function hash(){var h=location.hash.slice(1);sl.forEach(function(s,j){if(s.id===h)ver(j,true)})}
