@@ -279,17 +279,6 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
 </script>
 </section>
 
-<section class="rmv" aria-label="Versículo">
-<style>
-.rmv{padding:120px 28px;text-align:center;color:#fff;font-family:Montserrat,Outfit,system-ui,sans-serif;background-image:linear-gradient(rgba(13,24,48,.62),rgba(13,24,48,.66)),url(/img/verso-marcos.webp);background-size:cover;background-position:center 45%}
-.rmv blockquote{margin:0 auto;max-width:960px}
-.rmv p{margin:0;font-size:clamp(28px,4.2vw,46px);font-weight:800;line-height:1.25}
-.rmv cite{display:block;margin-top:14px;font-style:normal;font-family:'Covered By Your Grace',cursive;font-size:clamp(24px,3vw,32px);color:#F5C518}
-@media (max-width:640px){.rmv{padding:80px 22px}}
-</style>
-<blockquote><p>«Id por todo el mundo y predicad el evangelio a toda criatura»</p><cite>Marcos 16:15</cite></blockquote>
-</section>
-
 <section id="tarjeta-estudios" class="rmjc rmte" aria-labelledby="rmte-t">
 <style>
 .rmjc.rmte{background:radial-gradient(circle at 25% 40%,#1d3263 0%,#0d1830 55%,#08101f 100%);position:relative}
@@ -624,10 +613,10 @@ var sec=b.closest("section"),ta;if(sec)sec.addEventListener("rhc-on",function(){
 .rmqv{background:linear-gradient(180deg,#eef2fb 0%,#e4eaf7 100%)}
 .rmqv .w{grid-template-columns:1fr 1fr}
 .rmqv .ilu{display:flex;flex-direction:column;align-items:center;gap:18px}
-.rmqv .cq{position:relative;width:min(100%,440px);aspect-ratio:1;border:0;padding:0;background:none;cursor:pointer;border-radius:8.5%;box-shadow:0 34px 60px -24px rgba(13,24,48,.55);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.rmqv .cq{position:relative;width:min(100%,440px);aspect-ratio:1;border:0;padding:0;background:none;cursor:pointer;border-radius:0;box-shadow:0 34px 60px -24px rgba(13,24,48,.55);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .rmqv .cq:hover{transform:translateY(-6px)}
 .rmqv .cq:focus-visible{outline:3px solid #F5C518;outline-offset:6px}
-.rmqv .cq svg{display:block;width:100%;height:100%;border-radius:8.5%}
+.rmqv .cq svg{display:block;width:100%;height:100%;border-radius:0}
 .rmqv .cq .ro{fill:#111111;transition:fill .6s}
 .rmqv .cq .co{fill:#ffffff;transition:fill .6s}
 .rmqv .cq.copa .co{fill:#F5C518}.rmqv .cq.copa .ro{fill:#2a2f3a}
@@ -785,7 +774,7 @@ function pon(i){k=i;b.className="cq "+E[k][0];l.textContent=E[k][1]}var sec=b.cl
 .rmrb .w{grid-template-columns:1fr 1fr}
 .rmrb.inv .ilu{order:2}
 .rmrb .ilu{display:flex;flex-direction:column;align-items:center;gap:18px}
-.rmrb .cq{position:relative;width:min(100%,420px);aspect-ratio:1;border:0;padding:0;background:none;cursor:pointer;border-radius:8.5%;box-shadow:0 34px 60px -24px rgba(13,24,48,.5);transition:transform .35s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+.rmrb .cq{position:relative;width:min(100%,420px);aspect-ratio:1;border:0;padding:0;background:none;cursor:pointer;border-radius:0;box-shadow:0 34px 60px -24px rgba(13,24,48,.5);transition:transform .35s cubic-bezier(.2,.8,.2,1);overflow:hidden}
 .rmrb .cq:hover{transform:translateY(-6px)}
 .rmrb .cq:focus-visible{outline:3px solid #F5C518;outline-offset:6px}
 .rmrb .cq svg{display:block;width:100%;height:100%}
@@ -1361,6 +1350,17 @@ play();})();
 
 
 
+
+<section class="rmv" aria-label="Versículo">
+<style>
+.rmv{padding:120px 28px;text-align:center;color:#fff;font-family:Montserrat,Outfit,system-ui,sans-serif;background-image:linear-gradient(rgba(13,24,48,.62),rgba(13,24,48,.66)),url(/img/verso-marcos.webp);background-size:cover;background-position:center 45%}
+.rmv blockquote{margin:0 auto;max-width:960px}
+.rmv p{margin:0;font-size:clamp(28px,4.2vw,46px);font-weight:800;line-height:1.25}
+.rmv cite{display:block;margin-top:14px;font-style:normal;font-family:'Covered By Your Grace',cursive;font-size:clamp(24px,3vw,32px);color:#F5C518}
+@media (max-width:640px){.rmv{padding:80px 22px}}
+</style>
+<blockquote><p>«Id por todo el mundo y predicad el evangelio a toda criatura»</p><cite>Marcos 16:15</cite></blockquote>
+</section>
 
 <section id="contacto" style="max-width: 1200px; margin: 0 auto; padding: 88px 28px">
 <div style="display: flex; flex-wrap: wrap; border-radius: 18px; overflow: hidden; background: #0d1830; color: #f2f1ea">

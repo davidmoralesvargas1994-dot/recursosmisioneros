@@ -36,14 +36,14 @@
   var muros = null;
   function frente(ctx, x, y, s, d) {
     var t = tema(d); muros = muros || new Path2D(MUROS);
-    ctx.save(); redondo(ctx, x, y, s, s, s * 0.085); ctx.clip();
+    ctx.save(); redondo(ctx, x, y, s, s, 0); ctx.clip();
     ctx.fillStyle = t.cara; ctx.fillRect(x, y, s, s);
     ctx.translate(x, y); ctx.scale(s / 400, s / 400);
     ctx.strokeStyle = t.copa; ctx.lineWidth = 7; ctx.lineCap = "square"; ctx.stroke(muros);
     ctx.fillStyle = t.letra; ctx.font = "800 13px 'QV Sans', sans-serif"; ctx.textAlign = "center";
     ctx.fillText("ENTRADA", 56, 28); ctx.fillText("SALIDA", 344, 384);
     ctx.restore();
-    if (t.cara === "#ffffff") { ctx.save(); redondo(ctx, x, y, s, s, s * 0.085); ctx.strokeStyle = "#c9cfdb"; ctx.lineWidth = s * 0.004; ctx.stroke(); ctx.restore(); }
+    if (t.cara === "#ffffff") { ctx.save(); redondo(ctx, x, y, s, s, 0); ctx.strokeStyle = "#c9cfdb"; ctx.lineWidth = s * 0.004; ctx.stroke(); ctx.restore(); }
   }
   function lineas(ctx, txt, max) {
     var out = [], l = "";
@@ -64,7 +64,7 @@
   }
   function reverso(ctx, x, y, s, d) {
     var t = tema(d), R = REV[d.rev] || REV.azul, u = s / 100, p = 9 * u, w = s - 2 * p;
-    ctx.save(); redondo(ctx, x, y, s, s, s * 0.085); ctx.fillStyle = R.bg || t.fondo; ctx.fill(); if (R.borde) { ctx.strokeStyle = "#c9cfdb"; ctx.lineWidth = s * 0.004; ctx.stroke(); } ctx.clip();
+    ctx.save(); redondo(ctx, x, y, s, s, 0); ctx.fillStyle = R.bg || t.fondo; ctx.fill(); if (R.borde) { ctx.strokeStyle = "#c9cfdb"; ctx.lineWidth = s * 0.004; ctx.stroke(); } ctx.clip();
     ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
     var cx = x + s / 2, yy = y + p + 6.4 * u;
     ctx.fillStyle = (R.acc || t.acento); ctx.font = "800 " + 6.1 * u + "px 'QV Sans', sans-serif"; ctx.fillText("Encuentra el camino", cx, yy);

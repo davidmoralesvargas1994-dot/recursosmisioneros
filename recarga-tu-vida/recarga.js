@@ -45,7 +45,7 @@
   }
   function frente(ctx, x, y, s, d) {
     var t = tema(d);
-    ctx.save(); redondo(ctx, x, y, s, s, s * 0.085); ctx.clip();
+    ctx.save(); redondo(ctx, x, y, s, s, 0); ctx.clip();
     ctx.fillStyle = t.cara; ctx.fillRect(x, y, s, s);
     ctx.translate(x, y); ctx.scale(s / 400, s / 400);
     telefono(ctx, CARGA, "#e0452b");
@@ -74,7 +74,7 @@
   }
   function reverso(ctx, x, y, s, d) {
     var t = tema(d), R = REV[d.rev] || REV.azul, u = s / 100, p = 9 * u, w = s - 2 * p;
-    ctx.save(); redondo(ctx, x, y, s, s, s * 0.085); ctx.fillStyle = R.bg || t.fondo; ctx.fill(); if (R.borde) { ctx.strokeStyle = "#c9cfdb"; ctx.lineWidth = s * 0.004; ctx.stroke(); } ctx.clip();
+    ctx.save(); redondo(ctx, x, y, s, s, 0); ctx.fillStyle = R.bg || t.fondo; ctx.fill(); if (R.borde) { ctx.strokeStyle = "#c9cfdb"; ctx.lineWidth = s * 0.004; ctx.stroke(); } ctx.clip();
     ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
     var cx = x + s / 2, yy = y + p + 6.4 * u;
     ctx.fillStyle = (R.acc || t.acento); ctx.font = "800 " + 7.2 * u + "px 'QV Sans', sans-serif"; ctx.fillText("Recarga tu vida", cx, yy);
