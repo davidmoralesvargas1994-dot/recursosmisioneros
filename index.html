@@ -453,7 +453,7 @@ setInterval(function(){if(on&&!document.hidden){girar(A[0]);setTimeout(function(
 <p class="sub">Tarjetas y recursos creativos para iniciar conversaciones sobre Jesús. Personalízalos y descárgalos gratis.</p>
 <div class="nav">
 <button type="button" class="ar" id="rhc-prev" aria-label="Rompehielo anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-<div class="chips" role="tablist" aria-label="Rompehielos"><button type="button" role="tab" data-i="0" aria-selected="true" aria-controls="jesus-card">Jesus Card</button><button type="button" role="tab" data-i="1" aria-selected="false" aria-controls="ilusion-optica">Ilusión óptica</button><button type="button" role="tab" data-i="2" aria-selected="false" aria-controls="laberinto">Encuentra el camino</button><button type="button" role="tab" data-i="3" aria-selected="false" aria-controls="que-ves-primero">¿Qué ves primero?</button><button type="button" role="tab" data-i="4" aria-selected="false" aria-controls="cual-linea">¿Cuál línea es más larga?</button><button type="button" role="tab" data-i="5" aria-selected="false" aria-controls="pieza-que-falta">La pieza que falta</button><button type="button" role="tab" data-i="6" aria-selected="false" aria-controls="orar-por-ti">¿Puedo orar por ti?</button><button type="button" role="tab" data-i="7" aria-selected="false" aria-controls="recarga-tu-vida">Recarga tu vida</button><button type="button" role="tab" data-i="8" aria-selected="false" aria-controls="llave-esperanza">La llave de la esperanza</button><button type="button" role="tab" data-i="9" aria-selected="false" aria-controls="cual-es-tu-norte">¿Cuál es tu norte?</button></div>
+<div class="chips" role="tablist" aria-label="Rompehielos"><button type="button" role="tab" data-i="0" aria-selected="true" aria-controls="jesus-card">Jesus Card</button><button type="button" role="tab" data-i="1" aria-selected="false" aria-controls="ilusion-optica">Ilusión óptica</button><button type="button" role="tab" data-i="2" aria-selected="false" aria-controls="laberinto">Encuentra el camino</button><button type="button" role="tab" data-i="3" aria-selected="false" aria-controls="que-ves-primero">¿Qué ves primero?</button><button type="button" role="tab" data-i="4" aria-selected="false" aria-controls="pase-abordar">Pase de abordar</button><button type="button" role="tab" data-i="5" aria-selected="false" aria-controls="cual-linea">¿Cuál línea es más larga?</button><button type="button" role="tab" data-i="6" aria-selected="false" aria-controls="pieza-que-falta">La pieza que falta</button><button type="button" role="tab" data-i="7" aria-selected="false" aria-controls="orar-por-ti">¿Puedo orar por ti?</button><button type="button" role="tab" data-i="8" aria-selected="false" aria-controls="recarga-tu-vida">Recarga tu vida</button><button type="button" role="tab" data-i="9" aria-selected="false" aria-controls="llave-esperanza">La llave de la esperanza</button><button type="button" role="tab" data-i="10" aria-selected="false" aria-controls="cual-es-tu-norte">¿Cuál es tu norte?</button></div>
 <button type="button" class="ar" id="rhc-next" aria-label="Rompehielo siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 </div>
 <div class="bar" aria-hidden="true"><i id="rhc-bar"></i></div>
@@ -635,6 +635,116 @@ b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[
 b.onclick=function(){k=(k+1)%3;b.className="cq "+E[k][0];l.textContent=E[k][1]}})();
 </script>
 </section>
+<section id="pase-abordar" data-t="9000" class="rmjc rmpa" aria-labelledby="rmpa-t">
+<style>
+.rmpa .w{grid-template-columns:.78fr 1.22fr}
+/* ---- Passport stage: drawn in a fixed 1000×640 space, scaled to the box width ---- */
+.rmpa .pp{position:relative;width:100%;max-width:860px;margin:0 auto;aspect-ratio:1000/640}
+.rmpa .pp .sc{position:absolute;left:0;top:0;width:1000px;height:640px;transform-origin:0 0}
+.rmpa .pp .bk{z-index:2;position:absolute;left:130px;top:150px;width:740px;height:464px;transform:translateX(-215px);transition:transform 1.2s cubic-bezier(.65,0,.35,1),opacity .9s;perspective:2200px;will-change:transform}
+.rmpa .pp .pr{position:absolute;top:0;left:370px;width:370px;height:464px;box-sizing:border-box;border-radius:12px;background-image:repeating-radial-gradient(circle at 50% 50%,rgba(29,58,122,.07) 0 2px,transparent 2px 9px),linear-gradient(160deg,#eef4fd 0%,#dce7f8 100%);border-left:1px solid #b9c8e3;box-shadow:0 46px 60px -22px rgba(13,24,48,.55),0 14px 26px -8px rgba(13,24,48,.25);transition:box-shadow .5s .5s,border-radius .5s}
+.rmpa .pp.abierto .pr{border-radius:0 14px 14px 0;box-shadow:0 0 0 7px #13234f,0 46px 60px -22px rgba(13,24,48,.55),0 14px 26px -8px rgba(13,24,48,.25)}
+.rmpa .pp .pr::before{content:"";position:absolute;inset:16px;border:1.5px dashed rgba(29,58,122,.35);border-radius:8px}
+.rmpa .pp .cv{position:absolute;left:370px;top:0;width:370px;height:464px;transform-origin:0 50%;transform-style:preserve-3d;transition:transform 1.4s cubic-bezier(.65,0,.35,1);z-index:3;will-change:transform}
+.rmpa .pp .f,.rmpa .pp .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.rmpa .pp .f{border-radius:12px;box-shadow:0 46px 60px -22px rgba(13,24,48,.6),0 14px 26px -8px rgba(13,24,48,.3),-10px 0 24px -12px rgba(13,24,48,.35)}
+.rmpa .pp .f img{display:block;width:100%;height:100%;border-radius:12px}
+.rmpa .pp .b{transform:rotateY(180deg);border-radius:14px 0 0 14px;background-image:repeating-linear-gradient(135deg,rgba(29,58,122,.06) 0 2px,transparent 2px 10px),linear-gradient(200deg,#eef4fd 0%,#dce7f8 100%);box-shadow:0 0 0 7px #13234f,0 46px 60px -22px rgba(13,24,48,.45);border-right:1px solid #b9c8e3;padding:32px 28px;box-sizing:border-box;font-family:Montserrat,sans-serif;color:#0d1830}
+.rmpa .pp .b h4{margin:0;font-size:11px;letter-spacing:.24em;color:#1d3a7a}
+.rmpa .pp .b dl{margin:16px 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 12px;font-size:12px}
+.rmpa .pp .b dt{color:#4f5d7a;font-weight:600}.rmpa .pp .b dd{margin:0;font-weight:800}
+.rmpa .pp .st{position:absolute;font-family:Montserrat,sans-serif;font-weight:800;text-align:center;opacity:.85}
+.rmpa .pp .s1{left:36px;bottom:48px;width:108px;height:108px;border:3px solid #2f6fd6;border-radius:50%;color:#2f6fd6;font-size:11px;letter-spacing:.08em;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-14deg)}
+.rmpa .pp .s1 b{font-size:20px;letter-spacing:.04em}
+.rmpa .pp .s2{right:30px;bottom:100px;padding:8px 14px;border:3px solid #c0392b;color:#c0392b;font-size:18px;letter-spacing:.16em;border-radius:6px;transform:rotate(9deg)}
+.rmpa .pp .s2 small{display:block;font-size:9px;letter-spacing:.12em}
+/* tickets live inside the right page and stick out of it: the cover hides their middle when closed.
+   Only transform and opacity animate (GPU-composited) so the motion stays smooth. */
+.rmpa .pp .tk{position:absolute;left:0;top:0;width:560px;aspect-ratio:1400/580;will-change:transform;backface-visibility:hidden;transition:transform 1.2s cubic-bezier(.65,0,.35,1)}
+.rmpa .pp .tk img,.rmpa .pp .ps img{position:absolute;inset:0;width:100%;height:100%;border-radius:2.2%/5.2%;box-shadow:0 18px 26px -6px rgba(13,24,48,.38),0 4px 8px rgba(13,24,48,.16)}
+.rmpa .pp .t1{transform:translate(375px,168px) translate(-50%,-50%) rotate(96deg)}
+.rmpa .pp .t2{transform:translate(303px,154px) translate(-50%,-50%) rotate(-84deg)}
+.rmpa .pp.abierto .t1{transform:translate(200px,205px) translate(-50%,-50%) rotate(93deg)}
+.rmpa .pp.abierto .t2{transform:translate(168px,196px) translate(-50%,-50%) rotate(-86deg)}
+.rmpa .pp .t1 img,.rmpa .pp .ps img{opacity:0;transition:opacity .6s}
+.rmpa .pp .t1 img.on,.rmpa .pp .ps img.on{opacity:1}
+/* the travelling copy of the front ticket: drawn at its large size and scaled down, so it stays sharp when it grows */
+.rmpa .pp .ps{position:absolute;z-index:6;left:0;top:0;width:960px;aspect-ratio:1400/580;transform:translate(640px,355px) translate(-50%,-50%) rotate(93deg) scale(.5833);opacity:0;will-change:transform;backface-visibility:hidden;transition:transform 1.2s cubic-bezier(.65,0,.35,1)}
+.rmpa .pp .ps img{box-shadow:0 30px 44px -10px rgba(13,24,48,.4),0 6px 12px rgba(13,24,48,.16)}
+.rmpa .pp.sale .ps{opacity:1}
+.rmpa .pp.sale .t1{visibility:hidden}
+/* states */
+.rmpa .pp.abierto .bk{transform:translateX(-60px)}
+.rmpa .pp.abierto .cv{transform:rotateY(-180deg)}
+.rmpa .pp.fuera .ps{transform:translate(500px,300px) translate(-50%,-50%) rotate(0deg) scale(1)}
+.rmpa .pp.fuera .bk{opacity:.18}
+.rmpa .pp .pts{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);display:flex;gap:8px;opacity:0;transition:opacity .4s}
+.rmpa .pp.fuera .pts{opacity:1}
+.rmpa .pp .pts i{width:34px;height:8px;border-radius:8px;background:#d8d3c4}
+.rmpa .pp .pts i.on{background:#F5C518}
+@media (prefers-reduced-motion:reduce){.rmpa .pp *{transition-duration:.01s!important}}
+@media (max-width:900px){.rmpa .w{grid-template-columns:1fr}.rmpa .im2{order:-1}}
+</style>
+<div class="w">
+<div class="tx">
+<p class="k">Herramientas misioneras</p>
+<h2 id="rmpa-t"><span>BOLETO MISIONERO</span>Pase de abordar</h2>
+<p class="d">Un boleto de avión con destino a la vida eterna. Pasajero: tú. Precio: pagado por Jesús. Una forma sencilla y llamativa de iniciar una conversación sobre el cielo.</p>
+<p class="d">Elige uno de los 4 diseños y personalízalo con tu nombre y tu WhatsApp. El código QR abre un chat contigo con el mensaje: «Hola, quiero más información sobre mi viaje al cielo».</p>
+<div class="acts">
+<a class="bt dl" href="/pase-abordar/" target="_blank" rel="noopener">PERSONALIZA Y DESCARGA<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg><span style="position:absolute;left:-9999px"> (se abre en otra pestaña)</span></a>
+</div>
+<p class="meta">Gratis · 4 diseños · PDF para imprimir o imagen para WhatsApp</p>
+</div>
+<div class="im2">
+<div class="pp" id="pp" aria-label="Pasaporte del Reino de los Cielos con pases de abordar que se abre y muestra los 4 diseños" role="img">
+<div class="sc" id="sc">
+<div class="bk">
+<div class="pr">
+<div class="tk t2"><img loading="lazy" src="/pase-abordar/portada-digital.webp" alt=""></div>
+<div class="tk t1"><img class="on" loading="lazy" src="/pase-abordar/portada-fusion.webp" alt=""><img loading="lazy" src="/pase-abordar/portada-cielo.webp" alt=""><img loading="lazy" src="/pase-abordar/portada-clasico.webp" alt=""><img loading="lazy" src="/pase-abordar/portada-digital.webp" alt=""></div>
+</div>
+<div class="cv">
+<div class="f"><img loading="lazy" src="/pase-abordar/pasaporte-portada.webp" alt=""></div>
+<div class="b">
+<h4>DATOS DEL VIAJERO</h4>
+<dl><dt>Nombre</dt><dd>TÚ</dd><dt>Destino</dt><dd>VIDA ETERNA</dd><dt>Válido</dt><dd>PARA SIEMPRE</dd><dt>Pagado por</dt><dd>JESÚS</dd></dl>
+<div class="st s1"><span>APROBADO</span><b>JN 3:16</b><span>POR GRACIA</span></div>
+<div class="st s2">GRACIA<small>EFESIOS 2:8</small></div>
+</div>
+</div>
+</div>
+<div class="ps"><img class="on" loading="lazy" src="/pase-abordar/portada-fusion.webp" alt=""><img loading="lazy" src="/pase-abordar/portada-cielo.webp" alt=""><img loading="lazy" src="/pase-abordar/portada-clasico.webp" alt=""><img loading="lazy" src="/pase-abordar/portada-digital.webp" alt=""></div>
+<div class="pts" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+</div>
+</div>
+<script>
+/* Passport loop: tickets stick out of the closed passport → it opens with the tickets on the page →
+   the front ticket flies out, turns horizontal, shows the 4 designs → goes back → the passport closes. */
+(function(){
+  var pp=document.getElementById("pp"),sc=document.getElementById("sc"),pt=pp.querySelectorAll(".pts i");
+  var sets=[pp.querySelectorAll(".t1 img"),pp.querySelectorAll(".ps img")];
+  function fit(){sc.style.transform="scale("+pp.clientWidth/1000+")"}
+  fit(); window.addEventListener("resize",fit);
+  function op(i){sets.forEach(function(im){for(var k=0;k<im.length;k++)im[k].classList.toggle("on",k===i)});for(var k=0;k<pt.length;k++)pt[k].classList.toggle("on",k===i)}
+  function c(n,on){return function(){pp.classList.toggle(n,on)}}
+  var T=[[1800,c("abierto",true)],
+         [3700,c("sale",true)],[3760,c("fuera",true)],
+         [7300,function(){op(1)}],[9700,function(){op(2)}],[12100,function(){op(3)}],
+         [14500,function(){op(0)}],[14500,c("fuera",false)],
+         [15700,c("sale",false)],
+         [16300,c("abierto",false)]];
+  var L=19300,t0=0,i=0,raf,vis=true;
+  if("IntersectionObserver"in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(pp);
+  function tick(ts){if(!vis&&!i){t0=0;raf=requestAnimationFrame(tick);return}if(!t0)t0=ts;var t=ts-t0;while(i<T.length&&t>=T[i][0]){T[i][1]();i++}if(t>=L){t0=ts;i=0}raf=requestAnimationFrame(tick)}
+  raf=requestAnimationFrame(tick);
+  document.addEventListener("visibilitychange",function(){if(document.hidden){cancelAnimationFrame(raf)}else{t0=0;i=0;["abierto","sale","fuera"].forEach(function(n){pp.classList.remove(n)});op(0);raf=requestAnimationFrame(tick)}});
+  var sec=pp.closest("section");if(sec)sec.addEventListener("rhc-on",function(){t0=0;i=0;["abierto","sale","fuera"].forEach(function(n){pp.classList.remove(n)});op(0)});
+})();
+</script>
+</div>
+</div>
+</section>
 <section id="cual-linea" class="rmjc rmrb " style="background:linear-gradient(180deg,#ffffff 0%,#f4f6fb 100%)" aria-labelledby="cual-linea-t">
 <style>
 .rmrb .w{grid-template-columns:1fr 1fr}
@@ -803,10 +913,10 @@ b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[
   var T=4000,k=0,timer=null,hover=false,vis=true,hold=0;
   function alto(){var m=0;sl.forEach(function(s){s.style.position="relative";s.style.visibility="hidden";s.style.minHeight="0";m=Math.max(m,s.offsetHeight);s.style.position="";s.style.visibility="";s.style.minHeight=""});tr.style.height=m+"px"}
   function ver(i,user){k=(i+sl.length)%sl.length;sl.forEach(function(s,j){s.classList.toggle("on",j===k);s.setAttribute("aria-hidden",j!==k)});
-    ch.forEach(function(c,j){c.setAttribute("aria-selected",j===k)});var c=ch[k],p=c.parentNode;p.scrollLeft=c.offsetLeft-p.clientWidth/2+c.clientWidth/2;
+    ch.forEach(function(c,j){c.setAttribute("aria-selected",j===k)});try{sl[k].dispatchEvent(new Event("rhc-on"))}catch(e){}var c=ch[k],p=c.parentNode;p.scrollLeft=c.offsetLeft-p.clientWidth/2+c.clientWidth/2;
     if(user)hold=Date.now()+15000;go()}
   function go(){clearTimeout(timer);bar.classList.remove("run");void bar.offsetWidth;
-    var wait=Math.max(T,hold-Date.now());if(hover||!vis||document.hidden){bar.style.width="0";return}
+    var wait=Math.max(+(sl[k].getAttribute("data-t")||T),hold-Date.now());if(hover||!vis||document.hidden){bar.style.width="0";return}
     bar.style.width="";bar.style.animationDuration=wait+"ms";bar.classList.add("run");timer=setTimeout(function(){ver(k+1)},wait)}
   document.getElementById("rhc-prev").onclick=function(){ver(k-1,true)};document.getElementById("rhc-next").onclick=function(){ver(k+1,true)};
   ch.forEach(function(c,j){c.onclick=function(){ver(j,true)}});
@@ -822,115 +932,7 @@ b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[
 </script>
 </section>
 
-<section id="pase-abordar" class="rmjc rmpa" aria-labelledby="rmpa-t">
-<style>
-.rmpa .w{grid-template-columns:.78fr 1.22fr}
-/* ---- Passport stage: drawn in a fixed 1000×640 space, scaled to the box width ---- */
-.rmpa .pp{position:relative;width:100%;max-width:860px;margin:0 auto;aspect-ratio:1000/640}
-.rmpa .pp .sc{position:absolute;left:0;top:0;width:1000px;height:640px;transform-origin:0 0}
-.rmpa .pp .bk{z-index:2;position:absolute;left:130px;top:150px;width:740px;height:464px;transform:translateX(-215px);transition:transform 1.2s cubic-bezier(.65,0,.35,1),opacity .9s;perspective:2200px;will-change:transform}
-.rmpa .pp .pr{position:absolute;top:0;left:370px;width:370px;height:464px;box-sizing:border-box;border-radius:12px;background-image:repeating-radial-gradient(circle at 50% 50%,rgba(29,58,122,.07) 0 2px,transparent 2px 9px),linear-gradient(160deg,#eef4fd 0%,#dce7f8 100%);border-left:1px solid #b9c8e3;box-shadow:0 46px 60px -22px rgba(13,24,48,.55),0 14px 26px -8px rgba(13,24,48,.25);transition:box-shadow .5s .5s,border-radius .5s}
-.rmpa .pp.abierto .pr{border-radius:0 14px 14px 0;box-shadow:0 0 0 7px #13234f,0 46px 60px -22px rgba(13,24,48,.55),0 14px 26px -8px rgba(13,24,48,.25)}
-.rmpa .pp .pr::before{content:"";position:absolute;inset:16px;border:1.5px dashed rgba(29,58,122,.35);border-radius:8px}
-.rmpa .pp .cv{position:absolute;left:370px;top:0;width:370px;height:464px;transform-origin:0 50%;transform-style:preserve-3d;transition:transform 1.4s cubic-bezier(.65,0,.35,1);z-index:3;will-change:transform}
-.rmpa .pp .f,.rmpa .pp .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.rmpa .pp .f{border-radius:12px;box-shadow:0 46px 60px -22px rgba(13,24,48,.6),0 14px 26px -8px rgba(13,24,48,.3),-10px 0 24px -12px rgba(13,24,48,.35)}
-.rmpa .pp .f img{display:block;width:100%;height:100%;border-radius:12px}
-.rmpa .pp .b{transform:rotateY(180deg);border-radius:14px 0 0 14px;background-image:repeating-linear-gradient(135deg,rgba(29,58,122,.06) 0 2px,transparent 2px 10px),linear-gradient(200deg,#eef4fd 0%,#dce7f8 100%);box-shadow:0 0 0 7px #13234f,0 46px 60px -22px rgba(13,24,48,.45);border-right:1px solid #b9c8e3;padding:32px 28px;box-sizing:border-box;font-family:Montserrat,sans-serif;color:#0d1830}
-.rmpa .pp .b h4{margin:0;font-size:11px;letter-spacing:.24em;color:#1d3a7a}
-.rmpa .pp .b dl{margin:16px 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 12px;font-size:12px}
-.rmpa .pp .b dt{color:#4f5d7a;font-weight:600}.rmpa .pp .b dd{margin:0;font-weight:800}
-.rmpa .pp .st{position:absolute;font-family:Montserrat,sans-serif;font-weight:800;text-align:center;opacity:.85}
-.rmpa .pp .s1{left:36px;bottom:48px;width:108px;height:108px;border:3px solid #2f6fd6;border-radius:50%;color:#2f6fd6;font-size:11px;letter-spacing:.08em;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-14deg)}
-.rmpa .pp .s1 b{font-size:20px;letter-spacing:.04em}
-.rmpa .pp .s2{right:30px;bottom:100px;padding:8px 14px;border:3px solid #c0392b;color:#c0392b;font-size:18px;letter-spacing:.16em;border-radius:6px;transform:rotate(9deg)}
-.rmpa .pp .s2 small{display:block;font-size:9px;letter-spacing:.12em}
-/* tickets live inside the right page and stick out of it: the cover hides their middle when closed.
-   Only transform and opacity animate (GPU-composited) so the motion stays smooth. */
-.rmpa .pp .tk{position:absolute;left:0;top:0;width:560px;aspect-ratio:1400/580;will-change:transform;backface-visibility:hidden;transition:transform 1.2s cubic-bezier(.65,0,.35,1)}
-.rmpa .pp .tk img,.rmpa .pp .ps img{position:absolute;inset:0;width:100%;height:100%;border-radius:2.2%/5.2%;box-shadow:0 18px 26px -6px rgba(13,24,48,.38),0 4px 8px rgba(13,24,48,.16)}
-.rmpa .pp .t1{transform:translate(375px,168px) translate(-50%,-50%) rotate(96deg)}
-.rmpa .pp .t2{transform:translate(303px,154px) translate(-50%,-50%) rotate(-84deg)}
-.rmpa .pp.abierto .t1{transform:translate(200px,205px) translate(-50%,-50%) rotate(93deg)}
-.rmpa .pp.abierto .t2{transform:translate(168px,196px) translate(-50%,-50%) rotate(-86deg)}
-.rmpa .pp .t1 img,.rmpa .pp .ps img{opacity:0;transition:opacity .6s}
-.rmpa .pp .t1 img.on,.rmpa .pp .ps img.on{opacity:1}
-/* the travelling copy of the front ticket: drawn at its large size and scaled down, so it stays sharp when it grows */
-.rmpa .pp .ps{position:absolute;z-index:6;left:0;top:0;width:960px;aspect-ratio:1400/580;transform:translate(640px,355px) translate(-50%,-50%) rotate(93deg) scale(.5833);opacity:0;will-change:transform;backface-visibility:hidden;transition:transform 1.2s cubic-bezier(.65,0,.35,1)}
-.rmpa .pp .ps img{box-shadow:0 30px 44px -10px rgba(13,24,48,.4),0 6px 12px rgba(13,24,48,.16)}
-.rmpa .pp.sale .ps{opacity:1}
-.rmpa .pp.sale .t1{visibility:hidden}
-/* states */
-.rmpa .pp.abierto .bk{transform:translateX(-60px)}
-.rmpa .pp.abierto .cv{transform:rotateY(-180deg)}
-.rmpa .pp.fuera .ps{transform:translate(500px,300px) translate(-50%,-50%) rotate(0deg) scale(1)}
-.rmpa .pp.fuera .bk{opacity:.18}
-.rmpa .pp .pts{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);display:flex;gap:8px;opacity:0;transition:opacity .4s}
-.rmpa .pp.fuera .pts{opacity:1}
-.rmpa .pp .pts i{width:34px;height:8px;border-radius:8px;background:#d8d3c4}
-.rmpa .pp .pts i.on{background:#F5C518}
-@media (prefers-reduced-motion:reduce){.rmpa .pp *{transition-duration:.01s!important}}
-@media (max-width:900px){.rmpa .w{grid-template-columns:1fr}.rmpa .im2{order:-1}}
-</style>
-<div class="w">
-<div class="tx">
-<p class="k">Herramientas misioneras</p>
-<h2 id="rmpa-t"><span>BOLETO MISIONERO</span>Pase de abordar</h2>
-<p class="d">Un boleto de avión con destino a la vida eterna. Pasajero: tú. Precio: pagado por Jesús. Una forma sencilla y llamativa de iniciar una conversación sobre el cielo.</p>
-<p class="d">Elige uno de los 4 diseños y personalízalo con tu nombre y tu WhatsApp. El código QR abre un chat contigo con el mensaje: «Hola, quiero más información sobre mi viaje al cielo».</p>
-<div class="acts">
-<a class="bt dl" href="/pase-abordar/" target="_blank" rel="noopener">PERSONALIZA Y DESCARGA<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg><span style="position:absolute;left:-9999px"> (se abre en otra pestaña)</span></a>
-</div>
-<p class="meta">Gratis · 4 diseños · PDF para imprimir o imagen para WhatsApp</p>
-</div>
-<div class="im2">
-<div class="pp" id="pp" aria-label="Pasaporte del Reino de los Cielos con pases de abordar que se abre y muestra los 4 diseños" role="img">
-<div class="sc" id="sc">
-<div class="bk">
-<div class="pr">
-<div class="tk t2"><img loading="lazy" src="/pase-abordar/portada-digital.webp" alt=""></div>
-<div class="tk t1"><img class="on" loading="lazy" src="/pase-abordar/portada-fusion.webp" alt=""><img loading="lazy" src="/pase-abordar/portada-cielo.webp" alt=""><img loading="lazy" src="/pase-abordar/portada-clasico.webp" alt=""><img loading="lazy" src="/pase-abordar/portada-digital.webp" alt=""></div>
-</div>
-<div class="cv">
-<div class="f"><img loading="lazy" src="/pase-abordar/pasaporte-portada.webp" alt=""></div>
-<div class="b">
-<h4>DATOS DEL VIAJERO</h4>
-<dl><dt>Nombre</dt><dd>TÚ</dd><dt>Destino</dt><dd>VIDA ETERNA</dd><dt>Válido</dt><dd>PARA SIEMPRE</dd><dt>Pagado por</dt><dd>JESÚS</dd></dl>
-<div class="st s1"><span>APROBADO</span><b>JN 3:16</b><span>POR GRACIA</span></div>
-<div class="st s2">GRACIA<small>EFESIOS 2:8</small></div>
-</div>
-</div>
-</div>
-<div class="ps"><img class="on" loading="lazy" src="/pase-abordar/portada-fusion.webp" alt=""><img loading="lazy" src="/pase-abordar/portada-cielo.webp" alt=""><img loading="lazy" src="/pase-abordar/portada-clasico.webp" alt=""><img loading="lazy" src="/pase-abordar/portada-digital.webp" alt=""></div>
-<div class="pts" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
-</div>
-</div>
-<script>
-/* Passport loop: tickets stick out of the closed passport → it opens with the tickets on the page →
-   the front ticket flies out, turns horizontal, shows the 4 designs → goes back → the passport closes. */
-(function(){
-  var pp=document.getElementById("pp"),sc=document.getElementById("sc"),pt=pp.querySelectorAll(".pts i");
-  var sets=[pp.querySelectorAll(".t1 img"),pp.querySelectorAll(".ps img")];
-  function fit(){sc.style.transform="scale("+pp.clientWidth/1000+")"}
-  fit(); window.addEventListener("resize",fit);
-  function op(i){sets.forEach(function(im){for(var k=0;k<im.length;k++)im[k].classList.toggle("on",k===i)});for(var k=0;k<pt.length;k++)pt[k].classList.toggle("on",k===i)}
-  function c(n,on){return function(){pp.classList.toggle(n,on)}}
-  var T=[[1800,c("abierto",true)],
-         [3700,c("sale",true)],[3760,c("fuera",true)],
-         [7300,function(){op(1)}],[9700,function(){op(2)}],[12100,function(){op(3)}],
-         [14500,function(){op(0)}],[14500,c("fuera",false)],
-         [15700,c("sale",false)],
-         [16300,c("abierto",false)]];
-  var L=19300,t0=0,i=0,raf,vis=true;
-  if("IntersectionObserver"in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(pp);
-  function tick(ts){if(!vis&&!i){t0=0;raf=requestAnimationFrame(tick);return}if(!t0)t0=ts;var t=ts-t0;while(i<T.length&&t>=T[i][0]){T[i][1]();i++}if(t>=L){t0=ts;i=0}raf=requestAnimationFrame(tick)}
-  raf=requestAnimationFrame(tick);
-  document.addEventListener("visibilitychange",function(){if(document.hidden){cancelAnimationFrame(raf)}else{t0=0;i=0;["abierto","sale","fuera"].forEach(function(n){pp.classList.remove(n)});op(0);raf=requestAnimationFrame(tick)}});
-})();
-</script>
-</div>
-</div>
-</section>
+
 
 <section class="rmtx" aria-label="Colección de textos misioneros" aria-live="polite">
 <style>
