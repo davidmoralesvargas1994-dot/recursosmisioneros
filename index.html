@@ -426,11 +426,12 @@ setInterval(function(){if(on&&!document.hidden){girar(A[0]);setTimeout(function(
 <section id="rompehielos" class="rhc" aria-labelledby="rhc-t">
 <style>
 .rhc{background:#0d1830;color:#fff;border-top:1px solid rgba(245,197,24,.35);font-family:Outfit,system-ui,sans-serif}
-.rhc .hd{max-width:1240px;margin:0 auto;padding:64px 28px 26px;text-align:center}
+.rhc .hd{max-width:1240px;margin:0 auto;padding:64px 28px 44px;text-align:center}
+.rhc .ft{max-width:1240px;margin:0 auto;padding:26px 28px 40px}
 .rhc .k{margin:0;font:400 40px/1 'Covered By Your Grace',cursive;color:#F5C518}
 .rhc h2{margin:6px 0 0;font:900 clamp(32px,4.6vw,56px)/1.05 Montserrat,Outfit,sans-serif;letter-spacing:-.02em}
 .rhc .sub{margin:14px auto 0;max-width:680px;font-size:18px;line-height:1.55;color:#c9d2e6}
-.rhc .nav{margin-top:26px;display:flex;align-items:center;gap:10px}
+.rhc .nav{margin-top:0;display:flex;align-items:center;gap:10px}
 .rhc .ar{flex:none;width:46px;height:46px;border-radius:50%;border:2px solid #F5C518;background:transparent;color:#F5C518;cursor:pointer;display:grid;place-items:center}
 .rhc .ar:hover{background:#F5C518;color:#0d1830}
 .rhc .ar svg{width:20px;height:20px}
@@ -442,6 +443,11 @@ setInterval(function(){if(on&&!document.hidden){girar(A[0]);setTimeout(function(
 .rhc .bar i{display:block;height:100%;width:0;background:#F5C518}
 .rhc .bar i.run{animation:rhc-bar linear forwards}
 @keyframes rhc-bar{to{width:100%}}
+.rhc .sd{position:absolute;z-index:5;top:50%;transform:translateY(-50%);width:56px;height:56px;border-radius:50%;border:2px solid #F5C518;background:rgba(13,24,48,.88);color:#F5C518;cursor:pointer;display:grid;place-items:center;box-shadow:0 12px 26px -10px rgba(13,24,48,.6);transition:background .2s,color .2s,transform .2s}
+.rhc .sd:hover{background:#F5C518;color:#0d1830;transform:translateY(-50%) scale(1.06)}
+.rhc .sd svg{width:24px;height:24px}
+.rhc .sd.izq{left:18px}.rhc .sd.der{right:18px}
+@media (max-width:700px){.rhc .sd{width:44px;height:44px;top:220px}.rhc .sd.izq{left:8px}.rhc .sd.der{right:8px}}
 .rhc .tr{position:relative;color:initial;transition:height .5s ease}
 .rhc .tr>section{position:absolute;left:0;top:0;width:100%;min-height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s .6s}
 .rhc .tr>section.on{opacity:1;visibility:visible;transition:opacity .6s ease}
@@ -451,14 +457,11 @@ setInterval(function(){if(on&&!document.hidden){girar(A[0]);setTimeout(function(
 <p class="k">Herramientas misioneras</p>
 <h2 id="rhc-t">Rompehielos para evangelizar</h2>
 <p class="sub">Tarjetas y recursos creativos para iniciar conversaciones sobre Jesús. Personalízalos y descárgalos gratis.</p>
-<div class="nav">
-<button type="button" class="ar" id="rhc-prev" aria-label="Rompehielo anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-<div class="chips" role="tablist" aria-label="Rompehielos"><button type="button" role="tab" data-i="0" aria-selected="true" aria-controls="jesus-card">Jesus Card</button><button type="button" role="tab" data-i="1" aria-selected="false" aria-controls="ilusion-optica">Ilusión óptica</button><button type="button" role="tab" data-i="2" aria-selected="false" aria-controls="laberinto">Encuentra el camino</button><button type="button" role="tab" data-i="3" aria-selected="false" aria-controls="que-ves-primero">¿Qué ves primero?</button><button type="button" role="tab" data-i="4" aria-selected="false" aria-controls="pase-abordar">Pase de abordar</button><button type="button" role="tab" data-i="5" aria-selected="false" aria-controls="cual-linea">¿Cuál línea es más larga?</button><button type="button" role="tab" data-i="6" aria-selected="false" aria-controls="pieza-que-falta">La pieza que falta</button><button type="button" role="tab" data-i="7" aria-selected="false" aria-controls="orar-por-ti">¿Puedo orar por ti?</button><button type="button" role="tab" data-i="8" aria-selected="false" aria-controls="recarga-tu-vida">Recarga tu vida</button><button type="button" role="tab" data-i="9" aria-selected="false" aria-controls="llave-esperanza">La llave de la esperanza</button><button type="button" role="tab" data-i="10" aria-selected="false" aria-controls="cual-es-tu-norte">¿Cuál es tu norte?</button></div>
-<button type="button" class="ar" id="rhc-next" aria-label="Rompehielo siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-</div>
-<div class="bar" aria-hidden="true"><i id="rhc-bar"></i></div>
+
 </div>
 <div class="tr" id="rhc-tr" aria-live="polite">
+<button type="button" class="sd izq" id="rhc-izq" aria-label="Rompehielo anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button type="button" class="sd der" id="rhc-der" aria-label="Rompehielo siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 <section id="jesus-card" class="rmjc" aria-labelledby="rmjc-t">
 <style>
 .rmjc{background:#f7f5f0;color:#0d1830;font-family:Outfit,system-ui,sans-serif;padding:96px 28px;overflow:hidden}
@@ -909,11 +912,19 @@ b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[
 </script>
 </section>
 </div>
+<div class="ft">
+<div class="nav">
+<button type="button" class="ar" id="rhc-prev" aria-label="Rompehielo anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<div class="chips" role="tablist" aria-label="Rompehielos"><button type="button" role="tab" data-i="0" aria-selected="true" aria-controls="jesus-card">Jesus Card</button><button type="button" role="tab" data-i="1" aria-selected="false" aria-controls="ilusion-optica">Ilusión óptica</button><button type="button" role="tab" data-i="2" aria-selected="false" aria-controls="laberinto">Encuentra el camino</button><button type="button" role="tab" data-i="3" aria-selected="false" aria-controls="que-ves-primero">¿Qué ves primero?</button><button type="button" role="tab" data-i="4" aria-selected="false" aria-controls="pase-abordar">Pase de abordar</button><button type="button" role="tab" data-i="5" aria-selected="false" aria-controls="cual-linea">¿Cuál línea es más larga?</button><button type="button" role="tab" data-i="6" aria-selected="false" aria-controls="pieza-que-falta">La pieza que falta</button><button type="button" role="tab" data-i="7" aria-selected="false" aria-controls="orar-por-ti">¿Puedo orar por ti?</button><button type="button" role="tab" data-i="8" aria-selected="false" aria-controls="recarga-tu-vida">Recarga tu vida</button><button type="button" role="tab" data-i="9" aria-selected="false" aria-controls="llave-esperanza">La llave de la esperanza</button><button type="button" role="tab" data-i="10" aria-selected="false" aria-controls="cual-es-tu-norte">¿Cuál es tu norte?</button></div>
+<button type="button" class="ar" id="rhc-next" aria-label="Rompehielo siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+<div class="bar" aria-hidden="true"><i id="rhc-bar"></i></div>
+</div>
 <script>
 /* Icebreaker carousel: one section at a time, changes every 4 s; pauses while the pointer is over it,
    after a tap inside, when it is off screen or the tab is hidden. All slides share the tallest height. */
 (function(){
-  var tr=document.getElementById("rhc-tr"),sl=[].slice.call(tr.children),ch=[].slice.call(document.querySelectorAll("#rompehielos .chips button")),bar=document.getElementById("rhc-bar");
+  var tr=document.getElementById("rhc-tr"),sl=[].slice.call(tr.querySelectorAll(":scope>section")),ch=[].slice.call(document.querySelectorAll("#rompehielos .chips button")),bar=document.getElementById("rhc-bar");
   var T=4000,k=0,timer=null,hover=false,vis=true,hold=0;
   function alto(){var m=0;sl.forEach(function(s){s.style.position="relative";s.style.visibility="hidden";s.style.minHeight="0";m=Math.max(m,s.offsetHeight);s.style.position="";s.style.visibility="";s.style.minHeight=""});tr.style.height=m+"px"}
   function ver(i,user){k=(i+sl.length)%sl.length;sl.forEach(function(s,j){s.classList.toggle("on",j===k);s.setAttribute("aria-hidden",j!==k)});
@@ -922,7 +933,7 @@ b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[
   function go(){clearTimeout(timer);bar.classList.remove("run");void bar.offsetWidth;
     var wait=Math.max(+(sl[k].getAttribute("data-t")||T),hold-Date.now());if(hover||!vis||document.hidden){bar.style.width="0";return}
     bar.style.width="";bar.style.animationDuration=wait+"ms";bar.classList.add("run");timer=setTimeout(function(){ver(k+1)},wait)}
-  document.getElementById("rhc-prev").onclick=function(){ver(k-1,true)};document.getElementById("rhc-next").onclick=function(){ver(k+1,true)};
+  document.getElementById("rhc-prev").onclick=function(){ver(k-1,true)};document.getElementById("rhc-izq").onclick=function(e){e.stopPropagation();ver(k-1,true)};document.getElementById("rhc-der").onclick=function(e){e.stopPropagation();ver(k+1,true)};document.getElementById("rhc-next").onclick=function(){ver(k+1,true)};
   ch.forEach(function(c,j){c.onclick=function(){ver(j,true)}});
   tr.addEventListener("mouseenter",function(){hover=true;go()});tr.addEventListener("mouseleave",function(){hover=false;go()});
   tr.addEventListener("click",function(){hold=Date.now()+15000;go()});
