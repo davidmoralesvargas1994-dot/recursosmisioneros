@@ -166,6 +166,7 @@
       var sp = (ancho - base0) / (lema.length - 1), lx = 131;
       for (var q2 = 0; q2 < lema.length; q2++) { ctx.fillText(lema[q2], lx, 507); lx += ctx.measureText(lema[q2]).width + sp; }
     }
+    ctx.fillStyle = "#4a4f5c"; ctx.textAlign = "center"; ctx.font = "600 19px 'TE Sans', sans-serif"; ctx.fillText("www.RecursosMisioneros.org", 478, 482);
     ctx.restore();
   }
 

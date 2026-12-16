@@ -81,19 +81,22 @@
     yy += 5 * u; ctx.fillStyle = t.acento; ctx.font = "700 " + 3.4 * u + "px 'QV Sans', sans-serif"; ctx.fillText("JUAN 17:17", cx, yy);
     ctx.fillStyle = "#ffffff"; ctx.font = "700 " + 3.3 * u + "px 'QV Sans', sans-serif"; yy += 1 * u;
     lineas(ctx, "Jesús es la verdad que nunca cambia.", w + 10 * u).forEach(function (l) { yy += 4.8 * u; ctx.fillText(l, cx, yy); });
+    var conQR = false;
     var nom = (d.nombre || "").trim(), tel = (d.tel || "").trim(), q = 19 * u, by = y + s - 6.5 * u - q;
     if (digitos(tel).length >= 7) {
       qr(ctx, x + p, by, q, destino(d));
       ctx.textAlign = "left"; var tx = x + p + q + 4 * u, ty = by + 4.6 * u;
-      ctx.fillStyle = "#c9d2e6"; ctx.font = "500 " + 3.1 * u + "px 'QV Sans', sans-serif"; ctx.fillText("Escanéame y escríbeme:", tx, ty);
+      ctx.fillStyle = "#c9d2e6"; ctx.font = "500 " + 2.8 * u + "px 'QV Sans', sans-serif"; ctx.fillText("Escanea el código para contactarnos", tx, ty);
       ctx.fillStyle = "#ffffff"; ctx.font = "700 " + 3.8 * u + "px 'QV Sans', sans-serif";
       if (nom) { ty += 5.6 * u; ctx.fillText(nom, tx, ty); }
       ty += 5.2 * u; ctx.fillText(tel, tx, ty);
+      ty += 4.4 * u; ctx.fillStyle = "#9fb0d0"; ctx.font = "600 " + 2.6 * u + "px 'QV Sans', sans-serif"; ctx.fillText("www.RecursosMisioneros.org", tx, ty); conQR = true;
     } else {
       ctx.fillStyle = "#c9d2e6"; ctx.font = "500 " + 3.2 * u + "px 'QV Sans', sans-serif";
-      var c = nom ? ["Contáctanos para aprender más:", nom + (tel ? " · " + tel : "")] : ["recursosmisioneros.org"];
-      c.forEach(function (l, i) { if (i) { ctx.fillStyle = "#ffffff"; ctx.font = "700 " + 3.8 * u + "px 'QV Sans', sans-serif"; } ctx.fillText(l, cx, y + s - 7 * u - (c.length - 1 - i) * 5.4 * u); });
+      var c = nom ? ["Contáctanos para aprender más:", nom + (tel ? " · " + tel : "")] : [];
+      c.forEach(function (l, i) { if (i) { ctx.fillStyle = "#ffffff"; ctx.font = "700 " + 3.8 * u + "px 'QV Sans', sans-serif"; } ctx.fillText(l, cx, y + s - 9 * u - (c.length - 1 - i) * 5.4 * u); });
     }
+    ctx.textAlign = "center"; ctx.fillStyle = "#9fb0d0"; ctx.font = "600 " + 2.7 * u + "px 'QV Sans', sans-serif"; if (!conQR) ctx.fillText("www.RecursosMisioneros.org", cx, y + s - 3 * u);
     ctx.restore();
   }
   // letter sheet: 3 rows, each a front and its back side by side; cut around the row and fold on the dashed line
@@ -109,6 +112,7 @@
       ctx.beginPath(); ctx.moveTo(x0 + S, y - 3); ctx.lineTo(x0 + S, y - 0.8); ctx.moveTo(x0 + S, y + S + 0.8); ctx.lineTo(x0 + S, y + S + 3); ctx.stroke();
       ctx.setLineDash([]);
     }
+    ctx.fillStyle = "#6b7488"; ctx.textAlign = "center"; ctx.font = "600 3px 'QV Sans', sans-serif"; ctx.fillText("recursosmisioneros.org · Material misionero gratuito", PW / 2, PH - 4);
     ctx.restore();
   }
   function imagen(canvas, d, lado, px) {

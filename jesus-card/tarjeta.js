@@ -109,6 +109,8 @@
     g.addColorStop(0, claro ? "#d9a300" : ORO_A); g.addColorStop(1, claro ? "#a87400" : ORO_B);
     ctx.shadowColor = claro ? "transparent" : "rgba(0,0,0,.55)"; ctx.shadowBlur = claro ? 3 : 8; ctx.shadowOffsetY = claro ? 1 : 3;
     ctx.fillStyle = g; espaciado(ctx, nombre, esp, 655, 632);
+    ctx.shadowColor = "transparent"; ctx.textAlign = "center"; ctx.font = "400 26px 'JC Sans', sans-serif";
+    ctx.fillStyle = claro ? "rgba(28,34,50,.6)" : "rgba(255,255,255,.6)"; ctx.fillText("recursosmisioneros.org", 665, 800);
     ctx.restore();
   }
 

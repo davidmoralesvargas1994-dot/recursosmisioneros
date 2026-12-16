@@ -68,6 +68,7 @@
       var c = []; if (nom) c.push(nom); if (tel) c.push(tel);
       ctx.font = "700 3.2px 'IO Sans', sans-serif"; b.push({ f: ctx.font, l: c, lh: 4 });
     }
+    ctx.font = "500 2.3px 'IO Sans', sans-serif"; b.push({ f: ctx.font, l: ["recursosmisioneros.org"], lh: 3, gap: 2.5 });
     var alto = 0; b.forEach(function (k) { alto += (k.gap || 0) + k.l.length * k.lh; });
     var yy = y - alto / 2;
     b.forEach(function (k) { yy += (k.gap || 0); ctx.font = k.f; k.l.forEach(function (l) { yy += k.lh; ctx.fillText(l, x, yy - 1); }); });

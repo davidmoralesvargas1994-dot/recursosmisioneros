@@ -64,6 +64,7 @@
     ctx.font = "600 12px 'QV Sans', sans-serif";
     lineas(ctx, "¿Qué puerta te gustaría que Dios abriera en tu vida?", 128).forEach(function (l) { ctx.fillText(l, 200, yy); yy += 16; });
     var nom = (d.nombre || "").trim(), tel = (d.tel || "").trim(), c = [nom, tel].filter(Boolean).join(" · ");
+    ctx.font = "700 9px 'QV Sans', sans-serif"; ctx.fillText("recursosmisioneros.org", 200, 224);
     if (nom || tel) {
       ctx.save(); ctx.translate(200, 308); ctx.rotate(-Math.PI / 2); ctx.font = "800 11px 'QV Sans', sans-serif";
       var l2 = [nom, tel].filter(Boolean);
@@ -102,6 +103,7 @@
       ctx.beginPath(); ctx.moveTo(x0 + S, y - 3); ctx.lineTo(x0 + S, y - 0.8); ctx.moveTo(x0 + S, y + S + 0.8); ctx.lineTo(x0 + S, y + S + 3); ctx.stroke();
       ctx.setLineDash([]);
     }
+    ctx.fillStyle = "#6b7488"; ctx.textAlign = "center"; ctx.font = "600 3px 'QV Sans', sans-serif"; ctx.fillText("recursosmisioneros.org · Material misionero gratuito", PW / 2, PH - 4);
     ctx.restore();
   }
   function imagen(canvas, d, lado, px) {

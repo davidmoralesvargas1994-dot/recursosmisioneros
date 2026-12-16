@@ -426,8 +426,13 @@ setInterval(function(){if(on&&!document.hidden){girar(A[0]);setTimeout(function(
 <section id="rompehielos" class="rhc" aria-labelledby="rhc-t">
 <style>
 .rhc{background:#0d1830;color:#fff;border-top:1px solid rgba(245,197,24,.35);font-family:Outfit,system-ui,sans-serif}
-.rhc .hd{max-width:1240px;margin:0 auto;padding:64px 28px 44px;text-align:center}
-.rhc .ft{max-width:1240px;margin:0 auto;padding:26px 28px 40px}
+.rhc .hd{max-width:1240px;margin:0 auto;padding:64px 28px 48px;text-align:center}
+.rhc .ft{position:absolute;z-index:6;left:50%;bottom:58px;transform:translateX(-50%);width:min(1240px,calc(100% - 56px));padding:0;margin:0}
+.rhc .ft .chips button{background:#0d1830;border-color:#0d1830;color:#fff;box-shadow:0 8px 18px -10px rgba(13,24,48,.6)}
+.rhc .ft .chips button[aria-selected="true"]{background:#F5C518;border-color:#F5C518;color:#0d1830}
+.rhc .ft .ar{background:#0d1830}
+.rhc .ft .bar{background:rgba(13,24,48,.18);margin-top:14px}
+
 .rhc .k{margin:0;font:400 40px/1 'Covered By Your Grace',cursive;color:#F5C518}
 .rhc h2{margin:6px 0 0;font:900 clamp(32px,4.6vw,56px)/1.05 Montserrat,Outfit,sans-serif;letter-spacing:-.02em}
 .rhc .sub{margin:14px auto 0;max-width:680px;font-size:18px;line-height:1.55;color:#c9d2e6}
@@ -525,7 +530,7 @@ setInterval(function(){if(on&&!document.hidden){girar(A[0]);setTimeout(function(
 .rmio .ioa{transition:transform 1.1s cubic-bezier(.5,.05,.2,1)}
 .rmio .im.on .ioa{transform:translateX(85px)}
 .rmio .im.on .iob{transform:translateX(85px);animation:rmio-luz 2.4s linear 1.1s infinite}
-@keyframes rmio-luz{0%,45%{fill:#e0561a;stroke:#e0561a;filter:drop-shadow(0 0 20px rgba(255,140,40,.9))}50%,95%{fill:#1d4fb8;stroke:#1d4fb8;filter:drop-shadow(0 0 20px rgba(70,130,255,.9))}100%{fill:#e0561a;stroke:#e0561a;filter:drop-shadow(0 0 20px rgba(255,140,40,.9))}}
+@keyframes rmio-luz{0%,45%{fill:#c94a0a;stroke:#c94a0a;filter:drop-shadow(0 0 20px rgba(255,140,40,.9))}50%,95%{fill:#0b2350;stroke:#0b2350;filter:drop-shadow(0 0 22px rgba(70,130,255,.85))}100%{fill:#c94a0a;stroke:#c94a0a;filter:drop-shadow(0 0 20px rgba(255,140,40,.9))}}
 @media (prefers-reduced-motion:reduce){.rmio .im.on .iob{animation:none}}
 .rmio .q,.rmio .rv{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;border-radius:999px;font-weight:800}
 .rmio .q{top:-22px;background:#F5C518;color:#0d1830;font-size:18px;padding:12px 24px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
@@ -575,10 +580,10 @@ m.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.prev
 </script>
 </section>
 <section id="laberinto" class="rmjc rmrb inv" style="background:#f7f5f0" aria-labelledby="laberinto-t">
-<style>#laberinto .cq svg .so{transition:stroke-dashoffset 2.6s ease-in-out}#laberinto .cq.ver .so{stroke-dashoffset:0}</style>
+<style>#laberinto .cq svg .so,#laberinto .cq svg .lp{transition:none}</style>
 <div class="w">
 <div class="ilu">
-<button type="button" class="cq" id="laberinto-cq" aria-label="Laberinto. Tócalo para ver el camino"><svg viewBox="0 0 400 400" aria-hidden="true"><rect width="400" height="400" fill="#ffffff"/><path d="M72 40H360V360M328 360H40V40M72 40V72M72 72H104M136 72H168M200 72H232M264 40V72M232 72H264M296 72H328M40 104H72M104 72V104M136 72V104M168 72V104M168 104H200M232 72V104M296 72V104M264 104H296M328 104H360M104 104V136M72 136H104M104 136H136M168 104V136M200 104V136M200 136H232M264 104V136M232 136H264M296 104V136M296 136H328M40 168H72M72 168H104M136 136V168M136 168H168M168 168H200M200 168H232M232 168H264M328 136V168M296 168H328M72 168V200M136 168V200M104 200H136M168 200H200M200 200H232M232 200H264M296 168V200M264 200H296M104 200V232M72 232H104M104 232H136M136 232H168M200 200V232M168 232H200M232 232H264M264 232H296M328 200V232M296 232H328M40 264H72M72 264H104M136 232V264M168 264H200M232 232V264M200 264H232M264 264H296M328 232V264M104 264V296M136 264V296M136 296H168M168 296H200M232 264V296M296 264V296M328 264V296M296 296H328M72 296V328M104 296V328M104 328H136M136 328H168M168 328H200M232 296V328M200 328H232M264 296V328M264 328H296M296 328H328M328 328H360M72 328V360" fill="none" stroke="#0d1830" stroke-width="7" stroke-linecap="square"/><path class="so" d="M56.0 16L56.0 56.0L56.0 88.0L88.0 88.0L88.0 120.0L56.0 120.0L56.0 152.0L88.0 152.0L120.0 152.0L120.0 184.0L88.0 184.0L88.0 216.0L56.0 216.0L56.0 248.0L88.0 248.0L120.0 248.0L120.0 280.0L120.0 312.0L152.0 312.0L184.0 312.0L216.0 312.0L216.0 280.0L184.0 280.0L152.0 280.0L152.0 248.0L184.0 248.0L216.0 248.0L216.0 216.0L248.0 216.0L280.0 216.0L312.0 216.0L312.0 184.0L344.0 184.0L344.0 216.0L344.0 248.0L344.0 280.0L344.0 312.0L312.0 312.0L280.0 312.0L280.0 280.0L248.0 280.0L248.0 312.0L248.0 344.0L280.0 344.0L312.0 344.0L344.0 344.0L344.0 384" fill="none" stroke="#F5C518" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><text x="56" y="28" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="13" fill="#8a93a6">ENTRADA</text><text x="344" y="384" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="13" fill="#8a93a6">SALIDA</text></svg></button>
+<button type="button" class="cq" id="laberinto-cq" aria-label="Laberinto. Tócalo para ver el camino"><svg viewBox="0 0 400 400" aria-hidden="true"><rect width="400" height="400" fill="#ffffff"/><path d="M72 40H360V360M328 360H40V40M72 40V72M72 72H104M136 72H168M200 72H232M264 40V72M232 72H264M296 72H328M40 104H72M104 72V104M136 72V104M168 72V104M168 104H200M232 72V104M296 72V104M264 104H296M328 104H360M104 104V136M72 136H104M104 136H136M168 104V136M200 104V136M200 136H232M264 104V136M232 136H264M296 104V136M296 136H328M40 168H72M72 168H104M136 136V168M136 168H168M168 168H200M200 168H232M232 168H264M328 136V168M296 168H328M72 168V200M136 168V200M104 200H136M168 200H200M200 200H232M232 200H264M296 168V200M264 200H296M104 200V232M72 232H104M104 232H136M136 232H168M200 200V232M168 232H200M232 232H264M264 232H296M328 200V232M296 232H328M40 264H72M72 264H104M136 232V264M168 264H200M232 232V264M200 264H232M264 264H296M328 232V264M104 264V296M136 264V296M136 296H168M168 296H200M232 264V296M296 264V296M328 264V296M296 296H328M72 296V328M104 296V328M104 328H136M136 328H168M168 328H200M232 296V328M200 328H232M264 296V328M264 328H296M296 328H328M328 328H360M72 328V360" fill="none" stroke="#0d1830" stroke-width="7" stroke-linecap="square"/><path class="so" d="M56.0 16L56.0 56.0L56.0 88.0L88.0 88.0L88.0 120.0L56.0 120.0L56.0 152.0L88.0 152.0L120.0 152.0L120.0 184.0L88.0 184.0L88.0 216.0L56.0 216.0L56.0 248.0L88.0 248.0L120.0 248.0L120.0 280.0L120.0 312.0L152.0 312.0L184.0 312.0L216.0 312.0L216.0 280.0L184.0 280.0L152.0 280.0L152.0 248.0L184.0 248.0L216.0 248.0L216.0 216.0L248.0 216.0L280.0 216.0L312.0 216.0L312.0 184.0L344.0 184.0L344.0 216.0L344.0 248.0L344.0 280.0L344.0 312.0L312.0 312.0L280.0 312.0L280.0 280.0L248.0 280.0L248.0 312.0L248.0 344.0L280.0 344.0L312.0 344.0L344.0 344.0L344.0 384" fill="none" stroke="#F5C518" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><text x="56" y="28" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="13" fill="#8a93a6">ENTRADA</text><g class="lp" opacity="0"><g transform="rotate(32)"><path d="M0 0L-6 -15H6Z" fill="#f2d29b"/><path d="M0 0L-2.4 -6H2.4Z" fill="#3b3b3b"/><rect x="-6" y="-62" width="12" height="47" fill="#F5C518" stroke="#b8860b" stroke-width="1.5"/><rect x="-6" y="-70" width="12" height="8" fill="#c9cfdb"/><rect x="-6" y="-80" width="12" height="10" rx="3" fill="#e88a8a"/></g></g><text x="344" y="384" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="13" fill="#8a93a6">SALIDA</text></svg></button>
 <span class="lbl" id="laberinto-lbl" aria-live="polite">Toca para ver el camino</span>
 </div>
 <div class="tx">
@@ -595,6 +600,16 @@ m.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.prev
 <script>
 (function(){var b=document.getElementById("laberinto-cq"),l=document.getElementById("laberinto-lbl");if(!b)return;var k=0,E=[["","Toca para ver el camino"],["ver","¡Jesús es el camino!"]];
 b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]}})();
+</script>
+<script>
+/* maze: a pencil walks the only path and draws it in gold */
+(function(){var b=document.getElementById("laberinto-cq");if(!b)return;var so=b.querySelector(".so"),lp=b.querySelector(".lp"),L=so.getTotalLength(),raf;
+function pos(e){var p=so.getPointAtLength(e*L);lp.setAttribute("transform","translate("+p.x.toFixed(1)+","+p.y.toFixed(1)+")")}
+function reset(){cancelAnimationFrame(raf);so.style.strokeDashoffset=1;lp.setAttribute("opacity",0)}
+function dibujar(){reset();var t0=null,D=3600;lp.setAttribute("opacity",1);pos(0);
+ function f(ts){if(!t0)t0=ts;var e=Math.min(1,(ts-t0)/D),k=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;so.style.strokeDashoffset=1-k;pos(k);if(e<1)raf=requestAnimationFrame(f);else setTimeout(function(){lp.setAttribute("opacity",0)},700)}
+ raf=requestAnimationFrame(f)}
+b.addEventListener("click",function(){setTimeout(function(){if(b.classList.contains("ver"))dibujar();else reset()},0)});reset();})();
 </script>
 </section>
 <section id="que-ves-primero" class="rmjc rmqv" aria-labelledby="rmqv-t">
@@ -916,7 +931,6 @@ b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[
 b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]}})();
 </script>
 </section>
-</div>
 <div class="ft">
 <div class="nav">
 <button type="button" class="ar" id="rhc-prev" aria-label="Rompehielo anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -925,13 +939,14 @@ b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[
 </div>
 <div class="bar" aria-hidden="true"><i id="rhc-bar"></i></div>
 </div>
+</div>
 <script>
 /* Icebreaker carousel: one section at a time, changes every 4 s; pauses while the pointer is over it,
    after a tap inside, when it is off screen or the tab is hidden. All slides share the tallest height. */
 (function(){
   var tr=document.getElementById("rhc-tr"),sl=[].slice.call(tr.querySelectorAll(":scope>section")),ch=[].slice.call(document.querySelectorAll("#rompehielos .chips button")),bar=document.getElementById("rhc-bar");
   var T=4000,k=0,timer=null,hover=false,vis=true,hold=0;
-  function alto(){var m=0;sl.forEach(function(s){s.style.position="relative";s.style.visibility="hidden";s.style.minHeight="0";m=Math.max(m,s.offsetHeight);s.style.position="";s.style.visibility="";s.style.minHeight=""});tr.style.height=m+"px"}
+  var NAV=120;function alto(){var m=0;sl.forEach(function(s){if(s._pb==null){s._pb=parseFloat(getComputedStyle(s).paddingBottom)||0}s.style.paddingBottom=(s._pb+NAV)+"px";s.style.position="relative";s.style.visibility="hidden";s.style.minHeight="0";m=Math.max(m,s.offsetHeight);s.style.position="";s.style.visibility="";s.style.minHeight=""});tr.style.height=m+"px"}
   function ver(i,user){k=(i+sl.length)%sl.length;sl.forEach(function(s,j){s.classList.toggle("on",j===k);s.setAttribute("aria-hidden",j!==k)});
     ch.forEach(function(c,j){c.setAttribute("aria-selected",j===k)});try{sl[k].dispatchEvent(new Event("rhc-on"))}catch(e){}var c=ch[k],p=c.parentNode;p.scrollLeft=c.offsetLeft-p.clientWidth/2+c.clientWidth/2;
     if(user)hold=Date.now()+15000;go()}

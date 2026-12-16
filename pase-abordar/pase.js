@@ -71,6 +71,8 @@
     var nom = (d.nombre || "").trim(), tel = (d.tel || "").trim();
     if (g.una) linea(ctx, [nom, tel].filter(Boolean).join("  ·  "), g.ln1);
     else { linea(ctx, nom, g.ln1); linea(ctx, tel, g.ln2); }
+    ctx.textAlign = "center"; ctx.fillStyle = k === "digital" ? "#6b7488" : "#0d1830"; ctx.font = "700 11px MontserratPA, Montserrat, sans-serif";
+    ctx.fillText("recursosmisioneros.org", 1226.5, k === "digital" ? 568 : 574);
     ctx.restore();
   }
 
