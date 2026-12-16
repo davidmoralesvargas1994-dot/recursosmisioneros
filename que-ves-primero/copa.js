@@ -55,16 +55,17 @@
     var t = tema(d), u = s / 100, p = 9 * u, w = s - 2 * p;
     ctx.save(); redondo(ctx, x, y, s, s, s * 0.085); ctx.fillStyle = t.fondo; ctx.fill(); ctx.clip();
     ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
-    var cx = x + s / 2, yy = y + p + 7 * u;
-    ctx.fillStyle = t.acento; ctx.font = "800 " + 7.6 * u + "px 'QV Sans', sans-serif"; ctx.fillText("¿Qué ves primero?", cx, yy);
-    yy += 6.2 * u; ctx.fillStyle = "#ffffff"; ctx.font = "700 " + 4.3 * u + "px 'QV Sans', sans-serif"; ctx.fillText("¿Una copa o dos rostros?", cx, yy);
-    yy += 4 * u; ctx.fillStyle = t.acento; ctx.fillRect(cx - 7 * u, yy, 14 * u, 0.7 * u);
-    ctx.fillStyle = "#e9edf7"; ctx.font = "500 " + 4 * u + "px 'QV Sans', sans-serif"; yy += 3 * u;
-    lineas(ctx, "No siempre percibimos toda la realidad. Dios ve más allá de las apariencias.", w).forEach(function (l) { yy += 5.4 * u; ctx.fillText(l, cx, yy); });
-    ctx.fillStyle = "#ffffff"; ctx.font = "italic 500 " + 4.3 * u + "px 'QV Serif', Georgia, serif"; yy += 3 * u;
-    lineas(ctx, "«Jehová mira no lo que el hombre mira; pues que el hombre mira lo que está delante de sus ojos, mas Jehová mira el corazón».", w).forEach(function (l) { yy += 5.6 * u; ctx.fillText(l, cx, yy); });
-    yy += 5.4 * u; ctx.fillStyle = t.acento; ctx.font = "700 " + 3.6 * u + "px 'QV Sans', sans-serif"; ctx.fillText("1 SAMUEL 16:7", cx, yy);
-    var nom = (d.nombre || "").trim(), tel = (d.tel || "").trim(), q = 19 * u, by = y + s - p - q;
+    var cx = x + s / 2, yy = y + p + 6.4 * u;
+    ctx.fillStyle = t.acento; ctx.font = "800 " + 7.4 * u + "px 'QV Sans', sans-serif"; ctx.fillText("¿Qué ves primero?", cx, yy);
+    ctx.fillStyle = "#ffffff"; ctx.font = "600 " + 3.9 * u + "px 'QV Sans', sans-serif"; yy += 1.2 * u;
+    lineas(ctx, "A veces nuestros ojos no ven todo lo que Dios quiere hacer por nosotros.", w).forEach(function (l) { yy += 5 * u; ctx.fillText(l, cx, yy); });
+    yy += 3.4 * u; ctx.fillStyle = t.acento; ctx.fillRect(cx - 7 * u, yy, 14 * u, 0.7 * u);
+    ctx.fillStyle = "#e9edf7"; ctx.font = "italic 500 " + 4.1 * u + "px 'QV Serif', Georgia, serif"; yy += 1.6 * u;
+    lineas(ctx, "«Cosas que ojo no vio, ni oreja oyó, ni han subido en corazón de hombre, son las que ha Dios preparado para aquellos que le aman».", w).forEach(function (l) { yy += 5.2 * u; ctx.fillText(l, cx, yy); });
+    yy += 5 * u; ctx.fillStyle = t.acento; ctx.font = "700 " + 3.4 * u + "px 'QV Sans', sans-serif"; ctx.fillText("1 CORINTIOS 2:9", cx, yy);
+    ctx.fillStyle = "#ffffff"; ctx.font = "700 " + 3.3 * u + "px 'QV Sans', sans-serif"; yy += 1 * u;
+    lineas(ctx, "Jesús quiere mostrarte lo que Dios preparó para ti.", w + 10 * u).forEach(function (l) { yy += 4.8 * u; ctx.fillText(l, cx, yy); });
+    var nom = (d.nombre || "").trim(), tel = (d.tel || "").trim(), q = 19 * u, by = y + s - 6.5 * u - q;
     if (digitos(tel).length >= 7) {
       qr(ctx, x + p, by, q, destino(d));
       ctx.textAlign = "left"; var tx = x + p + q + 4 * u, ty = by + 4.6 * u;
@@ -75,7 +76,7 @@
     } else {
       ctx.fillStyle = "#c9d2e6"; ctx.font = "500 " + 3.2 * u + "px 'QV Sans', sans-serif";
       var c = nom ? ["Contáctanos para aprender más:", nom + (tel ? " · " + tel : "")] : ["recursosmisioneros.org"];
-      c.forEach(function (l, i) { if (i) { ctx.fillStyle = "#ffffff"; ctx.font = "700 " + 3.8 * u + "px 'QV Sans', sans-serif"; } ctx.fillText(l, cx, y + s - p - (c.length - 1 - i) * 5.4 * u); });
+      c.forEach(function (l, i) { if (i) { ctx.fillStyle = "#ffffff"; ctx.font = "700 " + 3.8 * u + "px 'QV Sans', sans-serif"; } ctx.fillText(l, cx, y + s - 7 * u - (c.length - 1 - i) * 5.4 * u); });
     }
     ctx.restore();
   }
