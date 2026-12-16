@@ -608,7 +608,7 @@ b.addEventListener("click",function(){setTimeout(function(){if(b.classList.conta
 var sec=b.closest("section"),ta;if(sec)sec.addEventListener("rhc-on",function(){clearTimeout(ta);reset();ta=setTimeout(dibujar,500)});})();
 </script>
 </section>
-<section id="que-ves-primero" data-t="6000" class="rmjc rmqv" aria-labelledby="rmqv-t">
+<section id="que-ves-primero" data-t="5000" class="rmjc rmqv" aria-labelledby="rmqv-t">
 <style>
 .rmqv{background:linear-gradient(180deg,#eef2fb 0%,#e4eaf7 100%)}
 .rmqv .w{grid-template-columns:1fr 1fr}
@@ -659,7 +659,7 @@ b.onclick=function(){k=(k+1)%3;b.className="cq "+E[k][0];l.textContent=E[k][1]};
 function pon(i){k=i;b.className="cq "+E[k][0];l.textContent=E[k][1]}var sec=b.closest("section"),tz=[];if(sec)sec.addEventListener("rhc-on",function(){tz.forEach(clearTimeout);pon(0);tz=[setTimeout(function(){pon(1)},800),setTimeout(function(){pon(2)},2600),setTimeout(function(){pon(0)},4400)]});})();
 </script>
 </section>
-<section id="pase-abordar" data-t="9000" class="rmjc rmpa" aria-labelledby="rmpa-t">
+<section id="pase-abordar" data-t="5000" class="rmjc rmpa" aria-labelledby="rmpa-t">
 <style>
 .rmpa .w{grid-template-columns:.78fr 1.22fr}
 /* ---- Passport stage: drawn in a fixed 1000×640 space, scaled to the box width ---- */
@@ -838,7 +838,7 @@ b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[
 function pon(i){k=i;b.className="cq "+E[k][0];l.textContent=E[k][1]}var sec=b.closest("section"),ta,iv;if(sec&&sec.id!=="laberinto"&&sec.id!=="orar-por-ti")sec.addEventListener("rhc-on",function(){clearTimeout(ta);clearInterval(iv);pon(0);ta=setTimeout(function(){pon(1);iv=setInterval(function(){if(!sec.classList.contains("on")){clearInterval(iv);pon(0);return}pon(k?0:1)},3000)},800)});})();
 </script>
 </section>
-<section id="orar-por-ti" data-t="7000" class="rmjc rmrb " style="background:linear-gradient(180deg,#ffffff 0%,#f4f6fb 100%)" aria-labelledby="orar-por-ti-t">
+<section id="orar-por-ti" data-t="5000" class="rmjc rmrb " style="background:linear-gradient(180deg,#ffffff 0%,#f4f6fb 100%)" aria-labelledby="orar-por-ti-t">
 <style>#orar-por-ti .cq,#orar-por-ti .cq svg{border-radius:0!important}#orar-por-ti .cq svg .tx,#orar-por-ti .cq svg .lp,#orar-por-ti .cq svg rect{transition:none}#orar-por-ti .cq.esc .se{opacity:.9;transform:rotate(-12deg) scale(1)!important;transition-delay:.6s}</style>
 <div class="w">
 <div class="ilu">
@@ -964,7 +964,7 @@ function pon(i){k=i;b.className="cq "+E[k][0];l.textContent=E[k][1]}var sec=b.cl
    after a tap inside, when it is off screen or the tab is hidden. All slides share the tallest height. */
 (function(){
   var tr=document.getElementById("rhc-tr"),sl=[].slice.call(tr.querySelectorAll(":scope>section")),ch=[].slice.call(document.querySelectorAll("#rompehielos .chips button")),bar=document.getElementById("rhc-bar");
-  var T=4000,k=0,timer=null,hover=false,vis=true,hold=0;
+  var T=5000,k=0,timer=null,hover=false,vis=true,hold=0;
   var NAV=120;function alto(){var m=0;sl.forEach(function(s){if(s._pb==null){s._pb=parseFloat(getComputedStyle(s).paddingBottom)||0}s.style.paddingBottom=(s._pb+NAV)+"px";s.style.position="relative";s.style.visibility="hidden";s.style.minHeight="0";m=Math.max(m,s.offsetHeight);s.style.position="";s.style.visibility="";s.style.minHeight=""});tr.style.height=m+"px"}
   function ver(i,user){k=(i+sl.length)%sl.length;sl.forEach(function(s,j){s.classList.toggle("on",j===k);s.setAttribute("aria-hidden",j!==k)});
     ch.forEach(function(c,j){c.setAttribute("aria-selected",j===k)});try{sl[k].dispatchEvent(new Event("rhc-on"))}catch(e){}var c=ch[k],p=c.parentNode;setTimeout(function(){var a=c.getBoundingClientRect(),b=p.getBoundingClientRect();p.scrollTo({left:p.scrollLeft+(a.left+a.width/2)-(b.left+b.width/2),behavior:"smooth"})},40);
