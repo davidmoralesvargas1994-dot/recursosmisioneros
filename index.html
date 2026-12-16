@@ -599,7 +599,7 @@ m.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.prev
 </div>
 <script>
 (function(){var b=document.getElementById("laberinto-cq"),l=document.getElementById("laberinto-lbl");if(!b)return;var k=0,E=[["","Toca para ver el camino"],["ver","¡Jesús es el camino!"]];
-b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]}})();
+b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]};l.style.cursor="pointer";l.onclick=function(){b.click()}})();
 </script>
 <script>
 /* maze: a pencil walks the only path and draws it in gold */
@@ -625,7 +625,7 @@ b.addEventListener("click",function(){setTimeout(function(){if(b.classList.conta
 .rmqv .cq .co{fill:#ffffff;transition:fill .6s}
 .rmqv .cq.copa .co{fill:#F5C518}.rmqv .cq.copa .ro{fill:#2a2f3a}
 .rmqv .cq.rostros .ro{fill:#F5C518}.rmqv .cq.rostros .co{fill:#e9edf5}
-.rmqv .lbl{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;background:#0d1830;color:#F5C518;border:2px solid #F5C518;font:800 14px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.rmqv .lbl{user-select:none;-webkit-user-select:none;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;background:#0d1830;color:#F5C518;border:2px solid #F5C518;font:800 14px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase}
 .rmqv h2 em{font-style:italic;text-decoration:underline;text-decoration-color:#F5C518;text-decoration-thickness:3px;text-underline-offset:8px}
 .rmqv .p3{margin-top:26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .rmqv .p3 div{background:#fff;border-radius:16px;padding:16px;box-shadow:0 10px 24px -14px rgba(13,24,48,.3)}
@@ -659,7 +659,7 @@ b.addEventListener("click",function(){setTimeout(function(){if(b.classList.conta
 <script>
 /* Tap cycles: both → the vase highlighted → the two faces highlighted → both. */
 (function(){var b=document.getElementById("rmqv-cq"),l=document.getElementById("rmqv-lbl");if(!b)return;var k=0,E=[["","Tócala y descúbrelo"],["copa","¡Una copa!"],["rostros","¡Dos rostros!"]];
-b.onclick=function(){k=(k+1)%3;b.className="cq "+E[k][0];l.textContent=E[k][1]}})();
+b.onclick=function(){k=(k+1)%3;b.className="cq "+E[k][0];l.textContent=E[k][1]};l.style.cursor="pointer";l.onclick=function(){b.click()}})();
 </script>
 </section>
 <section id="pase-abordar" data-t="9000" class="rmjc rmpa" aria-labelledby="rmpa-t">
@@ -782,7 +782,7 @@ b.onclick=function(){k=(k+1)%3;b.className="cq "+E[k][0];l.textContent=E[k][1]}}
 .rmrb .cq:focus-visible{outline:3px solid #F5C518;outline-offset:6px}
 .rmrb .cq svg{display:block;width:100%;height:100%}
 .rmrb .cq svg *{transition:all .9s cubic-bezier(.65,0,.35,1)}
-.rmrb .lbl{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:#0d1830;color:#F5C518;border:2px solid #F5C518;font:800 14px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.rmrb .lbl{user-select:none;-webkit-user-select:none;display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:#0d1830;color:#F5C518;border:2px solid #F5C518;font:800 14px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase}
 .rmrb h2 em{font-style:italic;text-decoration:underline;text-decoration-color:#F5C518;text-decoration-thickness:3px;text-underline-offset:8px}
 .rmrb .p3{margin-top:26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .rmrb .p3 div{background:#fff;border-radius:16px;padding:16px;box-shadow:0 10px 24px -14px rgba(13,24,48,.3)}
@@ -813,7 +813,7 @@ b.onclick=function(){k=(k+1)%3;b.className="cq "+E[k][0];l.textContent=E[k][1]}}
 </div>
 <script>
 (function(){var b=document.getElementById("cual-linea-cq"),l=document.getElementById("cual-linea-lbl");if(!b)return;var k=0,E=[["","Tócala y descúbrelo"],["mide","¡Miden lo mismo!"]];
-b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]}})();
+b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]};l.style.cursor="pointer";l.onclick=function(){b.click()}})();
 </script>
 </section>
 <section id="pieza-que-falta" class="rmjc rmrb " style="background:linear-gradient(180deg,#eef2fb 0%,#e4eaf7 100%)" aria-labelledby="pieza-que-falta-t">
@@ -836,7 +836,7 @@ b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[
 </div>
 <script>
 (function(){var b=document.getElementById("pieza-que-falta-cq"),l=document.getElementById("pieza-que-falta-lbl");if(!b)return;var k=0,E=[["","Toca para completarlo"],["ok","¡Completo en Cristo!"]];
-b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]}})();
+b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]};l.style.cursor="pointer";l.onclick=function(){b.click()}})();
 </script>
 </section>
 <section id="orar-por-ti" class="rmjc rmrb inv" style="background:linear-gradient(180deg,#ffffff 0%,#f4f6fb 100%)" aria-labelledby="orar-por-ti-t">
@@ -859,7 +859,7 @@ b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[
 </div>
 <script>
 (function(){var b=document.getElementById("orar-por-ti-cq"),l=document.getElementById("orar-por-ti-lbl");if(!b)return;var k=0,E=[["","Toca la tarjeta"],["esc","¡Oramos por ti!"]];
-b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]}})();
+b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]};l.style.cursor="pointer";l.onclick=function(){b.click()}})();
 </script>
 </section>
 <section id="recarga-tu-vida" class="rmjc rmrb " style="background:#f7f5f0" aria-labelledby="recarga-tu-vida-t">
@@ -882,7 +882,7 @@ b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[
 </div>
 <script>
 (function(){var b=document.getElementById("recarga-tu-vida-cq"),l=document.getElementById("recarga-tu-vida-lbl");if(!b)return;var k=0,E=[["","Toca para recargar"],["ok","¡Dios recarga tu vida!"]];
-b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]}})();
+b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]};l.style.cursor="pointer";l.onclick=function(){b.click()}})();
 </script>
 </section>
 <section id="llave-esperanza" class="rmjc rmrb inv" style="background:linear-gradient(180deg,#eef2fb 0%,#e4eaf7 100%)" aria-labelledby="llave-esperanza-t">
@@ -905,7 +905,7 @@ b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[
 </div>
 <script>
 (function(){var b=document.getElementById("llave-esperanza-cq"),l=document.getElementById("llave-esperanza-lbl");if(!b)return;var k=0,E=[["","Toca para abrir"],["ab","¡Jesús abre la puerta!"]];
-b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]}})();
+b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]};l.style.cursor="pointer";l.onclick=function(){b.click()}})();
 </script>
 </section>
 <section id="cual-es-tu-norte" class="rmjc rmrb dk" aria-labelledby="cual-es-tu-norte-t">
@@ -928,7 +928,7 @@ b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[
 </div>
 <script>
 (function(){var b=document.getElementById("cual-es-tu-norte-cq"),l=document.getElementById("cual-es-tu-norte-lbl");if(!b)return;var k=0,E=[["","Toca la brújula"],["n","¡Siempre apunta al norte!"]];
-b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]}})();
+b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]};l.style.cursor="pointer";l.onclick=function(){b.click()}})();
 </script>
 </section>
 <div class="ft">
