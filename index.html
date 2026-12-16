@@ -579,7 +579,7 @@ arrancar();
 m.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();poner(!m.classList.contains("on"))}});})();
 </script>
 </section>
-<section id="laberinto" class="rmjc rmrb inv" style="background:#f7f5f0" aria-labelledby="laberinto-t">
+<section id="laberinto" data-t="6500" class="rmjc rmrb inv" style="background:#f7f5f0" aria-labelledby="laberinto-t">
 <style>#laberinto .cq svg .so,#laberinto .cq svg .lp{transition:none}</style>
 <div class="w">
 <div class="ilu">
@@ -609,7 +609,8 @@ function reset(){cancelAnimationFrame(raf);so.style.strokeDashoffset=1;lp.setAtt
 function dibujar(){reset();var t0=null,D=3600;lp.setAttribute("opacity",1);pos(0);
  function f(ts){if(!t0)t0=ts;var e=Math.min(1,(ts-t0)/D),k=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;so.style.strokeDashoffset=1-k;pos(k);if(e<1)raf=requestAnimationFrame(f);else setTimeout(function(){lp.setAttribute("opacity",0)},700)}
  raf=requestAnimationFrame(f)}
-b.addEventListener("click",function(){setTimeout(function(){if(b.classList.contains("ver"))dibujar();else reset()},0)});reset();})();
+b.addEventListener("click",function(){setTimeout(function(){if(b.classList.contains("ver"))dibujar();else reset()},0)});reset();
+var sec=b.closest("section"),ta;if(sec)sec.addEventListener("rhc-on",function(){clearTimeout(ta);reset();ta=setTimeout(dibujar,500)});})();
 </script>
 </section>
 <section id="que-ves-primero" class="rmjc rmqv" aria-labelledby="rmqv-t">
