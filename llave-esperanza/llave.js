@@ -4,29 +4,32 @@
 (function (global) {
   "use strict";
   var KEY = "M75 10a65 65 0 1 1 0 130a65 65 0 0 1 0-130zM75 48a27 27 0 1 0 0 54a27 27 0 0 0 0-54zM132 58H330a10 10 0 0 1 10 10v14a10 10 0 0 1-10 10H318v26a8 8 0 0 1-8 8h-12a8 8 0 0 1-8-8V92H272v18a8 8 0 0 1-8 8h-12a8 8 0 0 1-8-8V92H132z";
-  var PW = 215.9, PH = 279.4, S = 82, VW = 52, VH = 84, VR = 646;
+  var PW = 215.9, PH = 279.4, S = 82, VW = 52, VH = 84, VR = 646, HW = 88, HR = 242;
   var VERSO = "«Todo lo puedo en Cristo que me fortalece».";
   var DISENOS = {
     dorada:   { nombre: "Clásica dorada", vertical: false, rev: { bg: "#fbf5e2", acc: "#a8760a", txt: "#0d1830", lbl: "#5a5f6e", url: "#7a7468", borde: "#e3d9bd" } },
     crema:    { nombre: "Elegante crema", vertical: false, rev: { bg: "#0d1830", acc: "#F2C230", txt: "#ffffff", lbl: "#c9d2e6", url: "#9fb0d0" } },
     amarilla: { nombre: "Moderna amarilla", vertical: false, rev: { bg: "#ffffff", acc: "#0d1830", txt: "#0d1830", lbl: "#4a556b", url: "#6b7488", borde: "#0d1830" } },
-    vertical: { nombre: "Vertical dorada", vertical: true, rev: { bg: "#0d1830", acc: "#F2C230", txt: "#ffffff", lbl: "#c9d2e6", url: "#9fb0d0" } }
+    vertical: { nombre: "Vertical dorada", vertical: true, rev: { bg: "#0d1830", acc: "#F2C230", txt: "#ffffff", lbl: "#c9d2e6", url: "#9fb0d0" } },
+    plata:    { nombre: "Llave de plata", horizontal: true, rev: { bg: "#ececee", acc: "#1d1d1f", txt: "#1d1d1f", lbl: "#55585f", url: "#6b6f78", borde: "#c9cbd1" } }
   };
   var MSG = "Hola, recibí «La llave maestra» y quiero conocer más";
   var base = (document.currentScript && document.currentScript.src || "").replace(/[^/]*$/, "");
-  var listas = null;
+  var listas = null, foto = null;
   function cargar() {
     if (listas) return listas;
     var f = [["500", "montserrat-latin-500-normal", "normal", "QV Sans"], ["700", "montserrat-latin-700-normal", "normal", "QV Sans"],
              ["800", "montserrat-latin-800-normal", "normal", "QV Sans"], ["500", "playfair-display-latin-500-italic", "italic", "QV Serif"]];
-    listas = Promise.all(f.map(function (x) {
+    var fondo = new Promise(function (ok) { foto = new Image(); foto.onload = foto.onerror = function () { ok(); }; foto.src = base + "plata.webp"; });
+    listas = Promise.all([fondo].concat(f.map(function (x) {
       var ff = new FontFace(x[3], "url(" + base + "fuentes/" + x[1] + ".woff2)", { weight: x[0], style: x[2] });
       return ff.load().then(function (y) { document.fonts.add(y); }).catch(function () {});
-    }));
+    })));
     return listas;
   }
   function diseno(d) { return DISENOS[d && d.color] || DISENOS.dorada; }
-  function esVertical(d) { return diseno(d).vertical; }
+  function esVertical(d) { return !!diseno(d).vertical; }
+  function alto(d) { var z = diseno(d); return z.vertical ? VR : z.horizontal ? HR : 400; }
   var llave = null;
   // key path is 360×150; cx,cy = centre, w = width, ang in radians, flip = mirror (teeth up, bow on the right)
   function ponLlave(ctx, cx, cy, w, ang, flip) {
@@ -88,9 +91,9 @@
   function frenteAmarilla(ctx) {
     ctx.fillStyle = "#F5C518"; ctx.fillRect(0, 0, 400, 400);
     llaveLisa(ctx, 290, 286, 300, -0.31, false, "#0d1830");
-    ctx.textAlign = "left"; ctx.fillStyle = "#0d1830"; ctx.font = f(800, 11); ctx.fillText("ROMPEHIELO", 32, 50);
-    ctx.font = f(800, 52); ctx.fillText("LA LLAVE", 30, 106); ctx.fillText("MAESTRA", 30, 155);
-    ctx.font = f(700, 15); lineas(ctx, "Hay una llave que abre todas las puertas.", 230).forEach(function (l, i) { ctx.fillText(l, 32, 186 + i * 20); });
+    ctx.textAlign = "left"; ctx.fillStyle = "#0d1830";
+    ctx.font = f(800, 52); ctx.fillText("LA LLAVE", 30, 84); ctx.fillText("MAESTRA", 30, 133);
+    ctx.font = f(700, 15); lineas(ctx, "Hay una llave que abre todas las puertas.", 230).forEach(function (l, i) { ctx.fillText(l, 32, 166 + i * 20); });
     ctx.font = f(700, 9); ctx.fillText("recursosmisioneros.org", 32, 382);
   }
   function frenteVertical(ctx) {
@@ -104,7 +107,20 @@
     ctx.fillStyle = "#4a556b"; ctx.font = f(700, 14); ctx.fillText("Jesús es la llave que abre todas las puertas.", 200, 560);
     ctx.fillStyle = "#6b7488"; ctx.font = f(700, 11); ctx.fillText("recursosmisioneros.org", 200, 620);
   }
-  var FRENTES = { dorada: frenteDorada, crema: frenteCrema, amarilla: frenteAmarilla, vertical: frenteVertical };
+  function frentePlata(ctx) {
+    ctx.fillStyle = "#e9e9eb"; ctx.fillRect(0, 0, 400, HR);
+    if (foto && foto.naturalWidth) ctx.drawImage(foto, 0, 0, 400, HR);
+    ctx.textAlign = "left"; ctx.fillStyle = "#1d1d1f"; ctx.font = f(800, 14.5);
+    ctx.fillText("¿SABES CUÁL ES LA", 214, 38); ctx.fillText("LLAVE MAESTRA?", 214, 56);
+    ctx.font = f(500, 13); var a = "Todo lo puedo en ", b = "Cristo", c = " que me", w1 = ctx.measureText(a).width + ctx.measureText(c).width;
+    ctx.font = f(800, 13); w1 += ctx.measureText(b).width; var x = 200 - w1 / 2;
+    ctx.font = f(500, 13); ctx.fillText(a, x, 180); x += ctx.measureText(a).width;
+    ctx.font = f(800, 13); ctx.fillText(b, x, 180); x += ctx.measureText(b).width;
+    ctx.font = f(500, 13); ctx.fillText(c, x, 180);
+    ctx.textAlign = "center"; ctx.fillText("fortalece - Filipenses 4:13", 200, 198);
+    ctx.fillStyle = "#6b6f78"; ctx.font = f(700, 7.5); ctx.fillText("recursosmisioneros.org", 200, 230);
+  }
+  var FRENTES = { dorada: frenteDorada, crema: frenteCrema, amarilla: frenteAmarilla, vertical: frenteVertical, plata: frentePlata };
   // --- back (shared, coloured per design) ---
   function digitos(n) { return (n || "").replace(/\D/g, ""); }
   function destino(d) {
@@ -117,6 +133,26 @@
     var n = q.getModuleCount(), m = s / (n + 2);
     ctx.fillStyle = "#ffffff"; ctx.fillRect(x, y, s, s); ctx.fillStyle = "#0d1830";
     for (var i = 0; i < n; i++) for (var k = 0; k < n; k++) if (q.isDark(i, k)) ctx.fillRect(x + (k + 1) * m, y + (i + 1) * m, m * 1.02, m * 1.02);
+  }
+  function reversoH(ctx, d) {   // landscape back: message left, contact right
+    var R = diseno(d).rev, H = HR;
+    ctx.fillStyle = R.bg; ctx.fillRect(0, 0, 400, H);
+    ctx.textAlign = "left"; ctx.fillStyle = R.acc; ctx.font = f(800, 20); ctx.fillText("Jesús es la llave", 24, 44);
+    ctx.fillStyle = R.txt; ctx.font = f(700, 10.5); var yy = 50;
+    lineas(ctx, "Abre la puerta de la esperanza, del perdón y de una vida nueva.", 200).forEach(function (l) { yy += 14; ctx.fillText(l, 24, yy); });
+    yy += 12; ctx.fillStyle = R.acc; ctx.fillRect(24, yy, 40, 2); yy += 4;
+    ctx.fillStyle = R.txt; ctx.font = f(500, 14, true);
+    lineas(ctx, VERSO, 180).forEach(function (l) { yy += 19; ctx.fillText(l, 24, yy); });
+    yy += 17; ctx.fillStyle = R.acc; ctx.font = f(800, 9); ctx.fillText("FILIPENSES 4:13", 24, yy);
+    ctx.fillStyle = R.url; ctx.font = f(700, 7.5); ctx.fillText("www.RecursosMisioneros.org", 24, H - 18);
+    var nom = (d.nombre || "").trim(), tel = (d.tel || "").trim();
+    ctx.textAlign = "center";
+    if (digitos(tel).length >= 7) {
+      var q = 96; qr(ctx, 300 - q / 2, 32, q, destino(d));
+      var ty = 32 + q + 16; ctx.fillStyle = R.lbl; ctx.font = f(500, 8); ctx.fillText("Escanea el código para contactarnos", 300, ty);
+      ctx.fillStyle = R.txt; ctx.font = f(800, 12); if (nom) { ty += 17; ctx.fillText(nom, 300, ty); } ty += 16; ctx.fillText(tel, 300, ty);
+    } else if (nom || tel) { ctx.fillStyle = R.txt; ctx.font = f(800, 12); ctx.fillText([nom, tel].filter(Boolean).join(" · "), 300, H / 2); }
+    ctx.fillStyle = "rgba(0,0,0,.12)"; ctx.fillRect(226, 30, 1, H - 60);
   }
   function reversoV(ctx, d, H) {
     var R = diseno(d).rev, v = H > 400, sc = v ? 1.18 : 1, yy = v ? 70 : 52, p = 34, w = 400 - 2 * p;
@@ -150,24 +186,24 @@
   }
   // --- public drawing API: w = card width in the target units ---
   function dibuja(ctx, x, y, w, d, lado) {
-    var H = esVertical(d) ? VR : 400, k = w / 400;
+    var H = alto(d), k = w / 400;
     ctx.save(); ctx.translate(x, y); ctx.scale(k, k);
     ctx.beginPath(); ctx.rect(0, 0, 400, H); ctx.clip();
-    if (lado === "reverso") reversoV(ctx, d, H); else FRENTES[d.color in FRENTES ? d.color : "dorada"](ctx);
+    if (lado === "reverso") { if (diseno(d).horizontal) reversoH(ctx, d); else reversoV(ctx, d, H); } else FRENTES[d.color in FRENTES ? d.color : "dorada"](ctx);
     ctx.restore();
     var bd = lado === "reverso" ? diseno(d).rev.borde : (d.color === "vertical" || d.color === "crema" ? "#c9cfdb" : null);
     if (bd) { ctx.save(); ctx.translate(x, y); ctx.scale(k, k); marco(ctx, 0, 0, 400, H, bd); ctx.restore(); }
   }
   function frente(ctx, x, y, w, d) { dibuja(ctx, x, y, w, d, "frente"); }
   function reverso(ctx, x, y, w, d) { dibuja(ctx, x, y, w, d, "reverso"); }
-  // letter sheet: 3 rows, each a front and its back side by side; cut around the row and fold on the middle line
+  // letter sheet: 3 rows (4 for landscape cards), each a front and its back side by side; cut around the row and fold on the middle line
   function hoja(canvas, d, k) {
     canvas.width = Math.round(PW * k); canvas.height = Math.round(PH * k);
     var ctx = canvas.getContext("2d"); ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.save(); ctx.scale(k, k);
-    var v = esVertical(d), W = v ? VW : S, H = v ? VH : S, g = v ? 6 : 9;
-    var x0 = (PW - 2 * W) / 2, y0 = (PH - 3 * H - 2 * g) / 2;
-    for (var i = 0; i < 3; i++) {
+    var v = esVertical(d), hz = !!diseno(d).horizontal, W = v ? VW : hz ? HW : S, H = v ? VH : hz ? HW * HR / 400 : S, g = v ? 6 : 9, n = hz ? 4 : 3;
+    var x0 = (PW - 2 * W) / 2, y0 = (PH - n * H - (n - 1) * g) / 2;
+    for (var i = 0; i < n; i++) {
       var y = y0 + i * (H + g);
       frente(ctx, x0, y, W, d); reverso(ctx, x0 + W, y, W, d);
       ctx.strokeStyle = "#9aa3b5"; ctx.lineWidth = 0.25; ctx.setLineDash([1.2, 1.2]);
@@ -179,7 +215,7 @@
   }
   // px = image height; vertical cards keep their 52:84 shape
   function imagen(canvas, d, lado, px) {
-    var v = esVertical(d), w = v ? Math.round(px * 400 / VR) : px;
+    var w = Math.round(px * 400 / alto(d)); if (w > px) { w = px; px = Math.round(px * alto(d) / 400); }
     canvas.width = w; canvas.height = px; var ctx = canvas.getContext("2d");
     ctx.clearRect(0, 0, w, px);
     dibuja(ctx, 0, 0, w, d, lado);
