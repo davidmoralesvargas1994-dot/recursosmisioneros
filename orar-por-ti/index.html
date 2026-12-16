@@ -98,6 +98,7 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
 .vista .qv-prev{width:100%;max-width:560px}
 .vista .qv-prev canvas{width:100%!important;max-width:none!important;height:auto!important}
 .vista #c1{width:100%!important;max-width:460px!important;height:auto!important;border-radius:6px!important}
+#cf,#cr{border-radius:0!important}
 </style>
 </head>
 <body>
@@ -112,7 +113,7 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
 <div class="cab">
 <p class="k">Rompehielos visuales e interactivos</p>
 <h1>¿Puedo orar por ti?</h1>
-<p class="d">Una tarjeta con espacio para escribir una petición de oración. Ofrece unos minutos para orar por las necesidades de las personas y deja tu contacto para seguir acompañándolas. Tarjeta cuadrada para imprimir.</p>
+<p class="d">Una tarjeta con espacio para escribir una petición de oración. Son dos tarjetas cuadradas: en la <b>tarjeta de oración</b> anotas la petición y los datos de la persona, y te la quedas tú para seguir orando. La <b>tarjeta «Estoy orando por ti»</b> se la entregas a la persona como recordatorio, con tu contacto.</p>
 </div>
 <div class="zona">
 <form class="panel" id="f" onsubmit="return false">
@@ -122,14 +123,14 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
 <button type="button" data-c="azul" aria-pressed="false"><svg viewBox="0 0 400 400" aria-hidden="true"><rect width="400" height="400" fill="#eef3fc"/><rect width="400" height="18" fill="#F5C518"/><rect x="60" y="70" width="280" height="34" rx="6" fill="#0d1830"/><path d="M60 170H340M60 220H340M60 270H340M60 320H340" stroke="#a9b8d6" stroke-width="10"/></svg>Azul claro</button>
 <button type="button" data-c="dorado" aria-pressed="false"><svg viewBox="0 0 400 400" aria-hidden="true"><rect width="400" height="400" fill="#fbf5e2"/><rect width="400" height="18" fill="#F5C518"/><rect x="60" y="70" width="280" height="34" rx="6" fill="#0d1830"/><path d="M60 170H340M60 220H340M60 270H340M60 320H340" stroke="#d2c08f" stroke-width="10"/></svg>Crema</button>
 </div>
-<label style="margin-top:-4px">Color del reverso</label>
-<div class="qv-temas qv-rev" role="group" aria-label="Color del reverso">
+<label style="margin-top:-4px">Color de la tarjeta de recordatorio</label>
+<div class="qv-temas qv-rev" role="group" aria-label="Color de la tarjeta de recordatorio">
 <button type="button" data-r="azul" aria-pressed="true"><i style="display:block;width:54px;height:40px;border-radius:8px;background:#0d1830;border:1px solid rgba(255,255,255,.3)"></i>Azul oscuro</button>
 <button type="button" data-r="blanco" aria-pressed="false"><i style="display:block;width:54px;height:40px;border-radius:8px;background:#ffffff"></i>Blanco</button>
 <button type="button" data-r="crema" aria-pressed="false"><i style="display:block;width:54px;height:40px;border-radius:8px;background:#fbf5e2"></i>Crema</button>
 </div>
-<div class="paso"><span>2</span>Tus datos para el reverso</div>
-<p class="ayuda" style="margin:-6px 0 0">Son opcionales. Si escribes tu WhatsApp, el reverso lleva un código QR que abre un chat contigo.</p>
+<div class="paso"><span>2</span>Tus datos para la tarjeta de recordatorio</div>
+<p class="ayuda" style="margin:-6px 0 0">Son opcionales. Si escribes tu WhatsApp, la tarjeta de recordatorio lleva un código QR que abre un chat contigo.</p>
 <label>Tu nombre <span style="font-weight:400">(opcional)</span>
 <input id="nombre" maxlength="26" placeholder="Tu nombre aquí" autocomplete="name">
 </label>
@@ -144,18 +145,19 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
 <button type="button" class="b-pdf" id="bpdf">PDF para imprimir</button>
 <button type="button" class="b-img" id="bimg">Imagen para el celular</button>
 </div>
-<p class="nota">PDF tamaño carta con 3 tarjetas de 8,2 × 8,2 cm. Recorta cada fila, dóblala por la mitad (frente y reverso) y pégala. El frente tiene líneas para escribir la petición.</p>
+<p class="nota">PDF tamaño carta con 3 tarjetas de 8,2 × 8,2 cm. Esquinas rectas para recortar fácil: corta por las marcas de cada tarjeta. La de la izquierda (tarjeta de oración) te la quedas tú; la de la derecha («Estoy orando por ti») se la entregas a la persona.</p>
 <p class="nota" id="dest" style="font-weight:600;word-break:break-word"></p>
 </form>
 <div class="vista" aria-live="polite">
-<div class="qv-prev"><canvas id="cf" role="img" aria-label="Frente de la tarjeta"></canvas><canvas id="cr" role="img" aria-label="Reverso de la tarjeta"></canvas></div>
+<div class="qv-prev"><canvas id="cf" role="img" aria-label="Tarjeta de oración (te la quedas tú)"></canvas><canvas id="cr" role="img" aria-label="Tarjeta Estoy orando por ti (para la persona)"></canvas></div>
+<p class="dos" style="margin:4px 0 6px;max-width:560px;font-size:15px;line-height:1.5;color:#3c4760"><b>Izquierda:</b> tarjeta de oración, te la quedas tú con la petición y los datos. <b>Derecha:</b> «Estoy orando por ti», se la entregas a la persona.</p>
 <canvas id="c1" role="img" aria-label="Vista previa de la hoja para imprimir"></canvas>
 </div>
 </div>
 
 <section class="como" aria-labelledby="como-t">
 <h2 id="como-t">Cómo usarla</h2>
-<div class="pasos3"><div><b>1</b><span>Ofrece orar por la persona</span></div><div><b>2</b><span>Escribe su petición y oren juntos</span></div><div><b>3</b><span>Déjale la tarjeta con tu contacto</span></div></div>
+<div class="pasos3"><div><b>1</b><span>Ofrece orar por la persona</span></div><div><b>2</b><span>Anota su petición en tu tarjeta de oración y oren juntos</span></div><div><b>3</b><span>Entrégale la tarjeta «Estoy orando por ti»</span></div></div>
 </section>
 
 <section class="guia" aria-labelledby="guia-t">
@@ -165,7 +167,7 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
 <p class="di">— Hola, estamos dedicando unos minutos a orar por las necesidades de las personas. ¿Hay algo por lo que te gustaría que oráramos?</p>
 </div></div>
 <div class="g"><span class="n">2</span><div><h3>Escucha</h3>
-<p>Escucha con atención y sin juzgar. Si la persona quiere, anota su petición en la tarjeta (el nombre es opcional).</p>
+<p>Escucha con atención y sin juzgar. Si la persona quiere, anota su petición y su nombre en la <b>tarjeta de oración</b> (la de la izquierda). Esa tarjeta te la quedas tú para seguir orando por ella durante la semana.</p>
 </div></div>
 <div class="g ve"><span class="n">3</span><div><h3>Versículo bíblico: Filipenses 4:6</h3>
 <blockquote>«Por nada estéis afanosos; sino sean notorias vuestras peticiones delante de Dios en toda oración y ruego, con hacimiento de gracias».</blockquote>
@@ -182,7 +184,8 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
 <p class="di">— ¿Te gustaría que siguiéramos orando por ti esta semana?</p>
 </div></div>
 <div class="g"><span class="n">7</span><div><h3>Invitación</h3>
-<p class="di">— Quédate con esta tarjeta. En el reverso está mi número: escríbeme para contarme cómo sigue tu petición.</p>
+<p>Entrégale la <b>tarjeta «Estoy orando por ti»</b> (la de la derecha). Es su recordatorio de que alguien está orando por ella, y lleva tu contacto.</p>
+<p class="di">— Quédate con esta tarjeta: es para recordarte que estoy orando por ti. Aquí está mi número; escríbeme para contarme cómo sigue tu petición.</p>
 <p class="fin">¡Será un gusto ayudarte a conocer más de Jesús!</p>
 </div></div>
 </section>
@@ -241,7 +244,7 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
 <script>document.querySelectorAll(".pfb .foto").forEach(function(f){f.addEventListener("click",function(){f.classList.toggle("flota")})});</script>
 </footer>
 <script src="qrcode.js"></script>
-<script src="orar.js?v=11"></script>
+<script src="orar.js?v=12"></script>
 <script src="jspdf.umd.min.js"></script>
 <script>
 (function () {

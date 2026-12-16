@@ -35,7 +35,7 @@
   }
   function frente(ctx, x, y, s, d) {
     var t = tema(d), u = s / 100;
-    ctx.save(); redondo(ctx, x, y, s, s, s * 0.085); ctx.clip();
+    ctx.save(); redondo(ctx, x, y, s, s, 0); ctx.clip();
     ctx.fillStyle = t.cara; ctx.fillRect(x, y, s, s);
     ctx.fillStyle = t.acento; ctx.fillRect(x, y, s, 2.4 * u);
     ctx.textAlign = "center"; ctx.fillStyle = t.copa;
@@ -48,7 +48,7 @@
     ctx.fillText("¿POR QUÉ TE GUSTARÍA QUE OREMOS?", x + 9 * u, y + 50 * u);
     for (var i = 0; i < LINEAS; i++) { var ly = y + (58 + i * 8.4) * u; ctx.beginPath(); ctx.moveTo(x + 9 * u, ly); ctx.lineTo(x + s - 9 * u, ly); ctx.stroke(); }
     ctx.restore();
-    ctx.save(); redondo(ctx, x, y, s, s, s * 0.085); ctx.strokeStyle = "#c9cfdb"; ctx.lineWidth = s * 0.004; ctx.stroke(); ctx.restore();
+    ctx.save(); redondo(ctx, x, y, s, s, 0); ctx.strokeStyle = "#c9cfdb"; ctx.lineWidth = s * 0.004; ctx.stroke(); ctx.restore();
   }
   function lineas(ctx, txt, max) {
     var out = [], l = "";
@@ -69,10 +69,10 @@
   }
   function reverso(ctx, x, y, s, d) {
     var t = tema(d), R = REV[d.rev] || REV.azul, u = s / 100, p = 9 * u, w = s - 2 * p;
-    ctx.save(); redondo(ctx, x, y, s, s, s * 0.085); ctx.fillStyle = R.bg || t.fondo; ctx.fill(); if (R.borde) { ctx.strokeStyle = "#c9cfdb"; ctx.lineWidth = s * 0.004; ctx.stroke(); } ctx.clip();
+    ctx.save(); redondo(ctx, x, y, s, s, 0); ctx.fillStyle = R.bg || t.fondo; ctx.fill(); if (R.borde) { ctx.strokeStyle = "#c9cfdb"; ctx.lineWidth = s * 0.004; ctx.stroke(); } ctx.clip();
     ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
     var cx = x + s / 2, yy = y + p + 6.4 * u;
-    ctx.fillStyle = (R.acc || t.acento); ctx.font = "800 " + 7.0 * u + "px 'QV Sans', sans-serif"; ctx.fillText("Oramos por ti", cx, yy);
+    ctx.fillStyle = (R.acc || t.acento); var ft = 7.0; ctx.font = "800 " + ft * u + "px 'QV Sans', sans-serif"; while (ctx.measureText("Estoy orando por ti").width > w && ft > 4) { ft -= 0.2; ctx.font = "800 " + ft * u + "px 'QV Sans', sans-serif"; } ctx.fillText("Estoy orando por ti", cx, yy);
     ctx.fillStyle = R.txt; ctx.font = "600 " + 3.9 * u + "px 'QV Sans', sans-serif"; yy += 1.2 * u;
     lineas(ctx, "Dios escucha cada oración. Entrégale tus cargas y deja que Él cuide de ti.", w).forEach(function (l) { yy += 5 * u; ctx.fillText(l, cx, yy); });
     yy += 3.4 * u; ctx.fillStyle = (R.acc || t.acento); ctx.fillRect(cx - 7 * u, yy, 14 * u, 0.7 * u);
@@ -99,20 +99,29 @@
     ctx.textAlign = "center"; ctx.fillStyle = R.url; ctx.font = "600 " + 2.7 * u + "px 'QV Sans', sans-serif"; if (!conQR) ctx.fillText("www.RecursosMisioneros.org", cx, y + s - 3 * u);
     ctx.restore();
   }
-  // letter sheet: 3 rows, each a front and its back side by side; cut around the row and fold on the dashed line
+  // letter sheet: 3 rows of two separate square cards (prayer card for you, reminder card for the person); cut on the marks
   function hoja(canvas, d, k) {
     canvas.width = Math.round(PW * k); canvas.height = Math.round(PH * k);
     var ctx = canvas.getContext("2d"); ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.save(); ctx.scale(k, k);
-    var g = 9, x0 = (PW - 2 * S) / 2, y0 = (PH - 3 * S - 2 * g) / 2;
+    var g = 9, gx = 10, x0 = (PW - 2 * S - gx) / 2, y0 = (PH - 3 * S - 2 * g) / 2;
+    function marcas(x, y) {
+      ctx.strokeStyle = "#9aa3b5"; ctx.lineWidth = 0.25; ctx.beginPath();
+      [[x, y], [x + S, y], [x, y + S], [x + S, y + S]].forEach(function (c) {
+        var sx = c[0] === x ? -1 : 1, sy = c[1] === y ? -1 : 1;
+        ctx.moveTo(c[0] + sx * 1, c[1]); ctx.lineTo(c[0] + sx * 3.5, c[1]);
+        ctx.moveTo(c[0], c[1] + sy * 1); ctx.lineTo(c[0], c[1] + sy * 3.5);
+      });
+      ctx.stroke();
+    }
     for (var i = 0; i < 3; i++) {
       var y = y0 + i * (S + g);
-      frente(ctx, x0, y, S, d); reverso(ctx, x0 + S, y, S, d);
-      ctx.strokeStyle = "#9aa3b5"; ctx.lineWidth = 0.25; ctx.setLineDash([1.2, 1.2]);
-      ctx.beginPath(); ctx.moveTo(x0 + S, y - 3); ctx.lineTo(x0 + S, y - 0.8); ctx.moveTo(x0 + S, y + S + 0.8); ctx.lineTo(x0 + S, y + S + 3); ctx.stroke();
-      ctx.setLineDash([]);
+      frente(ctx, x0, y, S, d); reverso(ctx, x0 + S + gx, y, S, d);
+      marcas(x0, y); marcas(x0 + S + gx, y);
     }
-    ctx.fillStyle = "#6b7488"; ctx.textAlign = "center"; ctx.font = "600 3px 'QV Sans', sans-serif"; ctx.fillText("recursosmisioneros.org · Material misionero gratuito", PW / 2, PH - 4);
+    ctx.fillStyle = "#6b7488"; ctx.textAlign = "center"; ctx.font = "600 3px 'QV Sans', sans-serif";
+    ctx.fillText("Izquierda: tarjeta de oración (te la quedas tú) · Derecha: recordatorio para la persona", PW / 2, y0 - 4);
+    ctx.fillText("recursosmisioneros.org · Material misionero gratuito", PW / 2, PH - 4);
     ctx.restore();
   }
   function imagen(canvas, d, lado, px) {
