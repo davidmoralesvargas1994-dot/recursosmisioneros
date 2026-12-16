@@ -461,7 +461,7 @@ setInterval(function(){if(on&&!document.hidden){girar(A[0]);setTimeout(function(
 <div class="tr" id="rhc-tr" aria-live="polite">
 <button type="button" class="sd izq" id="rhc-izq" aria-label="Rompehielo anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
 <button type="button" class="sd der" id="rhc-der" aria-label="Rompehielo siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-<section id="jesus-card" class="rmjc" aria-labelledby="rmjc-t">
+<section id="jesus-card" data-t="4000" class="rmjc" aria-labelledby="rmjc-t">
 <style>
 .rmjc{background:#f7f5f0;color:#0d1830;font-family:Outfit,system-ui,sans-serif;padding:96px 28px;overflow:hidden}
 .rmjc .w{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
@@ -514,7 +514,7 @@ setInterval(function(){if(on&&!document.hidden){girar(A[0]);setTimeout(function(
 </div>
 </div>
 </section>
-<section id="ilusion-optica" data-t="8000" class="rmio" aria-labelledby="rmio-t">
+<section id="ilusion-optica" data-t="5000" class="rmio" aria-labelledby="rmio-t">
 <style>
 .rmio{background:radial-gradient(circle at 30% 45%,#1d3263 0%,#0d1830 55%,#08101f 100%);color:#fff;font-family:Outfit,system-ui,sans-serif;padding:96px 28px}
 .rmio .w{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
@@ -573,7 +573,7 @@ arrancar();
 m.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();poner(!m.classList.contains("on"))}});})();
 </script>
 </section>
-<section id="laberinto" data-t="6500" class="rmjc rmrb inv" style="background:#f7f5f0" aria-labelledby="laberinto-t">
+<section id="laberinto" data-t="6000" class="rmjc rmrb inv" style="background:#f7f5f0" aria-labelledby="laberinto-t">
 <style>#laberinto .cq svg .so,#laberinto .cq svg .lp{transition:none}</style>
 <div class="w">
 <div class="ilu">
