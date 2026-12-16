@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recarga tu vida · Recursos Misioneros</title>
+<meta name="description" content="Tarjeta cuadrada «Recarga tu vida»: una batería descargada y una llena para hablar de las nuevas fuerzas que Dios da. Personalízala y descárgala gratis.">
+<meta property="og:title" content="Recarga tu vida">
+<meta property="og:description" content="Lo que ves no siempre es la verdad. Un rompehielo para evangelizar.">
+<meta property="og:url" content="https://recursosmisioneros.org/recarga-tu-vida/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://recursosmisioneros.org/recarga-tu-vida/portada.png">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Instrument+Serif&family=Covered+By+Your+Grace&family=Montserrat:wght@700;800&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f5f0;color:#0d1830;font-family:Outfit,system-ui,sans-serif}
+.topbar{background:#0d1830;padding:20px 24px}
+.top{max-width:1160px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.top a{text-decoration:none;display:inline-flex;align-items:center;min-height:42px;padding:0 20px;border-radius:999px;background:#f4f2ec;color:#0d1830;font-size:15px;font-weight:700}
+.top a.rm-brand{background:none;padding:0;gap:12px;color:#fff;font-size:22px}
+.top a.rm-brand img{width:46px;height:auto}
+@media (max-width:760px){.top a.rm-brand{order:-1;width:100%;justify-content:center}}
+main{max-width:1160px;margin:0 auto;padding:56px 20px 80px}
+.cab{text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+.cab .k{margin:0;font-family:'Covered By Your Grace',cursive;font-size:30px;color:#2b4c9b}
+.cab h1{margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(38px,6vw,60px);line-height:1.02}
+.cab p.d{margin:0;max-width:640px;font-size:18px;line-height:1.55;color:#4a556b;font-weight:300}
+.zona{margin-top:40px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start;justify-content:center}
+.panel{flex:0 1 380px;min-width:0;background:#fff;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:16px;box-shadow:0 16px 40px rgba(13,24,48,.08)}
+.paso{display:flex;gap:10px;align-items:center;font-weight:600;font-size:17px}
+.paso span{width:30px;height:30px;border-radius:50%;background:#0d1830;color:#F5C518;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#4a556b}
+select,textarea{padding:12px 14px;border-radius:12px;border:1px solid #d3d9e6;background:#f8f9fc;color:#0d1830;font:500 16px Outfit,sans-serif}
+textarea{resize:vertical;min-height:84px;line-height:1.4}
+select{height:48px;padding:0 12px}
+select:focus,textarea:focus{outline:2px solid #2b4c9b;outline-offset:1px}
+input{height:48px;padding:0 14px;border-radius:12px;border:1px solid #d3d9e6;background:#f8f9fc;color:#0d1830;font:500 16px Outfit,sans-serif}
+input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
+.ayuda{margin:-8px 0 0;font-size:13px;color:#6b7590}
+.formatos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.formatos button{height:46px;border-radius:12px;font:600 14px Outfit,sans-serif;cursor:pointer;border:2px solid #d3d9e6;background:#fff;color:#0d1830}
+.formatos button[aria-pressed="true"]{border-color:#0d1830;background:#0d1830;color:#fff}
+.colores{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.colores button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px;border-radius:12px;border:2px solid #d3d9e6;background:#fff;cursor:pointer;font:600 13px Outfit,sans-serif;color:#0d1830}
+.colores button i{width:38px;height:24px;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(13,24,48,.18)}
+.colores button[aria-pressed="true"]{border-color:#0d1830;box-shadow:0 0 0 2px #F5C518}
+.acc{display:flex;flex-direction:column;gap:8px}
+.acc button{height:52px;border-radius:999px;border:0;cursor:pointer;font:700 14px Montserrat,Outfit,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.b-pdf{background:#F5C518;color:#0d1830}
+.b-var{background:#fff;border:2px solid #F5C518!important;color:#0d1830}
+.b-img{background:#0d1830;color:#fff}
+.b-wa{background:#1f7a4d;color:#fff;letter-spacing:.02em!important;text-transform:none!important;font-family:Outfit,sans-serif!important;font-size:15px!important}
+.acc button:disabled{opacity:.6;cursor:wait}
+.nota{margin:0;font-size:13px;line-height:1.45;color:#6b7590}
+.vista{flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:22px;align-items:center}
+.vista canvas{width:100%;max-width:520px;height:auto;border-radius:0;box-shadow:0 22px 44px rgba(13,24,48,.22)}
+.vista canvas.estado{max-width:300px;border-radius:30px;border:12px solid #0d1830}
+[hidden]{display:none!important}
+#f.panel{background:linear-gradient(160deg,#1d3263 0%,#0d1830 70%);color:#fff;box-shadow:0 24px 50px -20px rgba(13,24,48,.6)}
+#f .paso{color:#fff}#f .paso span{background:#F5C518;color:#0d1830}
+#f label{color:#c9d1e3}#f .ayuda,#f .nota{color:#aab6cf}
+#f input{background:#fff;border-color:rgba(255,255,255,.25)}#f input:focus{outline-color:#F5C518}
+#f .colores button{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.2);color:#fff}
+#f .colores button[aria-pressed="true"]{border-color:#F5C518;box-shadow:0 0 0 2px #F5C518;background:rgba(245,197,24,.12)}
+.guia{max-width:860px;margin:64px auto 0;background:#fff;border-radius:24px;padding:40px 44px;box-shadow:0 16px 40px rgba(13,24,48,.08)}
+.guia>h2{margin:0 0 26px;text-align:center;font:800 clamp(26px,3vw,36px) Montserrat,Outfit,sans-serif;color:#0d1830}
+.guia .g{display:grid;grid-template-columns:48px 1fr;gap:18px;padding:22px 0;border-top:1px solid #e6e9f0}
+.guia .g:first-of-type{border-top:0}
+.guia .n{width:44px;height:44px;border-radius:50%;background:#0d1830;color:#F5C518;display:grid;place-items:center;font:800 20px Montserrat,Outfit,sans-serif}
+.guia h3{margin:8px 0 10px;font:800 20px Montserrat,Outfit,sans-serif;color:#0d1830}
+.guia p{margin:0 0 10px;font-size:17px;line-height:1.65;color:#3c4760}
+.guia p.di{color:#0d1830;font-weight:500}
+.guia blockquote{margin:0;padding:16px 20px;border-left:4px solid #F5C518;background:#fff8dc;border-radius:0 14px 14px 0;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:23px;line-height:1.4;color:#0d1830}
+.guia .fin{margin-top:6px;font:800 19px Montserrat,Outfit,sans-serif;color:#2b4c9b}
+@media (max-width:760px){.guia{padding:26px 20px;margin-top:40px}.guia .g{grid-template-columns:38px 1fr;gap:12px}.guia .n{width:36px;height:36px;font-size:16px}.guia h3{font-size:18px;margin-top:5px}.guia p{font-size:16px}.guia blockquote{font-size:20px}}
+.como{margin:56px auto 0;max-width:980px;text-align:center}.como h2{margin:0 0 22px;font:800 clamp(26px,3vw,36px) Montserrat,Outfit,sans-serif;color:#0d1830}
+.pasos3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;text-align:left}.pasos3 div{background:linear-gradient(135deg,#1d3263,#0d1830);border:1px solid rgba(245,197,24,.4);border-radius:22px;padding:28px 26px;box-shadow:0 20px 40px -20px rgba(13,24,48,.5)}.pasos3 b{display:block;font:800 46px Montserrat,Outfit,sans-serif;color:#F5C518;line-height:1}.pasos3 span{display:block;margin-top:12px;font-size:20px;line-height:1.35;font-weight:700;color:#fff}
+@media (max-width:760px){.pasos3{grid-template-columns:1fr}.pasos3 div{padding:20px}.pasos3 span{font-size:17px}}
+@media (min-width:901px){.vista canvas{width:auto!important;max-width:none!important}}
+@media (min-width:901px){main{max-width:1240px!important}.vista canvas{max-width:600px!important}}
+.vista canvas{max-width:430px;border-radius:4px!important;background:#fff}
+.vista .et{margin:0;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6b7590}
+.tg{display:flex;align-items:center;gap:12px;padding:0;border:0;background:none;cursor:pointer;font:600 14px Outfit,sans-serif;color:#0d1830;text-align:left}.tg i{flex:none;position:relative;width:44px;height:26px;border-radius:999px;background:#cfd5e2;transition:background .2s}.tg i:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}.tg[aria-pressed="true"] i{background:#1f9d55}.tg[aria-pressed="true"] i:after{transform:translateX(18px)}
+.plus{margin:-6px 0 0;padding:12px 14px;border-radius:12px;background:#e7f7ee;border-left:4px solid #1f9d55;font-size:14px;line-height:1.45;color:#1b4d33}.plus b{display:block;color:#13693a;font-size:15px}
+</style>
+<style>
+.qv-temas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.qv-temas button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 6px;border-radius:14px;border:2px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font:600 13px Outfit,sans-serif;cursor:pointer}
+.qv-temas button[aria-pressed="true"]{border-color:#F5C518;background:rgba(245,197,24,.12)}
+.qv-temas svg{width:54px;height:54px;border-radius:8px}
+.zona .vista canvas{width:100%;height:auto;border-radius:10px;box-shadow:0 18px 40px rgba(13,24,48,.16);background:#fff}
+.qv-prev{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+.qv-prev canvas{width:100%;height:auto;aspect-ratio:1;border-radius:8.5%!important;box-shadow:0 18px 34px rgba(13,24,48,.25)!important}
+#msg{min-height:64px;resize:vertical}
+.guia .gi{max-width:760px;margin:0 auto 26px;text-align:center;font-size:17px;line-height:1.6;color:#3c4760}
+.vista .qv-prev{width:100%;max-width:560px}
+.vista .qv-prev canvas{width:100%!important;max-width:none!important;height:auto!important}
+.vista #c1{width:100%!important;max-width:460px!important;height:auto!important;border-radius:6px!important}
+</style>
+</head>
+<body>
+<header class="topbar">
+<nav class="top" aria-label="Navegación">
+<a href="/">← Recursos Misioneros</a>
+<a class="rm-brand" href="/" aria-label="Recursos Misioneros: ir a la página principal"><img src="/img/logo-rm.webp" alt="" width="46"><span>Recursos Misioneros</span></a>
+<a href="/ilustraciones/">Ilustraciones</a>
+</nav>
+</header>
+<main>
+<div class="cab">
+<p class="k">Rompehielos visuales e interactivos</p>
+<h1>Recarga tu vida</h1>
+<p class="d">Una tarjeta con diseño de batería de teléfono: en un lado una batería descargada y en el otro una batería llena. Pregunta qué hace la persona cuando se queda sin batería, y cuando ella misma se queda sin fuerzas. Tarjeta cuadrada para imprimir o para mostrar en tu celular.</p>
+</div>
+<div class="zona">
+<form class="panel" id="f" onsubmit="return false">
+<div class="paso"><span>1</span>Elige los colores</div>
+<div class="qv-temas" role="group" aria-label="Colores de la tarjeta">
+<button type="button" data-c="clasico" aria-pressed="true"><svg viewBox="0 0 400 400" aria-hidden="true"><rect width="400" height="400" fill="#f2f4f8"/><rect x="125" y="40" width="150" height="290" rx="26" fill="#1c2333"/><rect x="152" y="157" width="86" height="52" rx="9" fill="none" stroke="#fff" stroke-width="10"/><rect x="162" y="167" width="14" height="32" fill="#e0452b"/></svg>Clásico</button>
+<button type="button" data-c="azul" aria-pressed="false"><svg viewBox="0 0 400 400" aria-hidden="true"><rect width="400" height="400" fill="#0d1830"/><rect x="125" y="40" width="150" height="290" rx="26" fill="#1c2333"/><rect x="152" y="157" width="86" height="52" rx="9" fill="none" stroke="#fff" stroke-width="10"/><rect x="162" y="167" width="14" height="32" fill="#e0452b"/></svg>Azul marino</button>
+<button type="button" data-c="dorado" aria-pressed="false"><svg viewBox="0 0 400 400" aria-hidden="true"><rect width="400" height="400" fill="#fbf5e2"/><rect x="125" y="40" width="150" height="290" rx="26" fill="#1c2333"/><rect x="152" y="157" width="86" height="52" rx="9" fill="none" stroke="#fff" stroke-width="10"/><rect x="162" y="167" width="14" height="32" fill="#e0452b"/></svg>Crema</button>
+</div>
+<div class="paso"><span>2</span>Tus datos para el reverso</div>
+<p class="ayuda" style="margin:-6px 0 0">Son opcionales. Si escribes tu WhatsApp, el reverso lleva un código QR que abre un chat contigo.</p>
+<label>Tu nombre <span style="font-weight:400">(opcional)</span>
+<input id="nombre" maxlength="26" placeholder="Tu nombre aquí" autocomplete="name">
+</label>
+<label>Tu WhatsApp o teléfono <span style="font-weight:400">(opcional)</span>
+<input id="tel" maxlength="22" placeholder="+57 320 000 0000" inputmode="tel" autocomplete="tel">
+</label>
+<label>Mensaje que llegará a tu WhatsApp
+<textarea id="msg" maxlength="120" rows="2"></textarea>
+</label>
+<div class="paso"><span>3</span>Descarga</div>
+<div class="acc">
+<button type="button" class="b-pdf" id="bpdf">PDF para imprimir</button>
+<button type="button" class="b-img" id="bimg">Imagen para el celular</button>
+</div>
+<p class="nota">PDF tamaño carta con 3 tarjetas de 8,2 × 8,2 cm. Recorta cada fila, dóblala por la mitad (frente y reverso) y pégala. La imagen sirve para mostrar la ilusión en tu celular o enviarla por WhatsApp.</p>
+<p class="nota" id="dest" style="font-weight:600;word-break:break-word"></p>
+</form>
+<div class="vista" aria-live="polite">
+<div class="qv-prev"><canvas id="cf" role="img" aria-label="Frente de la tarjeta"></canvas><canvas id="cr" role="img" aria-label="Reverso de la tarjeta"></canvas></div>
+<canvas id="c1" role="img" aria-label="Vista previa de la hoja para imprimir"></canvas>
+</div>
+</div>
+
+<section class="como" aria-labelledby="como-t">
+<h2 id="como-t">Cómo usarla</h2>
+<div class="pasos3"><div><b>1</b><span>Muestra la batería descargada</span></div><div><b>2</b><span>Pregunta qué hace cuando se queda sin fuerzas</span></div><div><b>3</b><span>Voltea la tarjeta: Dios recarga tu vida</span></div></div>
+</section>
+
+<section class="guia" aria-labelledby="guia-t">
+<h2 id="guia-t">Guía para la conversación</h2>
+<p class="gi">Todos nos cansamos y a veces nos quedamos sin fuerzas. Así como el teléfono necesita conectarse, nosotros necesitamos conectarnos con Dios.</p>
+<div class="g"><span class="n">1</span><div><h3>Rompehielo</h3>
+<p class="di">— ¿Qué haces cuando tu teléfono se queda sin batería?</p>
+<p>Espera su respuesta: casi todos dicen «lo pongo a cargar».</p>
+</div></div>
+<div class="g"><span class="n">2</span><div><h3>La pregunta clave</h3>
+<p class="di">— ¿Y qué haces cuando tú te quedas sin fuerzas?</p>
+</div></div>
+<div class="g"><span class="n">3</span><div><h3>Conexión con la vida</h3>
+<p class="di">— El cansancio, las preocupaciones y los problemas nos descargan. A veces sentimos que ya no podemos más.</p>
+</div></div>
+<div class="g ve"><span class="n">4</span><div><h3>Versículo bíblico: Isaías 40:31</h3>
+<p>Voltea la tarjeta para mostrar la batería llena.</p>
+<blockquote>«Mas los que esperan a Jehová tendrán nuevas fuerzas; levantarán las alas como águilas, correrán, y no se cansarán, caminarán, y no se fatigarán».</blockquote>
+</div></div>
+<div class="g"><span class="n">5</span><div><h3>Pregunta</h3>
+<p class="di">— ¿En qué área de tu vida sientes que necesitas nuevas fuerzas?</p>
+<p>Escucha con atención.</p>
+</div></div>
+<div class="g"><span class="n">6</span><div><h3>Jesús</h3>
+<p class="di">— Jesús dijo: «Venid a mí todos los que estáis trabajados y cargados, que yo os haré descansar». Conectarte a Él es la mejor recarga.</p>
+</div></div>
+<div class="g"><span class="n">7</span><div><h3>Invitación</h3>
+<p class="di">— Me encantaría orar por ti y compartirte más. En el reverso está mi número: escríbeme cuando quieras.</p>
+<p class="fin">¡Será un gusto ayudarte a conocer más de Jesús!</p>
+</div></div>
+</section>
+</main>
+<footer class="pfb" aria-label="Mensaje del pastor y créditos">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Montserrat:wght@800&family=Instrument+Serif:ital@0;1&family=Covered+By+Your+Grace&display=swap">
+<style>
+.pfb{position:relative;background:linear-gradient(180deg,#ffffff 0%,#eef2fb 100%);color:#0d1830;font-family:Outfit,system-ui,sans-serif;overflow:hidden}
+.pfb .band{position:relative;background:#0d1830;color:#fff;text-align:center;padding:54px 24px 60px;overflow:hidden}
+.pfb .band:after{content:"";position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);width:120px;height:4px;background:#F5C518;border-radius:4px 4px 0 0}
+.pfb .band .mk{position:absolute;left:50%;top:-40px;transform:translateX(-50%);font-family:'Instrument Serif',Georgia,serif;font-size:260px;line-height:1;color:rgba(245,197,24,.10)}
+.pfb .band q{position:relative;display:block;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:42px;line-height:1.2;color:#fff;quotes:none}
+.pfb .band q span{color:#F5C518}
+.pfb .band small{position:relative;display:block;margin-top:12px;font-size:13px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#a9b4c8}
+.pfb .w{max-width:1100px;margin:0 auto;padding:76px 28px 0;display:grid;grid-template-columns:400px 1fr;gap:64px;align-items:center}
+.pfb .foto{position:relative;justify-self:center}
+.pfb .foto:before{content:"";position:absolute;inset:22px -22px -22px 22px;border:2px solid #F5C518;border-radius:28px}
+.pfb .foto:after{content:"";position:absolute;inset:-18px auto auto -18px;width:110px;height:110px;background-image:radial-gradient(#2b4c9b 2px,transparent 2.5px);background-size:16px 16px;opacity:.35}
+.pfb .foto img{position:relative;z-index:1;display:block;width:320px;height:380px;object-fit:cover;object-position:50% 18%;border-radius:28px;box-shadow:0 34px 60px -18px rgba(13,24,48,.45)}
+.pfb .foto .tag{position:absolute;z-index:2;left:-14px;bottom:28px;background:#F5C518;color:#0d1830;padding:12px 18px;border-radius:14px;box-shadow:0 14px 28px rgba(13,24,48,.22);font-weight:800;font-size:15px;line-height:1.2}
+.pfb h3{margin:0;text-align:left;font-family:Montserrat,Outfit,sans-serif;font-weight:800;font-size:46px;line-height:1.05;letter-spacing:-.01em;color:#0d1830}
+.pfb h3 span{background:linear-gradient(transparent 62%,rgba(245,197,24,.55) 62%)}
+.pfb p.sal{margin:24px 0 8px;font-weight:700;font-size:17px}
+.pfb p{font-weight:400;letter-spacing:0;text-transform:none;margin:0 0 12px;font-size:16.5px;line-height:1.7;color:#3c4760}
+.pfb .dest{margin:22px 0;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:24px;line-height:1.3;color:#0d1830}
+.pfb .fir{margin:26px 0 0;padding-top:20px;border-top:2px solid #F5C518;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.pfb .fir span{font-size:15px;color:#6b7489}
+.pfb .fir i{display:block;font-family:'Covered By Your Grace',cursive;font-style:normal;font-size:36px;line-height:1;color:#0d1830}
+.pfb .fir a{font-size:12px;font-weight:800;letter-spacing:.14em;text-decoration:none;color:#0d1830;background:#F5C518;border:2px solid #F5C518;border-radius:999px;padding:11px 20px;box-shadow:0 10px 22px -10px rgba(245,197,24,.8)}
+.pfb .fir a:hover{background:#e6b60f;border-color:#e6b60f;color:#0d1830}
+.pfb .pfb-cr{font-weight:400;max-width:1100px;margin:72px auto 0;padding:24px 28px 32px;border-top:1px solid #d6ddec;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;font-size:12.5px;line-height:1.6;color:#5a6478}
+.pfb .pfb-cr .l{text-align:left}.pfb .pfb-cr .r{text-align:right}
+.pfb .pfb-cr b{color:#0d1830}
+.pfb .foto img,.pfb .foto .tag{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s;cursor:pointer}
+.pfb .foto:hover img,.pfb .foto.flota img{transform:translateY(-10px);box-shadow:0 46px 70px -20px rgba(13,24,48,.5)}
+.pfb .foto:hover .tag,.pfb .foto.flota .tag{transform:translateY(-10px)}
+.pfb .foto.flota img,.pfb .foto.flota .tag{animation:pfb-flota 3.2s ease-in-out infinite}
+@keyframes pfb-flota{0%,100%{transform:translateY(-8px)}50%{transform:translateY(-14px)}}
+@media (prefers-reduced-motion:reduce){.pfb .foto img,.pfb .foto .tag{transition:none}.pfb .foto.flota img,.pfb .foto.flota .tag{animation:none}}
+@media (max-width:900px){.pfb .band{padding:42px 18px 46px}.pfb .band q{font-size:28px}.pfb .band .mk{font-size:180px}.pfb .w{grid-template-columns:1fr;gap:44px;padding-top:56px}.pfb .foto img{width:250px;height:300px}.pfb h3{font-size:34px}.pfb .dest{font-size:20px}.pfb .pfb-cr{margin-top:52px;flex-direction:column;align-items:flex-start}.pfb .pfb-cr .r{text-align:left}.pfb .fir{justify-content:flex-start;text-align:left}}
+</style>
+<div class="band"><div class="mk" aria-hidden="true">“</div><q>«Fuérzalos a entrar, <span>para que se llene mi casa.</span>»</q><small>Lucas 14:23 · RVR 1909</small></div>
+<div class="w">
+<div class="foto"><img src="/img/david-morales.webp" alt="Pr. David Morales V." width="320" height="380" loading="lazy"><div class="tag">Pr. David Morales V.</div></div>
+<div class="pfb-tx">
+<h3>¡Juntos, cumplamos <span>la misión!</span></h3>
+<p class="sal">Queridos amigos:</p>
+<p>Mi mayor deseo es que esta plataforma misionera sea una bendición para sus vidas y que encuentren aquí la inspiración, la motivación y las herramientas necesarias para compartir la Palabra de Dios con quienes les rodean.</p>
+<p>Los animo a aceptar el hermoso desafío de ser misioneros, poniendo sus dones y talentos al servicio del Señor. Permitan que Dios los utilice como instrumentos de esperanza para alcanzar corazones y llevar almas a Cristo.</p>
+<p class="dest">Recordemos que cada persona alcanzada para Jesús tiene un valor eterno.</p>
+<p>¡Que Dios los bendiga y fortalezca en el cumplimiento de esta gran misión!</p>
+<div class="fir"><div><span>Con aprecio cristiano,</span><i>David Morales V.</i></div><a href="https://wa.me/573204202079?text=Hola%20Pr.%20David%2C%20he%20visto%20tu%20p%C3%A1gina%20recursosmisioneros.org%20y%20me%20gustar%C3%ADa%20conversar%20contigo." target="_blank" rel="noopener">ESCRÍBENOS<span style="position:absolute;left:-9999px"> por WhatsApp (se abre en otra pestaña)</span></a></div>
+</div>
+</div>
+<div class="pfb-cr"><div class="l">Una iniciativa de <b>Recursos Misioneros</b> | recursosmisioneros.org<br>Equipando a quienes han sido llamados a compartir el Evangelio.</div><div class="r">Diseño, elaboración y desarrollo web: <b>Pr. David Morales</b> <i style="font-weight:400">(Pasante de Ingeniería de Sistemas)</i><br>© 2026 Recursos Misioneros. Todos los derechos reservados.</div></div>
+<script>document.querySelectorAll(".pfb .foto").forEach(function(f){f.addEventListener("click",function(){f.classList.toggle("flota")})});</script>
+</footer>
+<script src="qrcode.js"></script>
+<script src="recarga.js?v=1"></script>
+<script src="jspdf.umd.min.js"></script>
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  var color = "clasico";
+  $("msg").value = RecargaVida.MSG;
+  function datos() { return { nombre: $("nombre").value.trim(), tel: $("tel").value.trim(), msg: $("msg").value, color: color }; }
+  function dibujar() {
+    RecargaVida.cargar().then(function () {
+      var d = datos();
+      RecargaVida.imagen($("cf"), d, "frente", 700); RecargaVida.imagen($("cr"), d, "reverso", 700);
+      RecargaVida.hoja($("c1"), d, 4);
+      var u = RecargaVida.destino(d);
+      $("dest").textContent = /wa\.me/.test(u) ? "El código QR abre WhatsApp con el número +" + u.split("wa.me/")[1].split("?")[0] + " y el mensaje: «" + (d.msg.trim() || RecargaVida.MSG) + "»" : "";
+    });
+  }
+  $("nombre").oninput = $("tel").oninput = $("msg").oninput = dibujar;
+  [].forEach.call(document.querySelectorAll(".qv-temas button"), function (b) {
+    b.onclick = function () { color = b.getAttribute("data-c"); [].forEach.call(document.querySelectorAll(".qv-temas button"), function (x) { x.setAttribute("aria-pressed", x === b); }); dibujar(); };
+  });
+  function guardar(blob, nombre) {
+    if (/\.pdf$/i.test(nombre)) blob = new Blob([blob], { type: "application/octet-stream" });   // iPhone saves instead of only previewing
+    var u = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = u; a.download = nombre; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(u); a.remove(); }, 60000);
+  }
+  $("bpdf").onclick = function () {
+    var b = this, t = b.textContent; b.disabled = true; b.textContent = "Preparando…";
+    RecargaVida.cargar().then(function () {
+      var doc = new window.jspdf.jsPDF({ unit: "mm", format: "letter" }), c = document.createElement("canvas");
+      RecargaVida.hoja(c, datos(), 11.8); doc.addImage(c.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, RecargaVida.PW, RecargaVida.PH);
+      guardar(doc.output("blob"), "Recarga-tu-vida.pdf");
+    }).then(function () { b.disabled = false; b.textContent = t; });
+  };
+  $("bimg").onclick = function () {
+    RecargaVida.cargar().then(function () {
+      var c = document.createElement("canvas"); RecargaVida.imagen(c, datos(), "frente", 1080);
+      c.toBlob(function (bl) { guardar(bl, "Recarga-tu-vida.png"); }, "image/png");
+    });
+  };
+  dibujar();
+})();
+</script>
+</body>
+</html>
