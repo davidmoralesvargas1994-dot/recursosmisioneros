@@ -423,6 +423,42 @@ setInterval(function(){if(on&&!document.hidden){girar(A[0]);setTimeout(function(
 </div>
 </section>
 
+<section id="rompehielos" class="rhc" aria-labelledby="rhc-t">
+<style>
+.rhc{background:#0d1830;color:#fff;border-top:1px solid rgba(245,197,24,.35);font-family:Outfit,system-ui,sans-serif}
+.rhc .hd{max-width:1240px;margin:0 auto;padding:64px 28px 26px;text-align:center}
+.rhc .k{margin:0;font:400 40px/1 'Covered By Your Grace',cursive;color:#F5C518}
+.rhc h2{margin:6px 0 0;font:900 clamp(32px,4.6vw,56px)/1.05 Montserrat,Outfit,sans-serif;letter-spacing:-.02em}
+.rhc .sub{margin:14px auto 0;max-width:680px;font-size:18px;line-height:1.55;color:#c9d2e6}
+.rhc .nav{margin-top:26px;display:flex;align-items:center;gap:10px}
+.rhc .ar{flex:none;width:46px;height:46px;border-radius:50%;border:2px solid #F5C518;background:transparent;color:#F5C518;cursor:pointer;display:grid;place-items:center}
+.rhc .ar:hover{background:#F5C518;color:#0d1830}
+.rhc .ar svg{width:20px;height:20px}
+.rhc .chips{flex:1;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 2px;scroll-behavior:smooth}
+.rhc .chips::-webkit-scrollbar{display:none}
+.rhc .chips button{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#dfe5f2;font:600 14px Outfit,sans-serif;cursor:pointer;white-space:nowrap}
+.rhc .chips button[aria-selected="true"]{background:#F5C518;border-color:#F5C518;color:#0d1830}
+.rhc .bar{height:3px;background:rgba(255,255,255,.12);margin-top:18px;border-radius:3px;overflow:hidden}
+.rhc .bar i{display:block;height:100%;width:0;background:#F5C518}
+.rhc .bar i.run{animation:rhc-bar linear forwards}
+@keyframes rhc-bar{to{width:100%}}
+.rhc .tr{position:relative;color:initial;transition:height .5s ease}
+.rhc .tr>section{position:absolute;left:0;top:0;width:100%;min-height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s .6s}
+.rhc .tr>section.on{opacity:1;visibility:visible;transition:opacity .6s ease}
+@media (prefers-reduced-motion:reduce){.rhc .tr>section{transition:none}}
+</style>
+<div class="hd">
+<p class="k">Herramientas misioneras</p>
+<h2 id="rhc-t">Rompehielos para evangelizar</h2>
+<p class="sub">Tarjetas y recursos creativos para iniciar conversaciones sobre Jesús. Personalízalos y descárgalos gratis.</p>
+<div class="nav">
+<button type="button" class="ar" id="rhc-prev" aria-label="Rompehielo anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<div class="chips" role="tablist" aria-label="Rompehielos"><button type="button" role="tab" data-i="0" aria-selected="true" aria-controls="jesus-card">Jesus Card</button><button type="button" role="tab" data-i="1" aria-selected="false" aria-controls="ilusion-optica">Ilusión óptica</button><button type="button" role="tab" data-i="2" aria-selected="false" aria-controls="laberinto">Encuentra el camino</button><button type="button" role="tab" data-i="3" aria-selected="false" aria-controls="que-ves-primero">¿Qué ves primero?</button><button type="button" role="tab" data-i="4" aria-selected="false" aria-controls="cual-linea">¿Cuál línea es más larga?</button><button type="button" role="tab" data-i="5" aria-selected="false" aria-controls="pieza-que-falta">La pieza que falta</button><button type="button" role="tab" data-i="6" aria-selected="false" aria-controls="orar-por-ti">¿Puedo orar por ti?</button><button type="button" role="tab" data-i="7" aria-selected="false" aria-controls="recarga-tu-vida">Recarga tu vida</button><button type="button" role="tab" data-i="8" aria-selected="false" aria-controls="llave-esperanza">La llave de la esperanza</button><button type="button" role="tab" data-i="9" aria-selected="false" aria-controls="cual-es-tu-norte">¿Cuál es tu norte?</button></div>
+<button type="button" class="ar" id="rhc-next" aria-label="Rompehielo siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+<div class="bar" aria-hidden="true"><i id="rhc-bar"></i></div>
+</div>
+<div class="tr" id="rhc-tr" aria-live="polite">
 <section id="jesus-card" class="rmjc" aria-labelledby="rmjc-t">
 <style>
 .rmjc{background:#f7f5f0;color:#0d1830;font-family:Outfit,system-ui,sans-serif;padding:96px 28px;overflow:hidden}
@@ -476,7 +512,6 @@ setInterval(function(){if(on&&!document.hidden){girar(A[0]);setTimeout(function(
 </div>
 </div>
 </section>
-
 <section id="ilusion-optica" class="rmio" aria-labelledby="rmio-t">
 <style>
 .rmio{background:radial-gradient(circle at 30% 45%,#1d3263 0%,#0d1830 55%,#08101f 100%);color:#fff;font-family:Outfit,system-ui,sans-serif;padding:96px 28px}
@@ -525,6 +560,265 @@ setInterval(function(){if(on&&!document.hidden){girar(A[0]);setTimeout(function(
 function poner(on){m.classList.toggle("on",on);m.setAttribute("aria-pressed",on);t.textContent=on?"¡SON IGUALES!":"TÓCALA Y DESCÚBRELO"}
 m.addEventListener("click",function(){poner(!m.classList.contains("on"))});
 m.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();poner(!m.classList.contains("on"))}});})();
+</script>
+</section>
+<section id="laberinto" class="rmjc rmrb inv" style="background:#f7f5f0" aria-labelledby="laberinto-t">
+<style>#laberinto .cq svg .so{transition:stroke-dashoffset 2.6s ease-in-out}#laberinto .cq.ver .so{stroke-dashoffset:0}</style>
+<div class="w">
+<div class="ilu">
+<button type="button" class="cq" id="laberinto-cq" aria-label="Laberinto. Tócalo para ver el camino"><svg viewBox="0 0 400 400" aria-hidden="true"><rect width="400" height="400" fill="#ffffff"/><path d="M72 40H360V360M328 360H40V40M72 40V72M72 72H104M136 72H168M200 72H232M264 40V72M232 72H264M296 72H328M40 104H72M104 72V104M136 72V104M168 72V104M168 104H200M232 72V104M296 72V104M264 104H296M328 104H360M104 104V136M72 136H104M104 136H136M168 104V136M200 104V136M200 136H232M264 104V136M232 136H264M296 104V136M296 136H328M40 168H72M72 168H104M136 136V168M136 168H168M168 168H200M200 168H232M232 168H264M328 136V168M296 168H328M72 168V200M136 168V200M104 200H136M168 200H200M200 200H232M232 200H264M296 168V200M264 200H296M104 200V232M72 232H104M104 232H136M136 232H168M200 200V232M168 232H200M232 232H264M264 232H296M328 200V232M296 232H328M40 264H72M72 264H104M136 232V264M168 264H200M232 232V264M200 264H232M264 264H296M328 232V264M104 264V296M136 264V296M136 296H168M168 296H200M232 264V296M296 264V296M328 264V296M296 296H328M72 296V328M104 296V328M104 328H136M136 328H168M168 328H200M232 296V328M200 328H232M264 296V328M264 328H296M296 328H328M328 328H360M72 328V360" fill="none" stroke="#0d1830" stroke-width="7" stroke-linecap="square"/><path class="so" d="M56.0 16L56.0 56.0L56.0 88.0L88.0 88.0L88.0 120.0L56.0 120.0L56.0 152.0L88.0 152.0L120.0 152.0L120.0 184.0L88.0 184.0L88.0 216.0L56.0 216.0L56.0 248.0L88.0 248.0L120.0 248.0L120.0 280.0L120.0 312.0L152.0 312.0L184.0 312.0L216.0 312.0L216.0 280.0L184.0 280.0L152.0 280.0L152.0 248.0L184.0 248.0L216.0 248.0L216.0 216.0L248.0 216.0L280.0 216.0L312.0 216.0L312.0 184.0L344.0 184.0L344.0 216.0L344.0 248.0L344.0 280.0L344.0 312.0L312.0 312.0L280.0 312.0L280.0 280.0L248.0 280.0L248.0 312.0L248.0 344.0L280.0 344.0L312.0 344.0L344.0 344.0L344.0 384" fill="none" stroke="#F5C518" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><text x="56" y="28" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="13" fill="#8a93a6">ENTRADA</text><text x="344" y="384" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="13" fill="#8a93a6">SALIDA</text></svg></button>
+<span class="lbl" id="laberinto-lbl" aria-live="polite">Toca para ver el camino</span>
+</div>
+<div class="tx">
+<p class="k">Rompehielos visuales e interactivos</p>
+<h2 id="laberinto-t"><span>TARJETA CUADRADA</span>Encuentra <em>el camino</em></h2>
+<p class="d">Una tarjeta con un pequeño laberinto. Reta a la persona: «¿Puedes encontrar la salida en diez segundos?». En la vida encontramos muchos caminos, pero Jesús nos muestra el camino al Padre.</p>
+<div class="p3"><div><b>Rompehielo</b><span>¿Encuentras la salida en 10 segundos?</span></div><div><b>Enseñanza</b><span>Jesús nos muestra el camino al Padre</span></div><div><b>Versículo</b><span>Juan 14:6</span></div></div>
+<div class="acts">
+<a class="bt dl" href="/laberinto/" target="_blank" rel="noopener">PERSONALIZA Y DESCARGA<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg><span style="position:absolute;left:-9999px"> (se abre en otra pestaña)</span></a>
+</div>
+<p class="meta">Gratis · PDF para imprimir o imagen para el celular · Incluye guía para la conversación</p>
+</div>
+</div>
+<script>
+(function(){var b=document.getElementById("laberinto-cq"),l=document.getElementById("laberinto-lbl");if(!b)return;var k=0,E=[["","Toca para ver el camino"],["ver","¡Jesús es el camino!"]];
+b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]}})();
+</script>
+</section>
+<section id="que-ves-primero" class="rmjc rmqv" aria-labelledby="rmqv-t">
+<style>
+.rmqv{background:linear-gradient(180deg,#eef2fb 0%,#e4eaf7 100%)}
+.rmqv .w{grid-template-columns:1fr 1fr}
+.rmqv .ilu{display:flex;flex-direction:column;align-items:center;gap:18px}
+.rmqv .cq{position:relative;width:min(100%,440px);aspect-ratio:1;border:0;padding:0;background:none;cursor:pointer;border-radius:8.5%;box-shadow:0 34px 60px -24px rgba(13,24,48,.55);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.rmqv .cq:hover{transform:translateY(-6px)}
+.rmqv .cq:focus-visible{outline:3px solid #F5C518;outline-offset:6px}
+.rmqv .cq svg{display:block;width:100%;height:100%;border-radius:8.5%}
+.rmqv .cq .ro{fill:#111111;transition:fill .6s}
+.rmqv .cq .co{fill:#ffffff;transition:fill .6s}
+.rmqv .cq.copa .co{fill:#F5C518}.rmqv .cq.copa .ro{fill:#2a2f3a}
+.rmqv .cq.rostros .ro{fill:#F5C518}.rmqv .cq.rostros .co{fill:#e9edf5}
+.rmqv .lbl{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;background:#0d1830;color:#F5C518;border:2px solid #F5C518;font:800 14px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.rmqv h2 em{font-style:italic;text-decoration:underline;text-decoration-color:#F5C518;text-decoration-thickness:3px;text-underline-offset:8px}
+.rmqv .p3{margin-top:26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rmqv .p3 div{background:#fff;border-radius:16px;padding:16px;box-shadow:0 10px 24px -14px rgba(13,24,48,.3)}
+.rmqv .p3 b{display:block;font:800 13px Montserrat,sans-serif;letter-spacing:.12em;color:#b8860b;text-transform:uppercase}
+.rmqv .p3 span{display:block;margin-top:6px;font-weight:600;font-size:15px;line-height:1.4;color:#0d1830}
+@media (max-width:900px){.rmqv .w{grid-template-columns:1fr}.rmqv .p3{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.rmqv .cq,.rmqv .cq .ro,.rmqv .cq .co{transition:none}}
+</style>
+<div class="w">
+<div class="ilu">
+<button type="button" class="cq" id="rmqv-cq" aria-label="Ilusión de una copa y dos rostros. Tócala para descubrir las dos imágenes">
+<svg viewBox="0 0 400 400" aria-hidden="true"><rect class="ro" width="400" height="400"/><path class="co" d="M48 -4 C49.0 -1.3 48.0 4.7 54 12 C60.0 19.3 73.3 30.7 84 40 C94.7 49.3 109.8 57.3 118 68 C126.2 78.7 129.5 92.3 133 104 C136.5 115.7 135.8 129.3 139 138 C142.2 146.7 150.7 150.2 152 156 C153.3 161.8 146.5 166.0 147 173 C147.5 180.0 150.2 188.3 155 198 C159.8 207.7 173.7 223.7 176 231 C178.3 238.3 171.8 239.2 169 242 C166.2 244.8 159.8 245.2 159 248 C158.2 250.8 161.3 255.5 164 259 C166.7 262.5 174.7 265.5 175 269 C175.3 272.5 166.2 276.3 166 280 C165.8 283.7 174.7 286.8 174 291 C173.3 295.2 163.5 300.0 162 305 C160.5 310.0 165.7 315.3 165 321 C164.3 326.7 161.8 333.8 158 339 C154.2 344.2 147.0 347.8 142 352 C137.0 356.2 133.0 359.8 128 364 C123.0 368.2 119.3 372.7 112 377 C104.7 381.3 93.3 385.5 84 390 C74.7 394.5 60.7 401.7 56 404 L344 404 C339.3 401.7 325.3 394.5 316 390 C306.7 385.5 295.3 381.3 288 377 C280.7 372.7 277.0 368.2 272 364 C267.0 359.8 263.0 356.2 258 352 C253.0 347.8 245.8 344.2 242 339 C238.2 333.8 235.7 326.7 235 321 C234.3 315.3 239.5 310.0 238 305 C236.5 300.0 226.7 295.2 226 291 C225.3 286.8 234.2 283.7 234 280 C233.8 276.3 224.7 272.5 225 269 C225.3 265.5 233.3 262.5 236 259 C238.7 255.5 241.8 250.8 241 248 C240.2 245.2 233.8 244.8 231 242 C228.2 239.2 221.7 238.3 224 231 C226.3 223.7 240.2 207.7 245 198 C249.8 188.3 252.5 180.0 253 173 C253.5 166.0 246.7 161.8 248 156 C249.3 150.2 257.8 146.7 261 138 C264.2 129.3 263.5 115.7 267 104 C270.5 92.3 273.8 78.7 282 68 C290.2 57.3 305.3 49.3 316 40 C326.7 30.7 340.0 19.3 346 12 C352.0 4.7 351.0 -1.3 352 -4 Z"/></svg>
+</button>
+<span class="lbl" id="rmqv-lbl" aria-live="polite">Tócala y descúbrelo</span>
+</div>
+<div class="tx">
+<p class="k">Rompehielos visuales e interactivos</p>
+<h2 id="rmqv-t"><span>TARJETA CUADRADA</span>¿Qué ves <em>primero</em>?</h2>
+<p class="d">La clásica ilusión óptica de una copa y dos rostros. Muestra la tarjeta y pregunta: «¿Qué ves primero?». Lo que vemos primero no es todo lo que hay: a veces nuestros ojos no ven todo lo que Dios quiere hacer por nosotros. Una forma sencilla de conectar a la persona con Jesús.</p>
+<div class="p3">
+<div><b>Rompehielo</b><span>¿Qué ves primero?</span></div>
+<div><b>Enseñanza</b><span>Dios hace más de lo que tus ojos ven</span></div>
+<div><b>Versículo</b><span>1 Corintios 2:9</span></div>
+</div>
+<div class="acts">
+<a class="bt dl" href="/que-ves-primero/" target="_blank" rel="noopener">PERSONALIZA Y DESCARGA<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg><span style="position:absolute;left:-9999px"> (se abre en otra pestaña)</span></a>
+</div>
+<p class="meta">Gratis · PDF para imprimir o imagen para el celular · Incluye guía para la conversación</p>
+</div>
+</div>
+<script>
+/* Tap cycles: both → the vase highlighted → the two faces highlighted → both. */
+(function(){var b=document.getElementById("rmqv-cq"),l=document.getElementById("rmqv-lbl");if(!b)return;var k=0,E=[["","Tócala y descúbrelo"],["copa","¡Una copa!"],["rostros","¡Dos rostros!"]];
+b.onclick=function(){k=(k+1)%3;b.className="cq "+E[k][0];l.textContent=E[k][1]}})();
+</script>
+</section>
+<section id="cual-linea" class="rmjc rmrb " style="background:linear-gradient(180deg,#ffffff 0%,#f4f6fb 100%)" aria-labelledby="cual-linea-t">
+<style>
+.rmrb .w{grid-template-columns:1fr 1fr}
+.rmrb.inv .ilu{order:2}
+.rmrb .ilu{display:flex;flex-direction:column;align-items:center;gap:18px}
+.rmrb .cq{position:relative;width:min(100%,420px);aspect-ratio:1;border:0;padding:0;background:none;cursor:pointer;border-radius:8.5%;box-shadow:0 34px 60px -24px rgba(13,24,48,.5);transition:transform .35s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+.rmrb .cq:hover{transform:translateY(-6px)}
+.rmrb .cq:focus-visible{outline:3px solid #F5C518;outline-offset:6px}
+.rmrb .cq svg{display:block;width:100%;height:100%}
+.rmrb .cq svg *{transition:all .9s cubic-bezier(.65,0,.35,1)}
+.rmrb .lbl{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:#0d1830;color:#F5C518;border:2px solid #F5C518;font:800 14px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.rmrb h2 em{font-style:italic;text-decoration:underline;text-decoration-color:#F5C518;text-decoration-thickness:3px;text-underline-offset:8px}
+.rmrb .p3{margin-top:26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rmrb .p3 div{background:#fff;border-radius:16px;padding:16px;box-shadow:0 10px 24px -14px rgba(13,24,48,.3)}
+.rmrb .p3 b{display:block;font:800 13px Montserrat,sans-serif;letter-spacing:.12em;color:#b8860b;text-transform:uppercase}
+.rmrb .p3 span{display:block;margin-top:6px;font-weight:600;font-size:15px;line-height:1.4;color:#0d1830}
+.rmrb.dk{background:radial-gradient(circle at 25% 40%,#1d3263 0%,#0d1830 55%,#08101f 100%)}
+.rmrb.dk h2,.rmrb.dk .d{color:#fff}.rmrb.dk h2 span{color:#F5C518}.rmrb.dk .meta{color:#aeb8cc}
+.rmrb.dk .p3 div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);box-shadow:none}.rmrb.dk .p3 span{color:#fff}.rmrb.dk .p3 b{color:#F5C518}
+@media (max-width:900px){.rmrb .w{grid-template-columns:1fr}.rmrb.inv .ilu{order:0}.rmrb .p3{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.rmrb .cq svg *{transition:none!important}}
+</style>
+<style>#cual-linea .cq.mide .g1{opacity:1}#cual-linea .cq.mide .sh{stroke:#e0a800}#cual-linea .cq.mide .ar{opacity:.25}</style>
+<div class="w">
+<div class="ilu">
+<button type="button" class="cq" id="cual-linea-cq" aria-label="Ilusión de dos líneas. Tócala para medirlas"><svg viewBox="0 0 400 400" aria-hidden="true"><rect width="400" height="400" fill="#ffffff"/><path class="g1" d="M100 40V360M300 40V360" stroke="#F5C518" stroke-width="5" stroke-dasharray="10 10" opacity="0"/><path class="sh" d="M100 140H300M100 290H300" stroke="#111" stroke-width="16" stroke-linecap="round"/><path class="ar" d="M140 106L100 140L140 174M260 106L300 140L260 174M60 256L100 290L60 324M340 256L300 290L340 324" fill="none" stroke="#111" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><text x="200" y="86" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="30" fill="#8a93a6">A</text><text x="200" y="238" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="30" fill="#8a93a6">B</text></svg></button>
+<span class="lbl" id="cual-linea-lbl" aria-live="polite">Tócala y descúbrelo</span>
+</div>
+<div class="tx">
+<p class="k">Rompehielos visuales e interactivos</p>
+<h2 id="cual-linea-t"><span>TARJETA CUADRADA</span>¿Cuál línea es <em>más larga</em>?</h2>
+<p class="d">Dos líneas idénticas que parecen tener diferentes longitudes. Pregunta cuál es más larga, mídelas juntos y descubran que son iguales: las apariencias pueden engañarnos, pero la verdad de Dios permanece.</p>
+<div class="p3"><div><b>Rompehielo</b><span>¿Cuál línea es más larga?</span></div><div><b>Enseñanza</b><span>La verdad de Dios permanece</span></div><div><b>Versículo</b><span>Juan 17:17</span></div></div>
+<div class="acts">
+<a class="bt dl" href="/cual-linea/" target="_blank" rel="noopener">PERSONALIZA Y DESCARGA<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg><span style="position:absolute;left:-9999px"> (se abre en otra pestaña)</span></a>
+</div>
+<p class="meta">Gratis · PDF para imprimir o imagen para el celular · Incluye guía para la conversación</p>
+</div>
+</div>
+<script>
+(function(){var b=document.getElementById("cual-linea-cq"),l=document.getElementById("cual-linea-lbl");if(!b)return;var k=0,E=[["","Tócala y descúbrelo"],["mide","¡Miden lo mismo!"]];
+b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]}})();
+</script>
+</section>
+<section id="pieza-que-falta" class="rmjc rmrb " style="background:linear-gradient(180deg,#eef2fb 0%,#e4eaf7 100%)" aria-labelledby="pieza-que-falta-t">
+<style>#pieza-que-falta .cq.ok .pz{transform:translate(0,0) rotate(0)!important}</style>
+<div class="w">
+<div class="ilu">
+<button type="button" class="cq" id="pieza-que-falta-cq" aria-label="Rompecabezas con una pieza faltante. Tócalo para completarlo"><svg viewBox="0 0 400 400" aria-hidden="true"><rect width="400" height="400" fill="#ffffff"/><path d="M115 115L143.9 115.0C149.8 115.0 136.2 138.8 157.5 140.5C178.8 138.8 165.2 115.0 171.1 115.0L200.0 115.0L200.0 143.9C200.0 149.8 176.2 136.2 174.5 157.5C176.2 178.8 200.0 165.2 200.0 171.1L200.0 200.0L171.1 200.0C165.2 200.0 178.8 223.8 157.5 225.5C136.2 223.8 149.8 200.0 143.9 200.0L115.0 200.0L115.0 171.1C115.0 165.2 138.8 178.8 140.5 157.5C138.8 136.2 115.0 149.8 115.0 143.9L115.0 115.0Z" fill="#0d1830"/><path d="M30.0 115.0L58.9 115.0C64.8 115.0 51.2 138.8 72.5 140.5C93.8 138.8 80.2 115.0 86.1 115.0L115.0 115.0M115.0 115.0L143.9 115.0C149.8 115.0 136.2 138.8 157.5 140.5C178.8 138.8 165.2 115.0 171.1 115.0L200.0 115.0M200.0 115.0L228.9 115.0C234.8 115.0 221.2 91.2 242.5 89.5C263.8 91.2 250.2 115.0 256.1 115.0L285.0 115.0M285.0 115.0L313.9 115.0C319.9 115.0 306.2 91.2 327.5 89.5C348.8 91.2 335.1 115.0 341.1 115.0L370.0 115.0M30.0 200.0L58.9 200.0C64.8 200.0 51.2 223.8 72.5 225.5C93.8 223.8 80.2 200.0 86.1 200.0L115.0 200.0M115.0 200.0L143.9 200.0C149.8 200.0 136.2 223.8 157.5 225.5C178.8 223.8 165.2 200.0 171.1 200.0L200.0 200.0M200.0 200.0L228.9 200.0C234.8 200.0 221.2 176.2 242.5 174.5C263.8 176.2 250.2 200.0 256.1 200.0L285.0 200.0M285.0 200.0L313.9 200.0C319.9 200.0 306.2 176.2 327.5 174.5C348.8 176.2 335.1 200.0 341.1 200.0L370.0 200.0M30.0 285.0L58.9 285.0C64.8 285.0 51.2 308.8 72.5 310.5C93.8 308.8 80.2 285.0 86.1 285.0L115.0 285.0M115.0 285.0L143.9 285.0C149.8 285.0 136.2 308.8 157.5 310.5C178.8 308.8 165.2 285.0 171.1 285.0L200.0 285.0M200.0 285.0L228.9 285.0C234.8 285.0 221.2 261.2 242.5 259.5C263.8 261.2 250.2 285.0 256.1 285.0L285.0 285.0M285.0 285.0L313.9 285.0C319.9 285.0 306.2 261.2 327.5 259.5C348.8 261.2 335.1 285.0 341.1 285.0L370.0 285.0M115.0 30.0L115.0 58.9C115.0 64.8 91.2 51.2 89.5 72.5C91.2 93.8 115.0 80.2 115.0 86.1L115.0 115.0M200.0 30.0L200.0 58.9C200.0 64.8 223.8 51.2 225.5 72.5C223.8 93.8 200.0 80.2 200.0 86.1L200.0 115.0M285.0 30.0L285.0 58.9C285.0 64.8 308.8 51.2 310.5 72.5C308.8 93.8 285.0 80.2 285.0 86.1L285.0 115.0M115.0 115.0L115.0 143.9C115.0 149.8 138.8 136.2 140.5 157.5C138.8 178.8 115.0 165.2 115.0 171.1L115.0 200.0M200.0 115.0L200.0 143.9C200.0 149.8 176.2 136.2 174.5 157.5C176.2 178.8 200.0 165.2 200.0 171.1L200.0 200.0M285.0 115.0L285.0 143.9C285.0 149.8 308.8 136.2 310.5 157.5C308.8 178.8 285.0 165.2 285.0 171.1L285.0 200.0M115.0 200.0L115.0 228.9C115.0 234.8 138.8 221.2 140.5 242.5C138.8 263.8 115.0 250.2 115.0 256.1L115.0 285.0M200.0 200.0L200.0 228.9C200.0 234.8 223.8 221.2 225.5 242.5C223.8 263.8 200.0 250.2 200.0 256.1L200.0 285.0M285.0 200.0L285.0 228.9C285.0 234.8 308.8 221.2 310.5 242.5C308.8 263.8 285.0 250.2 285.0 256.1L285.0 285.0M115.0 285.0L115.0 313.9C115.0 319.9 91.2 306.2 89.5 327.5C91.2 348.8 115.0 335.1 115.0 341.1L115.0 370.0M200.0 285.0L200.0 313.9C200.0 319.9 223.8 306.2 225.5 327.5C223.8 348.8 200.0 335.1 200.0 341.1L200.0 370.0M285.0 285.0L285.0 313.9C285.0 319.9 261.2 306.2 259.5 327.5C261.2 348.8 285.0 335.1 285.0 341.1L285.0 370.0M30 30H370V370H30Z" fill="none" stroke="#b9c1d0" stroke-width="4"/><path class="pz" d="M115 115L143.9 115.0C149.8 115.0 136.2 138.8 157.5 140.5C178.8 138.8 165.2 115.0 171.1 115.0L200.0 115.0L200.0 143.9C200.0 149.8 176.2 136.2 174.5 157.5C176.2 178.8 200.0 165.2 200.0 171.1L200.0 200.0L171.1 200.0C165.2 200.0 178.8 223.8 157.5 225.5C136.2 223.8 149.8 200.0 143.9 200.0L115.0 200.0L115.0 171.1C115.0 165.2 138.8 178.8 140.5 157.5C138.8 136.2 115.0 149.8 115.0 143.9L115.0 115.0Z" fill="#F5C518" stroke="#b8860b" stroke-width="3" style="transform:translate(150px,170px) rotate(18deg);transform-origin:157px 157px"/></svg></button>
+<span class="lbl" id="pieza-que-falta-lbl" aria-live="polite">Toca para completarlo</span>
+</div>
+<div class="tx">
+<p class="k">Rompehielos visuales e interactivos</p>
+<h2 id="pieza-que-falta-t"><span>TARJETA CUADRADA</span>La pieza <em>que falta</em></h2>
+<p class="d">Un pequeño rompecabezas con una pieza faltante. Pregunta: «¿Qué le falta a este rompecabezas para estar completo?». Las posesiones y los logros no siempre satisfacen nuestras necesidades espirituales: en Cristo encontramos plenitud.</p>
+<div class="p3"><div><b>Rompehielo</b><span>¿Qué le falta para estar completo?</span></div><div><b>Enseñanza</b><span>En Cristo encontramos plenitud</span></div><div><b>Versículo</b><span>Colosenses 2:10</span></div></div>
+<div class="acts">
+<a class="bt dl" href="/pieza-que-falta/" target="_blank" rel="noopener">PERSONALIZA Y DESCARGA<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg><span style="position:absolute;left:-9999px"> (se abre en otra pestaña)</span></a>
+</div>
+<p class="meta">Gratis · PDF para imprimir o imagen para el celular · Incluye guía para la conversación</p>
+</div>
+</div>
+<script>
+(function(){var b=document.getElementById("pieza-que-falta-cq"),l=document.getElementById("pieza-que-falta-lbl");if(!b)return;var k=0,E=[["","Toca para completarlo"],["ok","¡Completo en Cristo!"]];
+b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]}})();
+</script>
+</section>
+<section id="orar-por-ti" class="rmjc rmrb inv" style="background:linear-gradient(180deg,#ffffff 0%,#f4f6fb 100%)" aria-labelledby="orar-por-ti-t">
+<style>#orar-por-ti .cq.esc .tx{opacity:1}#orar-por-ti .cq.esc .se{opacity:.9;transform:rotate(-12deg) scale(1)!important;transition-delay:.6s}</style>
+<div class="w">
+<div class="ilu">
+<button type="button" class="cq" id="orar-por-ti-cq" aria-label="Tarjeta de petición de oración. Tócala"><svg viewBox="0 0 400 400" aria-hidden="true"><rect width="400" height="400" fill="#ffffff"/><rect width="400" height="10" fill="#F5C518"/><text x="200" y="70" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="30" fill="#0d1830">¿Puedo orar por ti?</text><text x="36" y="130" font-family="Montserrat" font-weight="700" font-size="13" fill="#4a556b">¿POR QUÉ TE GUSTARÍA QUE OREMOS?</text><path d="M36 190H364M36 240H364M36 290H364M36 340H364" stroke="#c9cfdb" stroke-width="2"/><g class="tx" opacity="0" font-family="Covered By Your Grace,cursive" font-size="30" fill="#1d3a7a"><text x="40" y="182">Por la salud de mi mamá</text><text x="40" y="232">y por trabajo para mi familia.</text></g><g class="se" opacity="0" style="transform:rotate(-12deg) scale(1.4);transform-origin:300px 320px"><circle cx="300" cy="320" r="52" fill="none" stroke="#2f6fd6" stroke-width="5"/><text x="300" y="315" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="15" fill="#2f6fd6">ORAMOS</text><text x="300" y="335" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="15" fill="#2f6fd6">POR TI</text></g></svg></button>
+<span class="lbl" id="orar-por-ti-lbl" aria-live="polite">Toca la tarjeta</span>
+</div>
+<div class="tx">
+<p class="k">Rompehielos visuales e interactivos</p>
+<h2 id="orar-por-ti-t"><span>PETICIÓN DE ORACIÓN</span>¿Puedo <em>orar</em> por ti?</h2>
+<p class="d">Una tarjeta con espacio para escribir una petición de oración. Acércate con amor: «Estamos dedicando unos minutos a orar por las necesidades de las personas. ¿Hay algo por lo que te gustaría que oráramos?».</p>
+<div class="p3"><div><b>Rompehielo</b><span>¿Hay algo por lo que podamos orar?</span></div><div><b>Enseñanza</b><span>Dios escucha cada oración</span></div><div><b>Versículo</b><span>Filipenses 4:6</span></div></div>
+<div class="acts">
+<a class="bt dl" href="/orar-por-ti/" target="_blank" rel="noopener">PERSONALIZA Y DESCARGA<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg><span style="position:absolute;left:-9999px"> (se abre en otra pestaña)</span></a>
+</div>
+<p class="meta">Gratis · PDF para imprimir o imagen para el celular · Incluye guía para la conversación</p>
+</div>
+</div>
+<script>
+(function(){var b=document.getElementById("orar-por-ti-cq"),l=document.getElementById("orar-por-ti-lbl");if(!b)return;var k=0,E=[["","Toca la tarjeta"],["esc","¡Oramos por ti!"]];
+b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]}})();
+</script>
+</section>
+<section id="recarga-tu-vida" class="rmjc rmrb " style="background:#f7f5f0" aria-labelledby="recarga-tu-vida-t">
+<style>#recarga-tu-vida .cq svg .ca{transition:transform 1.8s ease-in-out,fill 1.8s}#recarga-tu-vida .cq.ok .ca{transform:scaleX(1)!important;fill:#4cc46a}#recarga-tu-vida .cq.ok .sp,#recarga-tu-vida .cq.ok .t1{opacity:0}#recarga-tu-vida .cq.ok .t2{opacity:1}</style>
+<div class="w">
+<div class="ilu">
+<button type="button" class="cq" id="recarga-tu-vida-cq" aria-label="Teléfono sin batería. Tócalo para recargarlo"><svg viewBox="0 0 400 400" aria-hidden="true"><rect width="400" height="400" fill="#f2f4f8"/><rect x="125" y="40" width="150" height="290" rx="26" fill="#1c2333"/><rect x="137" y="66" width="126" height="236" rx="8" fill="#4a5266"/><rect x="182" y="50" width="36" height="6" rx="3" fill="#7d859a"/><circle cx="200" cy="316" r="7" fill="#7d859a"/><rect x="152" y="157" width="86" height="52" rx="9" fill="none" stroke="#fff" stroke-width="8"/><rect x="240" y="172" width="10" height="22" rx="3" fill="#fff"/><rect class="ca" x="162" y="167" width="66" height="32" rx="4" fill="#e0452b" style="transform:scaleX(.13);transform-origin:162px 0"/><path class="sp" d="M176 18L183 30M200 12V28M224 18L217 30" stroke="#e0452b" stroke-width="7" stroke-linecap="round"/><text class="t1" x="200" y="372" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="27" fill="#0d1830">¿Sin batería?</text><text class="t2" x="200" y="372" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="27" fill="#2e9b4f" opacity="0">¡Recargado!</text></svg></button>
+<span class="lbl" id="recarga-tu-vida-lbl" aria-live="polite">Toca para recargar</span>
+</div>
+<div class="tx">
+<p class="k">Rompehielos visuales e interactivos</p>
+<h2 id="recarga-tu-vida-t"><span>TARJETA CUADRADA</span>Recarga <em>tu vida</em></h2>
+<p class="d">Una tarjeta con diseño de batería de teléfono: en un lado, descargada; en el otro, llena. Pregunta: «¿Qué haces cuando tu teléfono se queda sin batería? ¿Y cuando tú te quedas sin fuerzas?».</p>
+<div class="p3"><div><b>Rompehielo</b><span>¿Y cuando tú te quedas sin fuerzas?</span></div><div><b>Enseñanza</b><span>Dios nos da nuevas fuerzas</span></div><div><b>Versículo</b><span>Isaías 40:31</span></div></div>
+<div class="acts">
+<a class="bt dl" href="/recarga-tu-vida/" target="_blank" rel="noopener">PERSONALIZA Y DESCARGA<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg><span style="position:absolute;left:-9999px"> (se abre en otra pestaña)</span></a>
+</div>
+<p class="meta">Gratis · PDF para imprimir o imagen para el celular · Incluye guía para la conversación</p>
+</div>
+</div>
+<script>
+(function(){var b=document.getElementById("recarga-tu-vida-cq"),l=document.getElementById("recarga-tu-vida-lbl");if(!b)return;var k=0,E=[["","Toca para recargar"],["ok","¡Dios recarga tu vida!"]];
+b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]}})();
+</script>
+</section>
+<section id="llave-esperanza" class="rmjc rmrb inv" style="background:linear-gradient(180deg,#eef2fb 0%,#e4eaf7 100%)" aria-labelledby="llave-esperanza-t">
+<style>#llave-esperanza .cq.ab .ky{transform:translate(32px,48px) rotate(-90deg) scale(.42)!important}#llave-esperanza .cq.ab .sk{transform:translateY(-34px);transition-delay:.8s}</style>
+<div class="w">
+<div class="ilu">
+<button type="button" class="cq" id="llave-esperanza-cq" aria-label="Llave y candado. Tócalos para abrir"><svg viewBox="0 0 400 400" aria-hidden="true"><rect width="400" height="400" fill="#0d1830"/><path class="sk" d="M250 190V140A60 60 0 0 1 370 140V190" fill="none" stroke="#c9cfdb" stroke-width="22"/><rect x="230" y="185" width="160" height="150" rx="22" fill="#F5C518"/><circle cx="310" cy="245" r="16" fill="#0d1830"/><rect x="302" y="250" width="16" height="40" rx="6" fill="#0d1830"/><g class="ky" style="transform:translate(-120px,48px) rotate(-90deg) scale(.42);transform-origin:200px 200px"><path d="M200 25A105 105 0 1 1 199.9 25ZM170 228H230V292H272V318H230V338H262V362H230V372Q230 390 200 390Q170 390 170 372Z" fill="#e8b93a" stroke="#8a6410" stroke-width="6"/></g></svg></button>
+<span class="lbl" id="llave-esperanza-lbl" aria-live="polite">Toca para abrir</span>
+</div>
+<div class="tx">
+<p class="k">Rompehielos visuales e interactivos</p>
+<h2 id="llave-esperanza-t"><span>TARJETA TROQUELADA</span>La llave de <em>la esperanza</em></h2>
+<p class="d">Una tarjeta con forma de llave y un mensaje: «Cuando todas las puertas parecen cerradas, Jesús sigue siendo el camino». Pregunta: «¿Qué puerta te gustaría que Dios abriera en tu vida?».</p>
+<div class="p3"><div><b>Rompehielo</b><span>¿Qué puerta quieres que Dios abra?</span></div><div><b>Mensaje</b><span>Jesús sigue siendo el camino</span></div><div><b>Versículo</b><span>Juan 10:9</span></div></div>
+<div class="acts">
+<a class="bt dl" href="/llave-esperanza/" target="_blank" rel="noopener">PERSONALIZA Y DESCARGA<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg><span style="position:absolute;left:-9999px"> (se abre en otra pestaña)</span></a>
+</div>
+<p class="meta">Gratis · PDF para imprimir o imagen para el celular · Incluye guía para la conversación</p>
+</div>
+</div>
+<script>
+(function(){var b=document.getElementById("llave-esperanza-cq"),l=document.getElementById("llave-esperanza-lbl");if(!b)return;var k=0,E=[["","Toca para abrir"],["ab","¡Jesús abre la puerta!"]];
+b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]}})();
+</script>
+</section>
+<section id="cual-es-tu-norte" class="rmjc rmrb dk" aria-labelledby="cual-es-tu-norte-t">
+<style>#cual-es-tu-norte .cq svg .ag{transition:transform 2.4s cubic-bezier(.2,1.4,.4,1)}#cual-es-tu-norte .cq.n .ag{transform:rotate(720deg)!important}</style>
+<div class="w">
+<div class="ilu">
+<button type="button" class="cq" id="cual-es-tu-norte-cq" aria-label="Brújula. Tócala para que la aguja busque el norte"><svg viewBox="0 0 400 400" aria-hidden="true"><rect width="400" height="400" fill="#1d3a7a"/><circle cx="200" cy="200" r="150" fill="#c9cfdb"/><circle cx="200" cy="34" r="14" fill="none" stroke="#c9cfdb" stroke-width="7"/><circle cx="200" cy="200" r="128" fill="#f7f8fb"/><g stroke="#0d1830" stroke-width="2"><path d="M200.0 88.0L200.0 104.0"/><path d="M219.4 89.7L218.1 97.6"/><path d="M238.3 94.8L235.6 102.3"/><path d="M256.0 103.0L252.0 109.9"/><path d="M272.0 114.2L266.8 120.3"/><path d="M285.8 128.0L279.7 133.2"/><path d="M297.0 144.0L290.1 148.0"/><path d="M305.2 161.7L297.7 164.4"/><path d="M310.3 180.6L302.4 181.9"/><path d="M312.0 200.0L296.0 200.0"/><path d="M310.3 219.4L302.4 218.1"/><path d="M305.2 238.3L297.7 235.6"/><path d="M297.0 256.0L290.1 252.0"/><path d="M285.8 272.0L279.7 266.8"/><path d="M272.0 285.8L266.9 279.7"/><path d="M256.0 297.0L252.0 290.1"/><path d="M238.3 305.2L235.6 297.7"/><path d="M219.4 310.3L218.1 302.4"/><path d="M200.0 312.0L200.0 296.0"/><path d="M180.6 310.3L181.9 302.4"/><path d="M161.7 305.2L164.4 297.7"/><path d="M144.0 297.0L148.0 290.1"/><path d="M128.0 285.8L133.2 279.7"/><path d="M114.2 272.0L120.3 266.9"/><path d="M103.0 256.0L109.9 252.0"/><path d="M94.8 238.3L102.3 235.6"/><path d="M89.7 219.4L97.6 218.1"/><path d="M88.0 200.0L104.0 200.0"/><path d="M89.7 180.6L97.6 181.9"/><path d="M94.8 161.7L102.3 164.4"/><path d="M103.0 144.0L109.9 148.0"/><path d="M114.2 128.0L120.3 133.2"/><path d="M128.0 114.2L133.1 120.3"/><path d="M144.0 103.0L148.0 109.9"/><path d="M161.7 94.8L164.4 102.3"/><path d="M180.6 89.7L181.9 97.6"/></g><g font-family="Montserrat" font-weight="800" font-size="26" fill="#0d1830" text-anchor="middle"><text x="200" y="146">N</text><text x="200" y="276">S</text><text x="268" y="209">E</text><text x="132" y="209">O</text></g><g class="ag" style="transform:rotate(-130deg);transform-origin:200px 200px"><path d="M200 140L211 200H189Z" fill="#e0452b"/><path d="M200 260L211 200H189Z" fill="#0d1830"/></g><circle cx="200" cy="200" r="8" fill="#F5C518"/></svg></button>
+<span class="lbl" id="cual-es-tu-norte-lbl" aria-live="polite">Toca la brújula</span>
+</div>
+<div class="tx">
+<p class="k">Rompehielos visuales e interactivos</p>
+<h2 id="cual-es-tu-norte-t"><span>TARJETA CUADRADA</span>¿Cuál es <em>tu norte</em>?</h2>
+<p class="d">Una tarjeta con una brújula y una pregunta. Rompe el hielo con: «¿Sabes por qué la brújula siempre apunta al norte?». Así como la brújula siempre vuelve a señalar el norte, la Biblia es una guía segura para nuestras decisiones.</p>
+<div class="p3"><div><b>Rompehielo</b><span>¿Por qué la brújula apunta al norte?</span></div><div><b>Enseñanza</b><span>La Biblia guía nuestras decisiones</span></div><div><b>Versículo</b><span>Salmos 119:105</span></div></div>
+<div class="acts">
+<a class="bt dl" href="/cual-es-tu-norte/" target="_blank" rel="noopener">PERSONALIZA Y DESCARGA<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg><span style="position:absolute;left:-9999px"> (se abre en otra pestaña)</span></a>
+</div>
+<p class="meta">Gratis · PDF para imprimir o imagen para el celular · Incluye guía para la conversación</p>
+</div>
+</div>
+<script>
+(function(){var b=document.getElementById("cual-es-tu-norte-cq"),l=document.getElementById("cual-es-tu-norte-lbl");if(!b)return;var k=0,E=[["","Toca la brújula"],["n","¡Siempre apunta al norte!"]];
+b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]}})();
+</script>
+</section>
+</div>
+<script>
+/* Icebreaker carousel: one section at a time, changes every 4 s; pauses while the pointer is over it,
+   after a tap inside, when it is off screen or the tab is hidden. All slides share the tallest height. */
+(function(){
+  var tr=document.getElementById("rhc-tr"),sl=[].slice.call(tr.children),ch=[].slice.call(document.querySelectorAll("#rompehielos .chips button")),bar=document.getElementById("rhc-bar");
+  var T=4000,k=0,timer=null,hover=false,vis=true,hold=0;
+  function alto(){var m=0;sl.forEach(function(s){s.style.position="relative";s.style.visibility="hidden";s.style.minHeight="0";m=Math.max(m,s.offsetHeight);s.style.position="";s.style.visibility="";s.style.minHeight=""});tr.style.height=m+"px"}
+  function ver(i,user){k=(i+sl.length)%sl.length;sl.forEach(function(s,j){s.classList.toggle("on",j===k);s.setAttribute("aria-hidden",j!==k)});
+    ch.forEach(function(c,j){c.setAttribute("aria-selected",j===k)});var c=ch[k],p=c.parentNode;p.scrollLeft=c.offsetLeft-p.clientWidth/2+c.clientWidth/2;
+    if(user)hold=Date.now()+15000;go()}
+  function go(){clearTimeout(timer);bar.classList.remove("run");void bar.offsetWidth;
+    var wait=Math.max(T,hold-Date.now());if(hover||!vis||document.hidden){bar.style.width="0";return}
+    bar.style.width="";bar.style.animationDuration=wait+"ms";bar.classList.add("run");timer=setTimeout(function(){ver(k+1)},wait)}
+  document.getElementById("rhc-prev").onclick=function(){ver(k-1,true)};document.getElementById("rhc-next").onclick=function(){ver(k+1,true)};
+  ch.forEach(function(c,j){c.onclick=function(){ver(j,true)}});
+  tr.addEventListener("mouseenter",function(){hover=true;go()});tr.addEventListener("mouseleave",function(){hover=false;go()});
+  tr.addEventListener("click",function(){hold=Date.now()+15000;go()});
+  if("IntersectionObserver"in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;go()}).observe(tr);
+  document.addEventListener("visibilitychange",go);
+  function hash(){var h=location.hash.slice(1);sl.forEach(function(s,j){if(s.id===h)ver(j,true)})}
+  addEventListener("hashchange",hash);addEventListener("resize",alto);addEventListener("load",alto);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(alto);
+  alto();ver(0);hash();
+})();
 </script>
 </section>
 
@@ -636,246 +930,6 @@ m.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.prev
 </script>
 </div>
 </div>
-</section>
-
-<section id="que-ves-primero" class="rmjc rmqv" aria-labelledby="rmqv-t">
-<style>
-.rmqv{background:linear-gradient(180deg,#eef2fb 0%,#e4eaf7 100%)}
-.rmqv .w{grid-template-columns:1fr 1fr}
-.rmqv .ilu{display:flex;flex-direction:column;align-items:center;gap:18px}
-.rmqv .cq{position:relative;width:min(100%,440px);aspect-ratio:1;border:0;padding:0;background:none;cursor:pointer;border-radius:8.5%;box-shadow:0 34px 60px -24px rgba(13,24,48,.55);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.rmqv .cq:hover{transform:translateY(-6px)}
-.rmqv .cq:focus-visible{outline:3px solid #F5C518;outline-offset:6px}
-.rmqv .cq svg{display:block;width:100%;height:100%;border-radius:8.5%}
-.rmqv .cq .ro{fill:#111111;transition:fill .6s}
-.rmqv .cq .co{fill:#ffffff;transition:fill .6s}
-.rmqv .cq.copa .co{fill:#F5C518}.rmqv .cq.copa .ro{fill:#2a2f3a}
-.rmqv .cq.rostros .ro{fill:#F5C518}.rmqv .cq.rostros .co{fill:#e9edf5}
-.rmqv .lbl{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;background:#0d1830;color:#F5C518;border:2px solid #F5C518;font:800 14px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase}
-.rmqv h2 em{font-style:italic;text-decoration:underline;text-decoration-color:#F5C518;text-decoration-thickness:3px;text-underline-offset:8px}
-.rmqv .p3{margin-top:26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.rmqv .p3 div{background:#fff;border-radius:16px;padding:16px;box-shadow:0 10px 24px -14px rgba(13,24,48,.3)}
-.rmqv .p3 b{display:block;font:800 13px Montserrat,sans-serif;letter-spacing:.12em;color:#b8860b;text-transform:uppercase}
-.rmqv .p3 span{display:block;margin-top:6px;font-weight:600;font-size:15px;line-height:1.4;color:#0d1830}
-@media (max-width:900px){.rmqv .w{grid-template-columns:1fr}.rmqv .p3{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.rmqv .cq,.rmqv .cq .ro,.rmqv .cq .co{transition:none}}
-</style>
-<div class="w">
-<div class="ilu">
-<button type="button" class="cq" id="rmqv-cq" aria-label="Ilusión de una copa y dos rostros. Tócala para descubrir las dos imágenes">
-<svg viewBox="0 0 400 400" aria-hidden="true"><rect class="ro" width="400" height="400"/><path class="co" d="M48 -4 C49.0 -1.3 48.0 4.7 54 12 C60.0 19.3 73.3 30.7 84 40 C94.7 49.3 109.8 57.3 118 68 C126.2 78.7 129.5 92.3 133 104 C136.5 115.7 135.8 129.3 139 138 C142.2 146.7 150.7 150.2 152 156 C153.3 161.8 146.5 166.0 147 173 C147.5 180.0 150.2 188.3 155 198 C159.8 207.7 173.7 223.7 176 231 C178.3 238.3 171.8 239.2 169 242 C166.2 244.8 159.8 245.2 159 248 C158.2 250.8 161.3 255.5 164 259 C166.7 262.5 174.7 265.5 175 269 C175.3 272.5 166.2 276.3 166 280 C165.8 283.7 174.7 286.8 174 291 C173.3 295.2 163.5 300.0 162 305 C160.5 310.0 165.7 315.3 165 321 C164.3 326.7 161.8 333.8 158 339 C154.2 344.2 147.0 347.8 142 352 C137.0 356.2 133.0 359.8 128 364 C123.0 368.2 119.3 372.7 112 377 C104.7 381.3 93.3 385.5 84 390 C74.7 394.5 60.7 401.7 56 404 L344 404 C339.3 401.7 325.3 394.5 316 390 C306.7 385.5 295.3 381.3 288 377 C280.7 372.7 277.0 368.2 272 364 C267.0 359.8 263.0 356.2 258 352 C253.0 347.8 245.8 344.2 242 339 C238.2 333.8 235.7 326.7 235 321 C234.3 315.3 239.5 310.0 238 305 C236.5 300.0 226.7 295.2 226 291 C225.3 286.8 234.2 283.7 234 280 C233.8 276.3 224.7 272.5 225 269 C225.3 265.5 233.3 262.5 236 259 C238.7 255.5 241.8 250.8 241 248 C240.2 245.2 233.8 244.8 231 242 C228.2 239.2 221.7 238.3 224 231 C226.3 223.7 240.2 207.7 245 198 C249.8 188.3 252.5 180.0 253 173 C253.5 166.0 246.7 161.8 248 156 C249.3 150.2 257.8 146.7 261 138 C264.2 129.3 263.5 115.7 267 104 C270.5 92.3 273.8 78.7 282 68 C290.2 57.3 305.3 49.3 316 40 C326.7 30.7 340.0 19.3 346 12 C352.0 4.7 351.0 -1.3 352 -4 Z"/></svg>
-</button>
-<span class="lbl" id="rmqv-lbl" aria-live="polite">Tócala y descúbrelo</span>
-</div>
-<div class="tx">
-<p class="k">Rompehielos visuales e interactivos</p>
-<h2 id="rmqv-t"><span>TARJETA CUADRADA</span>¿Qué ves <em>primero</em>?</h2>
-<p class="d">La clásica ilusión óptica de una copa y dos rostros. Muestra la tarjeta y pregunta: «¿Qué ves primero?». Lo que vemos primero no es todo lo que hay: a veces nuestros ojos no ven todo lo que Dios quiere hacer por nosotros. Una forma sencilla de conectar a la persona con Jesús.</p>
-<div class="p3">
-<div><b>Rompehielo</b><span>¿Qué ves primero?</span></div>
-<div><b>Enseñanza</b><span>Dios hace más de lo que tus ojos ven</span></div>
-<div><b>Versículo</b><span>1 Corintios 2:9</span></div>
-</div>
-<div class="acts">
-<a class="bt dl" href="/que-ves-primero/" target="_blank" rel="noopener">PERSONALIZA Y DESCARGA<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg><span style="position:absolute;left:-9999px"> (se abre en otra pestaña)</span></a>
-</div>
-<p class="meta">Gratis · PDF para imprimir o imagen para el celular · Incluye guía para la conversación</p>
-</div>
-</div>
-<script>
-/* Tap cycles: both → the vase highlighted → the two faces highlighted → both. */
-(function(){var b=document.getElementById("rmqv-cq"),l=document.getElementById("rmqv-lbl");if(!b)return;var k=0,E=[["","Tócala y descúbrelo"],["copa","¡Una copa!"],["rostros","¡Dos rostros!"]];
-b.onclick=function(){k=(k+1)%3;b.className="cq "+E[k][0];l.textContent=E[k][1]}})();
-</script>
-</section>
-
-<section id="cual-linea" class="rmjc rmrb " style="background:linear-gradient(180deg,#ffffff 0%,#f4f6fb 100%)" aria-labelledby="cual-linea-t">
-<style>
-.rmrb .w{grid-template-columns:1fr 1fr}
-.rmrb.inv .ilu{order:2}
-.rmrb .ilu{display:flex;flex-direction:column;align-items:center;gap:18px}
-.rmrb .cq{position:relative;width:min(100%,420px);aspect-ratio:1;border:0;padding:0;background:none;cursor:pointer;border-radius:8.5%;box-shadow:0 34px 60px -24px rgba(13,24,48,.5);transition:transform .35s cubic-bezier(.2,.8,.2,1);overflow:hidden}
-.rmrb .cq:hover{transform:translateY(-6px)}
-.rmrb .cq:focus-visible{outline:3px solid #F5C518;outline-offset:6px}
-.rmrb .cq svg{display:block;width:100%;height:100%}
-.rmrb .cq svg *{transition:all .9s cubic-bezier(.65,0,.35,1)}
-.rmrb .lbl{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:#0d1830;color:#F5C518;border:2px solid #F5C518;font:800 14px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase}
-.rmrb h2 em{font-style:italic;text-decoration:underline;text-decoration-color:#F5C518;text-decoration-thickness:3px;text-underline-offset:8px}
-.rmrb .p3{margin-top:26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.rmrb .p3 div{background:#fff;border-radius:16px;padding:16px;box-shadow:0 10px 24px -14px rgba(13,24,48,.3)}
-.rmrb .p3 b{display:block;font:800 13px Montserrat,sans-serif;letter-spacing:.12em;color:#b8860b;text-transform:uppercase}
-.rmrb .p3 span{display:block;margin-top:6px;font-weight:600;font-size:15px;line-height:1.4;color:#0d1830}
-.rmrb.dk{background:radial-gradient(circle at 25% 40%,#1d3263 0%,#0d1830 55%,#08101f 100%)}
-.rmrb.dk h2,.rmrb.dk .d{color:#fff}.rmrb.dk h2 span{color:#F5C518}.rmrb.dk .meta{color:#aeb8cc}
-.rmrb.dk .p3 div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);box-shadow:none}.rmrb.dk .p3 span{color:#fff}.rmrb.dk .p3 b{color:#F5C518}
-@media (max-width:900px){.rmrb .w{grid-template-columns:1fr}.rmrb.inv .ilu{order:0}.rmrb .p3{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.rmrb .cq svg *{transition:none!important}}
-</style>
-<style>#cual-linea .cq.mide .g1{opacity:1}#cual-linea .cq.mide .sh{stroke:#e0a800}#cual-linea .cq.mide .ar{opacity:.25}</style>
-<div class="w">
-<div class="ilu">
-<button type="button" class="cq" id="cual-linea-cq" aria-label="Ilusión de dos líneas. Tócala para medirlas"><svg viewBox="0 0 400 400" aria-hidden="true"><rect width="400" height="400" fill="#ffffff"/><path class="g1" d="M100 40V360M300 40V360" stroke="#F5C518" stroke-width="5" stroke-dasharray="10 10" opacity="0"/><path class="sh" d="M100 140H300M100 290H300" stroke="#111" stroke-width="16" stroke-linecap="round"/><path class="ar" d="M140 106L100 140L140 174M260 106L300 140L260 174M60 256L100 290L60 324M340 256L300 290L340 324" fill="none" stroke="#111" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><text x="200" y="86" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="30" fill="#8a93a6">A</text><text x="200" y="238" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="30" fill="#8a93a6">B</text></svg></button>
-<span class="lbl" id="cual-linea-lbl" aria-live="polite">Tócala y descúbrelo</span>
-</div>
-<div class="tx">
-<p class="k">Rompehielos visuales e interactivos</p>
-<h2 id="cual-linea-t"><span>TARJETA CUADRADA</span>¿Cuál línea es <em>más larga</em>?</h2>
-<p class="d">Dos líneas idénticas que parecen tener diferentes longitudes. Pregunta cuál es más larga, mídelas juntos y descubran que son iguales: las apariencias pueden engañarnos, pero la verdad de Dios permanece.</p>
-<div class="p3"><div><b>Rompehielo</b><span>¿Cuál línea es más larga?</span></div><div><b>Enseñanza</b><span>La verdad de Dios permanece</span></div><div><b>Versículo</b><span>Juan 17:17</span></div></div>
-<div class="acts">
-<a class="bt dl" href="/cual-linea/" target="_blank" rel="noopener">PERSONALIZA Y DESCARGA<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg><span style="position:absolute;left:-9999px"> (se abre en otra pestaña)</span></a>
-</div>
-<p class="meta">Gratis · PDF para imprimir o imagen para el celular · Incluye guía para la conversación</p>
-</div>
-</div>
-<script>
-(function(){var b=document.getElementById("cual-linea-cq"),l=document.getElementById("cual-linea-lbl");if(!b)return;var k=0,E=[["","Tócala y descúbrelo"],["mide","¡Miden lo mismo!"]];
-b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]}})();
-</script>
-</section>
-
-<section id="laberinto" class="rmjc rmrb inv" style="background:#f7f5f0" aria-labelledby="laberinto-t">
-<style>#laberinto .cq svg .so{transition:stroke-dashoffset 2.6s ease-in-out}#laberinto .cq.ver .so{stroke-dashoffset:0}</style>
-<div class="w">
-<div class="ilu">
-<button type="button" class="cq" id="laberinto-cq" aria-label="Laberinto. Tócalo para ver el camino"><svg viewBox="0 0 400 400" aria-hidden="true"><rect width="400" height="400" fill="#ffffff"/><path d="M72 40H360V360M328 360H40V40M72 40V72M72 72H104M136 72H168M200 72H232M264 40V72M232 72H264M296 72H328M40 104H72M104 72V104M136 72V104M168 72V104M168 104H200M232 72V104M296 72V104M264 104H296M328 104H360M104 104V136M72 136H104M104 136H136M168 104V136M200 104V136M200 136H232M264 104V136M232 136H264M296 104V136M296 136H328M40 168H72M72 168H104M136 136V168M136 168H168M168 168H200M200 168H232M232 168H264M328 136V168M296 168H328M72 168V200M136 168V200M104 200H136M168 200H200M200 200H232M232 200H264M296 168V200M264 200H296M104 200V232M72 232H104M104 232H136M136 232H168M200 200V232M168 232H200M232 232H264M264 232H296M328 200V232M296 232H328M40 264H72M72 264H104M136 232V264M168 264H200M232 232V264M200 264H232M264 264H296M328 232V264M104 264V296M136 264V296M136 296H168M168 296H200M232 264V296M296 264V296M328 264V296M296 296H328M72 296V328M104 296V328M104 328H136M136 328H168M168 328H200M232 296V328M200 328H232M264 296V328M264 328H296M296 328H328M328 328H360M72 328V360" fill="none" stroke="#0d1830" stroke-width="7" stroke-linecap="square"/><path class="so" d="M56.0 16L56.0 56.0L56.0 88.0L88.0 88.0L88.0 120.0L56.0 120.0L56.0 152.0L88.0 152.0L120.0 152.0L120.0 184.0L88.0 184.0L88.0 216.0L56.0 216.0L56.0 248.0L88.0 248.0L120.0 248.0L120.0 280.0L120.0 312.0L152.0 312.0L184.0 312.0L216.0 312.0L216.0 280.0L184.0 280.0L152.0 280.0L152.0 248.0L184.0 248.0L216.0 248.0L216.0 216.0L248.0 216.0L280.0 216.0L312.0 216.0L312.0 184.0L344.0 184.0L344.0 216.0L344.0 248.0L344.0 280.0L344.0 312.0L312.0 312.0L280.0 312.0L280.0 280.0L248.0 280.0L248.0 312.0L248.0 344.0L280.0 344.0L312.0 344.0L344.0 344.0L344.0 384" fill="none" stroke="#F5C518" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><text x="56" y="28" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="13" fill="#8a93a6">ENTRADA</text><text x="344" y="384" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="13" fill="#8a93a6">SALIDA</text></svg></button>
-<span class="lbl" id="laberinto-lbl" aria-live="polite">Toca para ver el camino</span>
-</div>
-<div class="tx">
-<p class="k">Rompehielos visuales e interactivos</p>
-<h2 id="laberinto-t"><span>TARJETA CUADRADA</span>Encuentra <em>el camino</em></h2>
-<p class="d">Una tarjeta con un pequeño laberinto. Reta a la persona: «¿Puedes encontrar la salida en diez segundos?». En la vida encontramos muchos caminos, pero Jesús nos muestra el camino al Padre.</p>
-<div class="p3"><div><b>Rompehielo</b><span>¿Encuentras la salida en 10 segundos?</span></div><div><b>Enseñanza</b><span>Jesús nos muestra el camino al Padre</span></div><div><b>Versículo</b><span>Juan 14:6</span></div></div>
-<div class="acts">
-<a class="bt dl" href="/laberinto/" target="_blank" rel="noopener">PERSONALIZA Y DESCARGA<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg><span style="position:absolute;left:-9999px"> (se abre en otra pestaña)</span></a>
-</div>
-<p class="meta">Gratis · PDF para imprimir o imagen para el celular · Incluye guía para la conversación</p>
-</div>
-</div>
-<script>
-(function(){var b=document.getElementById("laberinto-cq"),l=document.getElementById("laberinto-lbl");if(!b)return;var k=0,E=[["","Toca para ver el camino"],["ver","¡Jesús es el camino!"]];
-b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]}})();
-</script>
-</section>
-
-<section id="pieza-que-falta" class="rmjc rmrb " style="background:linear-gradient(180deg,#eef2fb 0%,#e4eaf7 100%)" aria-labelledby="pieza-que-falta-t">
-<style>#pieza-que-falta .cq.ok .pz{transform:translate(0,0) rotate(0)!important}</style>
-<div class="w">
-<div class="ilu">
-<button type="button" class="cq" id="pieza-que-falta-cq" aria-label="Rompecabezas con una pieza faltante. Tócalo para completarlo"><svg viewBox="0 0 400 400" aria-hidden="true"><rect width="400" height="400" fill="#ffffff"/><path d="M115 115L143.9 115.0C149.8 115.0 136.2 138.8 157.5 140.5C178.8 138.8 165.2 115.0 171.1 115.0L200.0 115.0L200.0 143.9C200.0 149.8 176.2 136.2 174.5 157.5C176.2 178.8 200.0 165.2 200.0 171.1L200.0 200.0L171.1 200.0C165.2 200.0 178.8 223.8 157.5 225.5C136.2 223.8 149.8 200.0 143.9 200.0L115.0 200.0L115.0 171.1C115.0 165.2 138.8 178.8 140.5 157.5C138.8 136.2 115.0 149.8 115.0 143.9L115.0 115.0Z" fill="#0d1830"/><path d="M30.0 115.0L58.9 115.0C64.8 115.0 51.2 138.8 72.5 140.5C93.8 138.8 80.2 115.0 86.1 115.0L115.0 115.0M115.0 115.0L143.9 115.0C149.8 115.0 136.2 138.8 157.5 140.5C178.8 138.8 165.2 115.0 171.1 115.0L200.0 115.0M200.0 115.0L228.9 115.0C234.8 115.0 221.2 91.2 242.5 89.5C263.8 91.2 250.2 115.0 256.1 115.0L285.0 115.0M285.0 115.0L313.9 115.0C319.9 115.0 306.2 91.2 327.5 89.5C348.8 91.2 335.1 115.0 341.1 115.0L370.0 115.0M30.0 200.0L58.9 200.0C64.8 200.0 51.2 223.8 72.5 225.5C93.8 223.8 80.2 200.0 86.1 200.0L115.0 200.0M115.0 200.0L143.9 200.0C149.8 200.0 136.2 223.8 157.5 225.5C178.8 223.8 165.2 200.0 171.1 200.0L200.0 200.0M200.0 200.0L228.9 200.0C234.8 200.0 221.2 176.2 242.5 174.5C263.8 176.2 250.2 200.0 256.1 200.0L285.0 200.0M285.0 200.0L313.9 200.0C319.9 200.0 306.2 176.2 327.5 174.5C348.8 176.2 335.1 200.0 341.1 200.0L370.0 200.0M30.0 285.0L58.9 285.0C64.8 285.0 51.2 308.8 72.5 310.5C93.8 308.8 80.2 285.0 86.1 285.0L115.0 285.0M115.0 285.0L143.9 285.0C149.8 285.0 136.2 308.8 157.5 310.5C178.8 308.8 165.2 285.0 171.1 285.0L200.0 285.0M200.0 285.0L228.9 285.0C234.8 285.0 221.2 261.2 242.5 259.5C263.8 261.2 250.2 285.0 256.1 285.0L285.0 285.0M285.0 285.0L313.9 285.0C319.9 285.0 306.2 261.2 327.5 259.5C348.8 261.2 335.1 285.0 341.1 285.0L370.0 285.0M115.0 30.0L115.0 58.9C115.0 64.8 91.2 51.2 89.5 72.5C91.2 93.8 115.0 80.2 115.0 86.1L115.0 115.0M200.0 30.0L200.0 58.9C200.0 64.8 223.8 51.2 225.5 72.5C223.8 93.8 200.0 80.2 200.0 86.1L200.0 115.0M285.0 30.0L285.0 58.9C285.0 64.8 308.8 51.2 310.5 72.5C308.8 93.8 285.0 80.2 285.0 86.1L285.0 115.0M115.0 115.0L115.0 143.9C115.0 149.8 138.8 136.2 140.5 157.5C138.8 178.8 115.0 165.2 115.0 171.1L115.0 200.0M200.0 115.0L200.0 143.9C200.0 149.8 176.2 136.2 174.5 157.5C176.2 178.8 200.0 165.2 200.0 171.1L200.0 200.0M285.0 115.0L285.0 143.9C285.0 149.8 308.8 136.2 310.5 157.5C308.8 178.8 285.0 165.2 285.0 171.1L285.0 200.0M115.0 200.0L115.0 228.9C115.0 234.8 138.8 221.2 140.5 242.5C138.8 263.8 115.0 250.2 115.0 256.1L115.0 285.0M200.0 200.0L200.0 228.9C200.0 234.8 223.8 221.2 225.5 242.5C223.8 263.8 200.0 250.2 200.0 256.1L200.0 285.0M285.0 200.0L285.0 228.9C285.0 234.8 308.8 221.2 310.5 242.5C308.8 263.8 285.0 250.2 285.0 256.1L285.0 285.0M115.0 285.0L115.0 313.9C115.0 319.9 91.2 306.2 89.5 327.5C91.2 348.8 115.0 335.1 115.0 341.1L115.0 370.0M200.0 285.0L200.0 313.9C200.0 319.9 223.8 306.2 225.5 327.5C223.8 348.8 200.0 335.1 200.0 341.1L200.0 370.0M285.0 285.0L285.0 313.9C285.0 319.9 261.2 306.2 259.5 327.5C261.2 348.8 285.0 335.1 285.0 341.1L285.0 370.0M30 30H370V370H30Z" fill="none" stroke="#b9c1d0" stroke-width="4"/><path class="pz" d="M115 115L143.9 115.0C149.8 115.0 136.2 138.8 157.5 140.5C178.8 138.8 165.2 115.0 171.1 115.0L200.0 115.0L200.0 143.9C200.0 149.8 176.2 136.2 174.5 157.5C176.2 178.8 200.0 165.2 200.0 171.1L200.0 200.0L171.1 200.0C165.2 200.0 178.8 223.8 157.5 225.5C136.2 223.8 149.8 200.0 143.9 200.0L115.0 200.0L115.0 171.1C115.0 165.2 138.8 178.8 140.5 157.5C138.8 136.2 115.0 149.8 115.0 143.9L115.0 115.0Z" fill="#F5C518" stroke="#b8860b" stroke-width="3" style="transform:translate(150px,170px) rotate(18deg);transform-origin:157px 157px"/></svg></button>
-<span class="lbl" id="pieza-que-falta-lbl" aria-live="polite">Toca para completarlo</span>
-</div>
-<div class="tx">
-<p class="k">Rompehielos visuales e interactivos</p>
-<h2 id="pieza-que-falta-t"><span>TARJETA CUADRADA</span>La pieza <em>que falta</em></h2>
-<p class="d">Un pequeño rompecabezas con una pieza faltante. Pregunta: «¿Qué le falta a este rompecabezas para estar completo?». Las posesiones y los logros no siempre satisfacen nuestras necesidades espirituales: en Cristo encontramos plenitud.</p>
-<div class="p3"><div><b>Rompehielo</b><span>¿Qué le falta para estar completo?</span></div><div><b>Enseñanza</b><span>En Cristo encontramos plenitud</span></div><div><b>Versículo</b><span>Colosenses 2:10</span></div></div>
-<div class="acts">
-<a class="bt dl" href="/pieza-que-falta/" target="_blank" rel="noopener">PERSONALIZA Y DESCARGA<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg><span style="position:absolute;left:-9999px"> (se abre en otra pestaña)</span></a>
-</div>
-<p class="meta">Gratis · PDF para imprimir o imagen para el celular · Incluye guía para la conversación</p>
-</div>
-</div>
-<script>
-(function(){var b=document.getElementById("pieza-que-falta-cq"),l=document.getElementById("pieza-que-falta-lbl");if(!b)return;var k=0,E=[["","Toca para completarlo"],["ok","¡Completo en Cristo!"]];
-b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]}})();
-</script>
-</section>
-
-<section id="orar-por-ti" class="rmjc rmrb inv" style="background:linear-gradient(180deg,#ffffff 0%,#f4f6fb 100%)" aria-labelledby="orar-por-ti-t">
-<style>#orar-por-ti .cq.esc .tx{opacity:1}#orar-por-ti .cq.esc .se{opacity:.9;transform:rotate(-12deg) scale(1)!important;transition-delay:.6s}</style>
-<div class="w">
-<div class="ilu">
-<button type="button" class="cq" id="orar-por-ti-cq" aria-label="Tarjeta de petición de oración. Tócala"><svg viewBox="0 0 400 400" aria-hidden="true"><rect width="400" height="400" fill="#ffffff"/><rect width="400" height="10" fill="#F5C518"/><text x="200" y="70" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="30" fill="#0d1830">¿Puedo orar por ti?</text><text x="36" y="130" font-family="Montserrat" font-weight="700" font-size="13" fill="#4a556b">¿POR QUÉ TE GUSTARÍA QUE OREMOS?</text><path d="M36 190H364M36 240H364M36 290H364M36 340H364" stroke="#c9cfdb" stroke-width="2"/><g class="tx" opacity="0" font-family="Covered By Your Grace,cursive" font-size="30" fill="#1d3a7a"><text x="40" y="182">Por la salud de mi mamá</text><text x="40" y="232">y por trabajo para mi familia.</text></g><g class="se" opacity="0" style="transform:rotate(-12deg) scale(1.4);transform-origin:300px 320px"><circle cx="300" cy="320" r="52" fill="none" stroke="#2f6fd6" stroke-width="5"/><text x="300" y="315" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="15" fill="#2f6fd6">ORAMOS</text><text x="300" y="335" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="15" fill="#2f6fd6">POR TI</text></g></svg></button>
-<span class="lbl" id="orar-por-ti-lbl" aria-live="polite">Toca la tarjeta</span>
-</div>
-<div class="tx">
-<p class="k">Rompehielos visuales e interactivos</p>
-<h2 id="orar-por-ti-t"><span>PETICIÓN DE ORACIÓN</span>¿Puedo <em>orar</em> por ti?</h2>
-<p class="d">Una tarjeta con espacio para escribir una petición de oración. Acércate con amor: «Estamos dedicando unos minutos a orar por las necesidades de las personas. ¿Hay algo por lo que te gustaría que oráramos?».</p>
-<div class="p3"><div><b>Rompehielo</b><span>¿Hay algo por lo que podamos orar?</span></div><div><b>Enseñanza</b><span>Dios escucha cada oración</span></div><div><b>Versículo</b><span>Filipenses 4:6</span></div></div>
-<div class="acts">
-<a class="bt dl" href="/orar-por-ti/" target="_blank" rel="noopener">PERSONALIZA Y DESCARGA<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg><span style="position:absolute;left:-9999px"> (se abre en otra pestaña)</span></a>
-</div>
-<p class="meta">Gratis · PDF para imprimir o imagen para el celular · Incluye guía para la conversación</p>
-</div>
-</div>
-<script>
-(function(){var b=document.getElementById("orar-por-ti-cq"),l=document.getElementById("orar-por-ti-lbl");if(!b)return;var k=0,E=[["","Toca la tarjeta"],["esc","¡Oramos por ti!"]];
-b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]}})();
-</script>
-</section>
-
-<section id="recarga-tu-vida" class="rmjc rmrb " style="background:#f7f5f0" aria-labelledby="recarga-tu-vida-t">
-<style>#recarga-tu-vida .cq svg .ca{transition:transform 1.8s ease-in-out,fill 1.8s}#recarga-tu-vida .cq.ok .ca{transform:scaleX(1)!important;fill:#4cc46a}#recarga-tu-vida .cq.ok .sp,#recarga-tu-vida .cq.ok .t1{opacity:0}#recarga-tu-vida .cq.ok .t2{opacity:1}</style>
-<div class="w">
-<div class="ilu">
-<button type="button" class="cq" id="recarga-tu-vida-cq" aria-label="Teléfono sin batería. Tócalo para recargarlo"><svg viewBox="0 0 400 400" aria-hidden="true"><rect width="400" height="400" fill="#f2f4f8"/><rect x="125" y="40" width="150" height="290" rx="26" fill="#1c2333"/><rect x="137" y="66" width="126" height="236" rx="8" fill="#4a5266"/><rect x="182" y="50" width="36" height="6" rx="3" fill="#7d859a"/><circle cx="200" cy="316" r="7" fill="#7d859a"/><rect x="152" y="157" width="86" height="52" rx="9" fill="none" stroke="#fff" stroke-width="8"/><rect x="240" y="172" width="10" height="22" rx="3" fill="#fff"/><rect class="ca" x="162" y="167" width="66" height="32" rx="4" fill="#e0452b" style="transform:scaleX(.13);transform-origin:162px 0"/><path class="sp" d="M176 18L183 30M200 12V28M224 18L217 30" stroke="#e0452b" stroke-width="7" stroke-linecap="round"/><text class="t1" x="200" y="372" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="27" fill="#0d1830">¿Sin batería?</text><text class="t2" x="200" y="372" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="27" fill="#2e9b4f" opacity="0">¡Recargado!</text></svg></button>
-<span class="lbl" id="recarga-tu-vida-lbl" aria-live="polite">Toca para recargar</span>
-</div>
-<div class="tx">
-<p class="k">Rompehielos visuales e interactivos</p>
-<h2 id="recarga-tu-vida-t"><span>TARJETA CUADRADA</span>Recarga <em>tu vida</em></h2>
-<p class="d">Una tarjeta con diseño de batería de teléfono: en un lado, descargada; en el otro, llena. Pregunta: «¿Qué haces cuando tu teléfono se queda sin batería? ¿Y cuando tú te quedas sin fuerzas?».</p>
-<div class="p3"><div><b>Rompehielo</b><span>¿Y cuando tú te quedas sin fuerzas?</span></div><div><b>Enseñanza</b><span>Dios nos da nuevas fuerzas</span></div><div><b>Versículo</b><span>Isaías 40:31</span></div></div>
-<div class="acts">
-<a class="bt dl" href="/recarga-tu-vida/" target="_blank" rel="noopener">PERSONALIZA Y DESCARGA<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg><span style="position:absolute;left:-9999px"> (se abre en otra pestaña)</span></a>
-</div>
-<p class="meta">Gratis · PDF para imprimir o imagen para el celular · Incluye guía para la conversación</p>
-</div>
-</div>
-<script>
-(function(){var b=document.getElementById("recarga-tu-vida-cq"),l=document.getElementById("recarga-tu-vida-lbl");if(!b)return;var k=0,E=[["","Toca para recargar"],["ok","¡Dios recarga tu vida!"]];
-b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]}})();
-</script>
-</section>
-
-<section id="llave-esperanza" class="rmjc rmrb inv" style="background:linear-gradient(180deg,#eef2fb 0%,#e4eaf7 100%)" aria-labelledby="llave-esperanza-t">
-<style>#llave-esperanza .cq.ab .ky{transform:translate(32px,48px) rotate(-90deg) scale(.42)!important}#llave-esperanza .cq.ab .sk{transform:translateY(-34px);transition-delay:.8s}</style>
-<div class="w">
-<div class="ilu">
-<button type="button" class="cq" id="llave-esperanza-cq" aria-label="Llave y candado. Tócalos para abrir"><svg viewBox="0 0 400 400" aria-hidden="true"><rect width="400" height="400" fill="#0d1830"/><path class="sk" d="M250 190V140A60 60 0 0 1 370 140V190" fill="none" stroke="#c9cfdb" stroke-width="22"/><rect x="230" y="185" width="160" height="150" rx="22" fill="#F5C518"/><circle cx="310" cy="245" r="16" fill="#0d1830"/><rect x="302" y="250" width="16" height="40" rx="6" fill="#0d1830"/><g class="ky" style="transform:translate(-120px,48px) rotate(-90deg) scale(.42);transform-origin:200px 200px"><path d="M200 25A105 105 0 1 1 199.9 25ZM170 228H230V292H272V318H230V338H262V362H230V372Q230 390 200 390Q170 390 170 372Z" fill="#e8b93a" stroke="#8a6410" stroke-width="6"/></g></svg></button>
-<span class="lbl" id="llave-esperanza-lbl" aria-live="polite">Toca para abrir</span>
-</div>
-<div class="tx">
-<p class="k">Rompehielos visuales e interactivos</p>
-<h2 id="llave-esperanza-t"><span>TARJETA TROQUELADA</span>La llave de <em>la esperanza</em></h2>
-<p class="d">Una tarjeta con forma de llave y un mensaje: «Cuando todas las puertas parecen cerradas, Jesús sigue siendo el camino». Pregunta: «¿Qué puerta te gustaría que Dios abriera en tu vida?».</p>
-<div class="p3"><div><b>Rompehielo</b><span>¿Qué puerta quieres que Dios abra?</span></div><div><b>Mensaje</b><span>Jesús sigue siendo el camino</span></div><div><b>Versículo</b><span>Juan 10:9</span></div></div>
-<div class="acts">
-<a class="bt dl" href="/llave-esperanza/" target="_blank" rel="noopener">PERSONALIZA Y DESCARGA<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg><span style="position:absolute;left:-9999px"> (se abre en otra pestaña)</span></a>
-</div>
-<p class="meta">Gratis · PDF para imprimir o imagen para el celular · Incluye guía para la conversación</p>
-</div>
-</div>
-<script>
-(function(){var b=document.getElementById("llave-esperanza-cq"),l=document.getElementById("llave-esperanza-lbl");if(!b)return;var k=0,E=[["","Toca para abrir"],["ab","¡Jesús abre la puerta!"]];
-b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]}})();
-</script>
-</section>
-
-<section id="cual-es-tu-norte" class="rmjc rmrb dk" aria-labelledby="cual-es-tu-norte-t">
-<style>#cual-es-tu-norte .cq svg .ag{transition:transform 2.4s cubic-bezier(.2,1.4,.4,1)}#cual-es-tu-norte .cq.n .ag{transform:rotate(720deg)!important}</style>
-<div class="w">
-<div class="ilu">
-<button type="button" class="cq" id="cual-es-tu-norte-cq" aria-label="Brújula. Tócala para que la aguja busque el norte"><svg viewBox="0 0 400 400" aria-hidden="true"><rect width="400" height="400" fill="#1d3a7a"/><circle cx="200" cy="200" r="150" fill="#c9cfdb"/><circle cx="200" cy="34" r="14" fill="none" stroke="#c9cfdb" stroke-width="7"/><circle cx="200" cy="200" r="128" fill="#f7f8fb"/><g stroke="#0d1830" stroke-width="2"><path d="M200.0 88.0L200.0 104.0"/><path d="M219.4 89.7L218.1 97.6"/><path d="M238.3 94.8L235.6 102.3"/><path d="M256.0 103.0L252.0 109.9"/><path d="M272.0 114.2L266.8 120.3"/><path d="M285.8 128.0L279.7 133.2"/><path d="M297.0 144.0L290.1 148.0"/><path d="M305.2 161.7L297.7 164.4"/><path d="M310.3 180.6L302.4 181.9"/><path d="M312.0 200.0L296.0 200.0"/><path d="M310.3 219.4L302.4 218.1"/><path d="M305.2 238.3L297.7 235.6"/><path d="M297.0 256.0L290.1 252.0"/><path d="M285.8 272.0L279.7 266.8"/><path d="M272.0 285.8L266.9 279.7"/><path d="M256.0 297.0L252.0 290.1"/><path d="M238.3 305.2L235.6 297.7"/><path d="M219.4 310.3L218.1 302.4"/><path d="M200.0 312.0L200.0 296.0"/><path d="M180.6 310.3L181.9 302.4"/><path d="M161.7 305.2L164.4 297.7"/><path d="M144.0 297.0L148.0 290.1"/><path d="M128.0 285.8L133.2 279.7"/><path d="M114.2 272.0L120.3 266.9"/><path d="M103.0 256.0L109.9 252.0"/><path d="M94.8 238.3L102.3 235.6"/><path d="M89.7 219.4L97.6 218.1"/><path d="M88.0 200.0L104.0 200.0"/><path d="M89.7 180.6L97.6 181.9"/><path d="M94.8 161.7L102.3 164.4"/><path d="M103.0 144.0L109.9 148.0"/><path d="M114.2 128.0L120.3 133.2"/><path d="M128.0 114.2L133.1 120.3"/><path d="M144.0 103.0L148.0 109.9"/><path d="M161.7 94.8L164.4 102.3"/><path d="M180.6 89.7L181.9 97.6"/></g><g font-family="Montserrat" font-weight="800" font-size="26" fill="#0d1830" text-anchor="middle"><text x="200" y="146">N</text><text x="200" y="276">S</text><text x="268" y="209">E</text><text x="132" y="209">O</text></g><g class="ag" style="transform:rotate(-130deg);transform-origin:200px 200px"><path d="M200 140L211 200H189Z" fill="#e0452b"/><path d="M200 260L211 200H189Z" fill="#0d1830"/></g><circle cx="200" cy="200" r="8" fill="#F5C518"/></svg></button>
-<span class="lbl" id="cual-es-tu-norte-lbl" aria-live="polite">Toca la brújula</span>
-</div>
-<div class="tx">
-<p class="k">Rompehielos visuales e interactivos</p>
-<h2 id="cual-es-tu-norte-t"><span>TARJETA CUADRADA</span>¿Cuál es <em>tu norte</em>?</h2>
-<p class="d">Una tarjeta con una brújula y una pregunta. Rompe el hielo con: «¿Sabes por qué la brújula siempre apunta al norte?». Así como la brújula siempre vuelve a señalar el norte, la Biblia es una guía segura para nuestras decisiones.</p>
-<div class="p3"><div><b>Rompehielo</b><span>¿Por qué la brújula apunta al norte?</span></div><div><b>Enseñanza</b><span>La Biblia guía nuestras decisiones</span></div><div><b>Versículo</b><span>Salmos 119:105</span></div></div>
-<div class="acts">
-<a class="bt dl" href="/cual-es-tu-norte/" target="_blank" rel="noopener">PERSONALIZA Y DESCARGA<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg><span style="position:absolute;left:-9999px"> (se abre en otra pestaña)</span></a>
-</div>
-<p class="meta">Gratis · PDF para imprimir o imagen para el celular · Incluye guía para la conversación</p>
-</div>
-</div>
-<script>
-(function(){var b=document.getElementById("cual-es-tu-norte-cq"),l=document.getElementById("cual-es-tu-norte-lbl");if(!b)return;var k=0,E=[["","Toca la brújula"],["n","¡Siempre apunta al norte!"]];
-b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]}})();
-</script>
 </section>
 
 <section class="rmtx" aria-label="Colección de textos misioneros" aria-live="polite">
