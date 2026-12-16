@@ -6,7 +6,7 @@
   var PW = 215.9, PH = 279.4, S = 82;
   var TEMAS = {
     clasico: { cara: "#f2f4f8", copa: "#1c2333", letra: "#6b7488", fondo: "#0d1830", acento: "#4cc46a" },
-    azul:    { cara: "#0d1830", copa: "#26365f", letra: "#9fb0d0", fondo: "#0d1830", acento: "#4cc46a" },
+    azul:    { cara: "#0d1830", copa: "#26365f", tel: ["#e3e8f1", "#2a3a63", "#9aa3b5"], letra: "#9fb0d0", fondo: "#0d1830", acento: "#4cc46a" },
     dorado:  { cara: "#fbf5e2", copa: "#1c2333", letra: "#a3884a", fondo: "#0d1830", acento: "#F2C230" }
   };
 
@@ -34,10 +34,11 @@
     ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
   }
   // phone with a battery icon; nivel 0..1, colour of the charge
-  function telefono(ctx, nivel, color) {
-    ctx.fillStyle = "#1c2333"; redondo(ctx, 125, 40, 150, 290, 26); ctx.fill();
-    ctx.fillStyle = "#4a5266"; redondo(ctx, 137, 66, 126, 236, 8); ctx.fill();
-    ctx.fillStyle = "#7d859a"; redondo(ctx, 182, 50, 36, 6, 3); ctx.fill();
+  function telefono(ctx, nivel, color, t) {
+    var k = (t && t.tel) || ["#1c2333", "#4a5266", "#7d859a"];
+    ctx.fillStyle = k[0]; redondo(ctx, 125, 40, 150, 290, 26); ctx.fill();
+    ctx.fillStyle = k[1]; redondo(ctx, 137, 66, 126, 236, 8); ctx.fill();
+    ctx.fillStyle = k[2]; redondo(ctx, 182, 50, 36, 6, 3); ctx.fill();
     ctx.beginPath(); ctx.arc(200, 316, 7, 0, 7); ctx.fill();
     ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 8; redondo(ctx, 152, 157, 86, 52, 9); ctx.stroke();
     ctx.fillStyle = "#ffffff"; redondo(ctx, 240, 172, 10, 22, 3); ctx.fill();
@@ -48,7 +49,7 @@
     ctx.save(); redondo(ctx, x, y, s, s, 0); ctx.clip();
     ctx.fillStyle = t.cara; ctx.fillRect(x, y, s, s);
     ctx.translate(x, y); ctx.scale(s / 400, s / 400);
-    telefono(ctx, CARGA, "#e0452b");
+    telefono(ctx, CARGA, "#e0452b", t);
     ctx.strokeStyle = "#e0452b"; ctx.lineWidth = 7; ctx.lineCap = "round";
     ctx.beginPath(); ctx.moveTo(176, 18); ctx.lineTo(183, 30); ctx.moveTo(200, 12); ctx.lineTo(200, 28); ctx.moveTo(224, 18); ctx.lineTo(217, 30); ctx.stroke();
     ctx.fillStyle = t.cara === "#0d1830" ? "#ffffff" : "#0d1830"; ctx.textAlign = "center";
