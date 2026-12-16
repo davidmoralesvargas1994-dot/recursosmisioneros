@@ -600,7 +600,7 @@ m.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.prev
 <script>
 (function(){var b=document.getElementById("laberinto-cq"),l=document.getElementById("laberinto-lbl");if(!b)return;var k=0,E=[["","Toca para ver el camino"],["ver","¡Jesús es el camino!"]];
 b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]};l.style.cursor="pointer";l.onclick=function(){b.click()};
-function pon(i){k=i;b.className="cq "+E[k][0];l.textContent=E[k][1]}var sec=b.closest("section"),ta,iv;if(sec&&sec.id!=="laberinto")sec.addEventListener("rhc-on",function(){clearTimeout(ta);clearInterval(iv);pon(0);ta=setTimeout(function(){pon(1);iv=setInterval(function(){if(!sec.classList.contains("on")){clearInterval(iv);pon(0);return}pon(k?0:1)},3000)},800)});})();
+function pon(i){k=i;b.className="cq "+E[k][0];l.textContent=E[k][1]}var sec=b.closest("section"),ta,iv;if(sec&&sec.id!=="laberinto"&&sec.id!=="orar-por-ti")sec.addEventListener("rhc-on",function(){clearTimeout(ta);clearInterval(iv);pon(0);ta=setTimeout(function(){pon(1);iv=setInterval(function(){if(!sec.classList.contains("on")){clearInterval(iv);pon(0);return}pon(k?0:1)},3000)},800)});})();
 </script>
 <script>
 /* maze: a pencil walks the only path and draws it in gold */
@@ -817,7 +817,7 @@ function pon(i){k=i;b.className="cq "+E[k][0];l.textContent=E[k][1]}var sec=b.cl
 <script>
 (function(){var b=document.getElementById("cual-linea-cq"),l=document.getElementById("cual-linea-lbl");if(!b)return;var k=0,E=[["","Tócala y descúbrelo"],["mide","¡Miden lo mismo!"]];
 b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]};l.style.cursor="pointer";l.onclick=function(){b.click()};
-function pon(i){k=i;b.className="cq "+E[k][0];l.textContent=E[k][1]}var sec=b.closest("section"),ta,iv;if(sec&&sec.id!=="laberinto")sec.addEventListener("rhc-on",function(){clearTimeout(ta);clearInterval(iv);pon(0);ta=setTimeout(function(){pon(1);iv=setInterval(function(){if(!sec.classList.contains("on")){clearInterval(iv);pon(0);return}pon(k?0:1)},3000)},800)});})();
+function pon(i){k=i;b.className="cq "+E[k][0];l.textContent=E[k][1]}var sec=b.closest("section"),ta,iv;if(sec&&sec.id!=="laberinto"&&sec.id!=="orar-por-ti")sec.addEventListener("rhc-on",function(){clearTimeout(ta);clearInterval(iv);pon(0);ta=setTimeout(function(){pon(1);iv=setInterval(function(){if(!sec.classList.contains("on")){clearInterval(iv);pon(0);return}pon(k?0:1)},3000)},800)});})();
 </script>
 </section>
 <section id="pieza-que-falta" class="rmjc rmrb inv" style="background:linear-gradient(180deg,#eef2fb 0%,#e4eaf7 100%)" aria-labelledby="pieza-que-falta-t">
@@ -841,14 +841,14 @@ function pon(i){k=i;b.className="cq "+E[k][0];l.textContent=E[k][1]}var sec=b.cl
 <script>
 (function(){var b=document.getElementById("pieza-que-falta-cq"),l=document.getElementById("pieza-que-falta-lbl");if(!b)return;var k=0,E=[["","Toca para completarlo"],["ok","¡Completo en Cristo!"]];
 b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]};l.style.cursor="pointer";l.onclick=function(){b.click()};
-function pon(i){k=i;b.className="cq "+E[k][0];l.textContent=E[k][1]}var sec=b.closest("section"),ta,iv;if(sec&&sec.id!=="laberinto")sec.addEventListener("rhc-on",function(){clearTimeout(ta);clearInterval(iv);pon(0);ta=setTimeout(function(){pon(1);iv=setInterval(function(){if(!sec.classList.contains("on")){clearInterval(iv);pon(0);return}pon(k?0:1)},3000)},800)});})();
+function pon(i){k=i;b.className="cq "+E[k][0];l.textContent=E[k][1]}var sec=b.closest("section"),ta,iv;if(sec&&sec.id!=="laberinto"&&sec.id!=="orar-por-ti")sec.addEventListener("rhc-on",function(){clearTimeout(ta);clearInterval(iv);pon(0);ta=setTimeout(function(){pon(1);iv=setInterval(function(){if(!sec.classList.contains("on")){clearInterval(iv);pon(0);return}pon(k?0:1)},3000)},800)});})();
 </script>
 </section>
-<section id="orar-por-ti" class="rmjc rmrb inv" style="background:linear-gradient(180deg,#ffffff 0%,#f4f6fb 100%)" aria-labelledby="orar-por-ti-t">
-<style>#orar-por-ti .cq.esc .tx{opacity:1}#orar-por-ti .cq.esc .se{opacity:.9;transform:rotate(-12deg) scale(1)!important;transition-delay:.6s}</style>
+<section id="orar-por-ti" data-t="7000" class="rmjc rmrb " style="background:linear-gradient(180deg,#ffffff 0%,#f4f6fb 100%)" aria-labelledby="orar-por-ti-t">
+<style>#orar-por-ti .cq svg .tx,#orar-por-ti .cq svg .lp,#orar-por-ti .cq svg rect{transition:none}#orar-por-ti .cq.esc .se{opacity:.9;transform:rotate(-12deg) scale(1)!important;transition-delay:.6s}</style>
 <div class="w">
 <div class="ilu">
-<button type="button" class="cq" id="orar-por-ti-cq" aria-label="Tarjeta de petición de oración. Tócala"><svg viewBox="0 0 400 400" aria-hidden="true"><rect width="400" height="400" fill="#ffffff"/><rect width="400" height="10" fill="#F5C518"/><text x="200" y="70" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="30" fill="#0d1830">¿Puedo orar por ti?</text><text x="36" y="130" font-family="Montserrat" font-weight="700" font-size="13" fill="#4a556b">¿POR QUÉ TE GUSTARÍA QUE OREMOS?</text><path d="M36 190H364M36 240H364M36 290H364M36 340H364" stroke="#c9cfdb" stroke-width="2"/><g class="tx" opacity="0" font-family="Covered By Your Grace,cursive" font-size="30" fill="#1d3a7a"><text x="40" y="182">Por la salud de mi mamá</text><text x="40" y="232">y por trabajo para mi familia.</text></g><g class="se" opacity="0" style="transform:rotate(-12deg) scale(1.4);transform-origin:300px 320px"><circle cx="300" cy="320" r="52" fill="none" stroke="#2f6fd6" stroke-width="5"/><text x="300" y="315" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="15" fill="#2f6fd6">ORAMOS</text><text x="300" y="335" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="15" fill="#2f6fd6">POR TI</text></g></svg></button>
+<button type="button" class="cq" id="orar-por-ti-cq" aria-label="Tarjeta de petición de oración. Tócala"><svg viewBox="0 0 400 400" aria-hidden="true"><rect width="400" height="400" fill="#ffffff"/><rect width="400" height="10" fill="#F5C518"/><text x="200" y="70" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="30" fill="#0d1830">¿Puedo orar por ti?</text><text x="36" y="130" font-family="Montserrat" font-weight="700" font-size="13" fill="#4a556b">¿POR QUÉ TE GUSTARÍA QUE OREMOS?</text><path d="M36 190H364M36 240H364M36 290H364M36 340H364" stroke="#c9cfdb" stroke-width="2"/><defs><clipPath id="orc"><rect class="c1" x="34" y="148" width="0" height="46"/><rect class="c2" x="34" y="198" width="0" height="46"/></clipPath></defs><g class="tx" clip-path="url(#orc)" font-family="Covered By Your Grace,cursive" font-size="30" fill="#1d3a7a"><text x="40" y="182">Por la salud de mi mamá</text><text x="40" y="232">y por trabajo para mi familia.</text></g><g class="se" opacity="0" style="transform:rotate(-12deg) scale(1.4);transform-origin:300px 320px"><circle cx="300" cy="320" r="52" fill="none" stroke="#2f6fd6" stroke-width="5"/><text x="300" y="315" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="15" fill="#2f6fd6">ORAMOS</text><text x="300" y="335" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="15" fill="#2f6fd6">POR TI</text></g><g class="lp" opacity="0"><g transform="rotate(32)"><path d="M0 0L-6 -15H6Z" fill="#f2d29b"/><path d="M0 0L-2.4 -6H2.4Z" fill="#1d3a7a"/><rect x="-6" y="-62" width="12" height="47" fill="#F5C518" stroke="#b8860b" stroke-width="1.5"/><rect x="-6" y="-70" width="12" height="8" fill="#c9cfdb"/><rect x="-6" y="-80" width="12" height="10" rx="3" fill="#e88a8a"/></g></g></svg></button>
 <span class="lbl" id="orar-por-ti-lbl" aria-live="polite">Toca la tarjeta</span>
 </div>
 <div class="tx">
@@ -865,7 +865,23 @@ function pon(i){k=i;b.className="cq "+E[k][0];l.textContent=E[k][1]}var sec=b.cl
 <script>
 (function(){var b=document.getElementById("orar-por-ti-cq"),l=document.getElementById("orar-por-ti-lbl");if(!b)return;var k=0,E=[["","Toca la tarjeta"],["esc","¡Oramos por ti!"]];
 b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]};l.style.cursor="pointer";l.onclick=function(){b.click()};
-function pon(i){k=i;b.className="cq "+E[k][0];l.textContent=E[k][1]}var sec=b.closest("section"),ta,iv;if(sec&&sec.id!=="laberinto")sec.addEventListener("rhc-on",function(){clearTimeout(ta);clearInterval(iv);pon(0);ta=setTimeout(function(){pon(1);iv=setInterval(function(){if(!sec.classList.contains("on")){clearInterval(iv);pon(0);return}pon(k?0:1)},3000)},800)});})();
+function pon(i){k=i;b.className="cq "+E[k][0];l.textContent=E[k][1]}var sec=b.closest("section"),ta,iv;if(sec&&sec.id!=="laberinto"&&sec.id!=="orar-por-ti")sec.addEventListener("rhc-on",function(){clearTimeout(ta);clearInterval(iv);pon(0);ta=setTimeout(function(){pon(1);iv=setInterval(function(){if(!sec.classList.contains("on")){clearInterval(iv);pon(0);return}pon(k?0:1)},3000)},800)});})();
+</script>
+<script>
+/* prayer card: a pencil writes the request line by line, then the stamp appears */
+(function(){var b=document.getElementById("orar-por-ti-cq"),l=document.getElementById("orar-por-ti-lbl");if(!b)return;
+var c1=b.querySelector(".c1"),c2=b.querySelector(".c2"),lp=b.querySelector(".lp"),raf,on=false;
+var L=[{r:c1,y:184,w:340},{r:c2,y:234,w:362}];
+function reset(){cancelAnimationFrame(raf);c1.setAttribute("width",0);c2.setAttribute("width",0);lp.setAttribute("opacity",0);b.className="cq";l.textContent="Toca la tarjeta";on=false}
+function escribir(){reset();on=true;l.textContent="Escribiendo…";lp.setAttribute("opacity",1);var i=0,t0=null,D=[1700,1900];
+ function f(ts){if(!t0)t0=ts;var e=Math.min(1,(ts-t0)/D[i]),w=L[i].w*e;L[i].r.setAttribute("width",w);
+  var x=38+w,y=L[i].y+Math.sin(ts/45)*3;lp.setAttribute("transform","translate("+x.toFixed(1)+","+y.toFixed(1)+")");
+  if(e<1){raf=requestAnimationFrame(f);return}
+  i++;t0=null;if(i<L.length){raf=requestAnimationFrame(f);return}
+  lp.setAttribute("opacity",0);b.className="cq esc";l.textContent="¡Oramos por ti!"}
+ raf=requestAnimationFrame(f)}
+b.onclick=function(){if(on&&b.classList.contains("esc"))reset();else escribir()};l.onclick=function(){b.click()};
+var sec=b.closest("section"),ta;if(sec)sec.addEventListener("rhc-on",function(){clearTimeout(ta);reset();ta=setTimeout(escribir,500)});reset();})();
 </script>
 </section>
 <section id="recarga-tu-vida" class="rmjc rmrb " style="background:#f7f5f0" aria-labelledby="recarga-tu-vida-t">
@@ -889,7 +905,7 @@ function pon(i){k=i;b.className="cq "+E[k][0];l.textContent=E[k][1]}var sec=b.cl
 <script>
 (function(){var b=document.getElementById("recarga-tu-vida-cq"),l=document.getElementById("recarga-tu-vida-lbl");if(!b)return;var k=0,E=[["","Toca para recargar"],["ok","¡Dios recarga tu vida!"]];
 b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]};l.style.cursor="pointer";l.onclick=function(){b.click()};
-function pon(i){k=i;b.className="cq "+E[k][0];l.textContent=E[k][1]}var sec=b.closest("section"),ta,iv;if(sec&&sec.id!=="laberinto")sec.addEventListener("rhc-on",function(){clearTimeout(ta);clearInterval(iv);pon(0);ta=setTimeout(function(){pon(1);iv=setInterval(function(){if(!sec.classList.contains("on")){clearInterval(iv);pon(0);return}pon(k?0:1)},3000)},800)});})();
+function pon(i){k=i;b.className="cq "+E[k][0];l.textContent=E[k][1]}var sec=b.closest("section"),ta,iv;if(sec&&sec.id!=="laberinto"&&sec.id!=="orar-por-ti")sec.addEventListener("rhc-on",function(){clearTimeout(ta);clearInterval(iv);pon(0);ta=setTimeout(function(){pon(1);iv=setInterval(function(){if(!sec.classList.contains("on")){clearInterval(iv);pon(0);return}pon(k?0:1)},3000)},800)});})();
 </script>
 </section>
 <section id="llave-esperanza" class="rmjc rmrb inv" style="background:linear-gradient(180deg,#eef2fb 0%,#e4eaf7 100%)" aria-labelledby="llave-esperanza-t">
@@ -913,7 +929,7 @@ function pon(i){k=i;b.className="cq "+E[k][0];l.textContent=E[k][1]}var sec=b.cl
 <script>
 (function(){var b=document.getElementById("llave-esperanza-cq"),l=document.getElementById("llave-esperanza-lbl");if(!b)return;var k=0,E=[["","Toca para abrir"],["ab","¡Jesús abre la puerta!"]];
 b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]};l.style.cursor="pointer";l.onclick=function(){b.click()};
-function pon(i){k=i;b.className="cq "+E[k][0];l.textContent=E[k][1]}var sec=b.closest("section"),ta,iv;if(sec&&sec.id!=="laberinto")sec.addEventListener("rhc-on",function(){clearTimeout(ta);clearInterval(iv);pon(0);ta=setTimeout(function(){pon(1);iv=setInterval(function(){if(!sec.classList.contains("on")){clearInterval(iv);pon(0);return}pon(k?0:1)},3000)},800)});})();
+function pon(i){k=i;b.className="cq "+E[k][0];l.textContent=E[k][1]}var sec=b.closest("section"),ta,iv;if(sec&&sec.id!=="laberinto"&&sec.id!=="orar-por-ti")sec.addEventListener("rhc-on",function(){clearTimeout(ta);clearInterval(iv);pon(0);ta=setTimeout(function(){pon(1);iv=setInterval(function(){if(!sec.classList.contains("on")){clearInterval(iv);pon(0);return}pon(k?0:1)},3000)},800)});})();
 </script>
 </section>
 <section id="cual-es-tu-norte" class="rmjc rmrb dk" aria-labelledby="cual-es-tu-norte-t">
@@ -937,7 +953,7 @@ function pon(i){k=i;b.className="cq "+E[k][0];l.textContent=E[k][1]}var sec=b.cl
 <script>
 (function(){var b=document.getElementById("cual-es-tu-norte-cq"),l=document.getElementById("cual-es-tu-norte-lbl");if(!b)return;var k=0,E=[["","Toca la brújula"],["n","¡Siempre apunta al norte!"]];
 b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]};l.style.cursor="pointer";l.onclick=function(){b.click()};
-function pon(i){k=i;b.className="cq "+E[k][0];l.textContent=E[k][1]}var sec=b.closest("section"),ta,iv;if(sec&&sec.id!=="laberinto")sec.addEventListener("rhc-on",function(){clearTimeout(ta);clearInterval(iv);pon(0);ta=setTimeout(function(){pon(1);iv=setInterval(function(){if(!sec.classList.contains("on")){clearInterval(iv);pon(0);return}pon(k?0:1)},3000)},800)});})();
+function pon(i){k=i;b.className="cq "+E[k][0];l.textContent=E[k][1]}var sec=b.closest("section"),ta,iv;if(sec&&sec.id!=="laberinto"&&sec.id!=="orar-por-ti")sec.addEventListener("rhc-on",function(){clearTimeout(ta);clearInterval(iv);pon(0);ta=setTimeout(function(){pon(1);iv=setInterval(function(){if(!sec.classList.contains("on")){clearInterval(iv);pon(0);return}pon(k?0:1)},3000)},800)});})();
 </script>
 </section>
 <div class="ft">
