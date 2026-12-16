@@ -122,6 +122,12 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
 <button type="button" data-c="azul" aria-pressed="false"><svg viewBox="0 0 400 400" aria-hidden="true"><rect width="400" height="400" fill="#1d3a7a"/><circle cx="200" cy="200" r="150" fill="#c9cfdb"/><circle cx="200" cy="200" r="128" fill="#f7f8fb"/><path d="M200 120L218 200H182Z" fill="#e0452b"/><path d="M200 280L218 200H182Z" fill="#0d1830"/></svg>Azul</button>
 <button type="button" data-c="dorado" aria-pressed="false"><svg viewBox="0 0 400 400" aria-hidden="true"><rect width="400" height="400" fill="#fbf5e2"/><circle cx="200" cy="200" r="150" fill="#c9cfdb"/><circle cx="200" cy="200" r="128" fill="#f7f8fb"/><path d="M200 120L218 200H182Z" fill="#e0452b"/><path d="M200 280L218 200H182Z" fill="#0d1830"/></svg>Crema</button>
 </div>
+<label style="margin-top:-4px">Color del reverso</label>
+<div class="qv-temas qv-rev" role="group" aria-label="Color del reverso">
+<button type="button" data-r="azul" aria-pressed="true"><i style="display:block;width:54px;height:40px;border-radius:8px;background:#0d1830;border:1px solid rgba(255,255,255,.3)"></i>Azul oscuro</button>
+<button type="button" data-r="blanco" aria-pressed="false"><i style="display:block;width:54px;height:40px;border-radius:8px;background:#ffffff"></i>Blanco</button>
+<button type="button" data-r="crema" aria-pressed="false"><i style="display:block;width:54px;height:40px;border-radius:8px;background:#fbf5e2"></i>Crema</button>
+</div>
 <div class="paso"><span>2</span>Tus datos para el reverso</div>
 <p class="ayuda" style="margin:-6px 0 0">Son opcionales. Si escribes tu WhatsApp, el reverso lleva un código QR que abre un chat contigo.</p>
 <label>Tu nombre <span style="font-weight:400">(opcional)</span>
@@ -237,15 +243,15 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
 <script>document.querySelectorAll(".pfb .foto").forEach(function(f){f.addEventListener("click",function(){f.classList.toggle("flota")})});</script>
 </footer>
 <script src="qrcode.js"></script>
-<script src="norte.js?v=10"></script>
+<script src="norte.js?v=11"></script>
 <script src="jspdf.umd.min.js"></script>
 <script>
 (function () {
   "use strict";
   function $(id) { return document.getElementById(id); }
-  var color = "clasico";
+  var color = "clasico", rev = "azul";
   $("msg").value = TuNorte.MSG;
-  function datos() { return { nombre: $("nombre").value.trim(), tel: $("tel").value.trim(), msg: $("msg").value, color: color }; }
+  function datos() { return { nombre: $("nombre").value.trim(), tel: $("tel").value.trim(), msg: $("msg").value, color: color, rev: rev }; }
   function dibujar() {
     TuNorte.cargar().then(function () {
       var d = datos();
@@ -256,8 +262,11 @@ input:focus{outline:2px solid #2b4c9b;outline-offset:1px}
     });
   }
   $("nombre").oninput = $("tel").oninput = $("msg").oninput = dibujar;
-  [].forEach.call(document.querySelectorAll(".qv-temas button"), function (b) {
-    b.onclick = function () { color = b.getAttribute("data-c"); [].forEach.call(document.querySelectorAll(".qv-temas button"), function (x) { x.setAttribute("aria-pressed", x === b); }); dibujar(); };
+  [].forEach.call(document.querySelectorAll(".qv-temas:not(.qv-rev) button"), function (b) {
+    b.onclick = function () { color = b.getAttribute("data-c"); [].forEach.call(document.querySelectorAll(".qv-temas:not(.qv-rev) button"), function (x) { x.setAttribute("aria-pressed", x === b); }); dibujar(); };
+  });
+  [].forEach.call(document.querySelectorAll(".qv-rev button"), function (b) {
+    b.onclick = function () { rev = b.getAttribute("data-r"); [].forEach.call(document.querySelectorAll(".qv-rev button"), function (x) { x.setAttribute("aria-pressed", x === b); }); dibujar(); };
   });
   function guardar(blob, nombre) {
     if (/\.pdf$/i.test(nombre)) blob = new Blob([blob], { type: "application/octet-stream" });   // iPhone saves instead of only previewing

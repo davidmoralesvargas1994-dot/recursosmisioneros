@@ -599,7 +599,8 @@ m.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.prev
 </div>
 <script>
 (function(){var b=document.getElementById("laberinto-cq"),l=document.getElementById("laberinto-lbl");if(!b)return;var k=0,E=[["","Toca para ver el camino"],["ver","¡Jesús es el camino!"]];
-b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]};l.style.cursor="pointer";l.onclick=function(){b.click()}})();
+b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]};l.style.cursor="pointer";l.onclick=function(){b.click()};
+function pon(i){k=i;b.className="cq "+E[k][0];l.textContent=E[k][1]}var sec=b.closest("section"),ta;if(sec&&sec.id!=="laberinto")sec.addEventListener("rhc-on",function(){clearTimeout(ta);pon(0);ta=setTimeout(function(){pon(1)},800)});})();
 </script>
 <script>
 /* maze: a pencil walks the only path and draws it in gold */
@@ -613,7 +614,7 @@ b.addEventListener("click",function(){setTimeout(function(){if(b.classList.conta
 var sec=b.closest("section"),ta;if(sec)sec.addEventListener("rhc-on",function(){clearTimeout(ta);reset();ta=setTimeout(dibujar,500)});})();
 </script>
 </section>
-<section id="que-ves-primero" class="rmjc rmqv" aria-labelledby="rmqv-t">
+<section id="que-ves-primero" data-t="6000" class="rmjc rmqv" aria-labelledby="rmqv-t">
 <style>
 .rmqv{background:linear-gradient(180deg,#eef2fb 0%,#e4eaf7 100%)}
 .rmqv .w{grid-template-columns:1fr 1fr}
@@ -660,7 +661,8 @@ var sec=b.closest("section"),ta;if(sec)sec.addEventListener("rhc-on",function(){
 <script>
 /* Tap cycles: both → the vase highlighted → the two faces highlighted → both. */
 (function(){var b=document.getElementById("rmqv-cq"),l=document.getElementById("rmqv-lbl");if(!b)return;var k=0,E=[["","Tócala y descúbrelo"],["copa","¡Una copa!"],["rostros","¡Dos rostros!"]];
-b.onclick=function(){k=(k+1)%3;b.className="cq "+E[k][0];l.textContent=E[k][1]};l.style.cursor="pointer";l.onclick=function(){b.click()}})();
+b.onclick=function(){k=(k+1)%3;b.className="cq "+E[k][0];l.textContent=E[k][1]};l.style.cursor="pointer";l.onclick=function(){b.click()};
+function pon(i){k=i;b.className="cq "+E[k][0];l.textContent=E[k][1]}var sec=b.closest("section"),tz=[];if(sec)sec.addEventListener("rhc-on",function(){tz.forEach(clearTimeout);pon(0);tz=[setTimeout(function(){pon(1)},800),setTimeout(function(){pon(2)},2600),setTimeout(function(){pon(0)},4400)]});})();
 </script>
 </section>
 <section id="pase-abordar" data-t="9000" class="rmjc rmpa" aria-labelledby="rmpa-t">
@@ -814,7 +816,8 @@ b.onclick=function(){k=(k+1)%3;b.className="cq "+E[k][0];l.textContent=E[k][1]};
 </div>
 <script>
 (function(){var b=document.getElementById("cual-linea-cq"),l=document.getElementById("cual-linea-lbl");if(!b)return;var k=0,E=[["","Tócala y descúbrelo"],["mide","¡Miden lo mismo!"]];
-b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]};l.style.cursor="pointer";l.onclick=function(){b.click()}})();
+b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]};l.style.cursor="pointer";l.onclick=function(){b.click()};
+function pon(i){k=i;b.className="cq "+E[k][0];l.textContent=E[k][1]}var sec=b.closest("section"),ta;if(sec&&sec.id!=="laberinto")sec.addEventListener("rhc-on",function(){clearTimeout(ta);pon(0);ta=setTimeout(function(){pon(1)},800)});})();
 </script>
 </section>
 <section id="pieza-que-falta" class="rmjc rmrb " style="background:linear-gradient(180deg,#eef2fb 0%,#e4eaf7 100%)" aria-labelledby="pieza-que-falta-t">
@@ -837,7 +840,8 @@ b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[
 </div>
 <script>
 (function(){var b=document.getElementById("pieza-que-falta-cq"),l=document.getElementById("pieza-que-falta-lbl");if(!b)return;var k=0,E=[["","Toca para completarlo"],["ok","¡Completo en Cristo!"]];
-b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]};l.style.cursor="pointer";l.onclick=function(){b.click()}})();
+b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]};l.style.cursor="pointer";l.onclick=function(){b.click()};
+function pon(i){k=i;b.className="cq "+E[k][0];l.textContent=E[k][1]}var sec=b.closest("section"),ta;if(sec&&sec.id!=="laberinto")sec.addEventListener("rhc-on",function(){clearTimeout(ta);pon(0);ta=setTimeout(function(){pon(1)},800)});})();
 </script>
 </section>
 <section id="orar-por-ti" class="rmjc rmrb inv" style="background:linear-gradient(180deg,#ffffff 0%,#f4f6fb 100%)" aria-labelledby="orar-por-ti-t">
@@ -860,7 +864,8 @@ b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[
 </div>
 <script>
 (function(){var b=document.getElementById("orar-por-ti-cq"),l=document.getElementById("orar-por-ti-lbl");if(!b)return;var k=0,E=[["","Toca la tarjeta"],["esc","¡Oramos por ti!"]];
-b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]};l.style.cursor="pointer";l.onclick=function(){b.click()}})();
+b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]};l.style.cursor="pointer";l.onclick=function(){b.click()};
+function pon(i){k=i;b.className="cq "+E[k][0];l.textContent=E[k][1]}var sec=b.closest("section"),ta;if(sec&&sec.id!=="laberinto")sec.addEventListener("rhc-on",function(){clearTimeout(ta);pon(0);ta=setTimeout(function(){pon(1)},800)});})();
 </script>
 </section>
 <section id="recarga-tu-vida" class="rmjc rmrb " style="background:#f7f5f0" aria-labelledby="recarga-tu-vida-t">
@@ -883,7 +888,8 @@ b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[
 </div>
 <script>
 (function(){var b=document.getElementById("recarga-tu-vida-cq"),l=document.getElementById("recarga-tu-vida-lbl");if(!b)return;var k=0,E=[["","Toca para recargar"],["ok","¡Dios recarga tu vida!"]];
-b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]};l.style.cursor="pointer";l.onclick=function(){b.click()}})();
+b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]};l.style.cursor="pointer";l.onclick=function(){b.click()};
+function pon(i){k=i;b.className="cq "+E[k][0];l.textContent=E[k][1]}var sec=b.closest("section"),ta;if(sec&&sec.id!=="laberinto")sec.addEventListener("rhc-on",function(){clearTimeout(ta);pon(0);ta=setTimeout(function(){pon(1)},800)});})();
 </script>
 </section>
 <section id="llave-esperanza" class="rmjc rmrb inv" style="background:linear-gradient(180deg,#eef2fb 0%,#e4eaf7 100%)" aria-labelledby="llave-esperanza-t">
@@ -906,7 +912,8 @@ b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[
 </div>
 <script>
 (function(){var b=document.getElementById("llave-esperanza-cq"),l=document.getElementById("llave-esperanza-lbl");if(!b)return;var k=0,E=[["","Toca para abrir"],["ab","¡Jesús abre la puerta!"]];
-b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]};l.style.cursor="pointer";l.onclick=function(){b.click()}})();
+b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]};l.style.cursor="pointer";l.onclick=function(){b.click()};
+function pon(i){k=i;b.className="cq "+E[k][0];l.textContent=E[k][1]}var sec=b.closest("section"),ta;if(sec&&sec.id!=="laberinto")sec.addEventListener("rhc-on",function(){clearTimeout(ta);pon(0);ta=setTimeout(function(){pon(1)},800)});})();
 </script>
 </section>
 <section id="cual-es-tu-norte" class="rmjc rmrb dk" aria-labelledby="cual-es-tu-norte-t">
@@ -929,7 +936,8 @@ b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[
 </div>
 <script>
 (function(){var b=document.getElementById("cual-es-tu-norte-cq"),l=document.getElementById("cual-es-tu-norte-lbl");if(!b)return;var k=0,E=[["","Toca la brújula"],["n","¡Siempre apunta al norte!"]];
-b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]};l.style.cursor="pointer";l.onclick=function(){b.click()}})();
+b.onclick=function(){k=(k+1)%E.length;b.className="cq "+E[k][0];l.textContent=E[k][1]};l.style.cursor="pointer";l.onclick=function(){b.click()};
+function pon(i){k=i;b.className="cq "+E[k][0];l.textContent=E[k][1]}var sec=b.closest("section"),ta;if(sec&&sec.id!=="laberinto")sec.addEventListener("rhc-on",function(){clearTimeout(ta);pon(0);ta=setTimeout(function(){pon(1)},800)});})();
 </script>
 </section>
 <div class="ft">
