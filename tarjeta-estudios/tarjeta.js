@@ -2,6 +2,7 @@
    Drawing units: 900 x 550 (a 90 x 55 mm business card). */
 (function (global) {
   "use strict";
+  var T = function (s) { return (window.RMI18N && RMI18N.en) ? RMI18N.t(s) : s; };
 
   var W = 900, H = 550;
   var COLORES = {
@@ -111,22 +112,22 @@
     qr(ctx, 56, 104, 360, destino(datos), "#111111");
     var x = 462, max = W - x - 34;
     ctx.fillStyle = "#111111"; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
-    ajustar(ctx, "ESTUDIOS", "700 {px}px 'TE Sans', sans-serif", 60, max); ctx.fillText("ESTUDIOS", x, 205);
-    ctx.fillText("BÍBLICOS", x, 270);
-    ajustar(ctx, "Online o en persona", "500 {px}px 'TE Sans', sans-serif", 22, max);
-    ctx.fillText("Online o en persona", x, 312);
+    ajustar(ctx, "ESTUDIOS", "700 {px}px 'TE Sans', sans-serif", 60, max); ctx.fillText(T("ESTUDIOS"), x, 205);
+    ctx.fillText(T("BÍBLICOS"), x, 270);
+    ajustar(ctx, T("Online o en persona"), "500 {px}px 'TE Sans', sans-serif", 22, max);
+    ctx.fillText(T("Online o en persona"), x, 312);
     var y = 360, tel = (datos.tel || "").trim();
     if (tel) {
       whatsapp(ctx, x + 17, y - 12, 34, "#111111");
       ajustar(ctx, tel, "500 {px}px 'TE Sans', sans-serif", 34, max - 46); ctx.fillText(tel, x + 46, y);
     } else {
       whatsapp(ctx, x + 17, y - 12, 34, "#111111");
-      ctx.fillStyle = "#7d8390"; ajustar(ctx, "Tu número aquí", "500 {px}px 'TE Sans', sans-serif", 32, max - 46); ctx.fillText("Tu número aquí", x + 46, y);
+      ctx.fillStyle = "#7d8390"; ajustar(ctx, T("Tu número aquí"), "500 {px}px 'TE Sans', sans-serif", 32, max - 46); ctx.fillText(T("Tu número aquí"), x + 46, y);
     }
     // name under the phone
     var nom = (datos.nombre || "").trim();
     ctx.fillStyle = nom ? "#111111" : "#7d8390";
-    ajustar(ctx, nom || "Tu nombre aquí", "700 {px}px 'TE Sans', sans-serif", 26, max); ctx.fillText(nom || "Tu nombre aquí", x, 402);
+    ajustar(ctx, nom || T("Tu nombre aquí"), "700 {px}px 'TE Sans', sans-serif", 26, max); ctx.fillText(nom || T("Tu nombre aquí"), x, 402);
     ctx.fillStyle = "#111111"; y = 442;
     [(datos.web || "").trim(), (datos.correo || "").trim()].forEach(function (t) {
       if (!t) return; ajustar(ctx, t, "500 {px}px 'TE Sans', sans-serif", 22, max); ctx.fillText(t, x, y); y += 30;
@@ -139,16 +140,16 @@
     ctx.save(); ctx.scale(canvas.width / W, canvas.height / H);
     fondo(ctx, c, datos.papel);
     ctx.fillStyle = "#111111"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
-    ctx.font = "800 112px 'TE Sans', sans-serif"; ctx.fillText("CONOCE", W / 2, 162);
+    ctx.font = "800 112px 'TE Sans', sans-serif"; ctx.fillText(T("CONOCE"), W / 2, 162);
     var bw = ctx.measureText("CONOCE").width;
     ctx.font = "800 120px 'TE Sans', sans-serif";
     var bw2 = ctx.measureText("BIBLIA").width, ancho = Math.max(bw, bw2);
-    ctx.font = "800 120px 'TE Sans', sans-serif"; ctx.fillText("BIBLIA", W / 2, 322);
+    ctx.font = "800 120px 'TE Sans', sans-serif"; ctx.fillText(T("BIBLIA"), W / 2, 322);
     // "— TU —"
-    ctx.font = "800 38px 'TE Sans', sans-serif"; ctx.fillText("TU", W / 2, 222);
+    ctx.font = "800 38px 'TE Sans', sans-serif"; ctx.fillText(T("TU"), W / 2, 222);
     ctx.fillRect(W / 2 - ancho / 2, 207, ancho / 2 - 42, 4); ctx.fillRect(W / 2 + 42, 207, ancho / 2 - 42, 4);
-    // "Contáctanos" in the chosen colour, with a brush line
-    ctx.fillStyle = c.a; ctx.font = "700 80px 'TE Script', cursive"; ctx.fillText("Contáctanos", 470, 408);
+    // T("Contáctanos") in the chosen colour, with a brush line
+    ctx.fillStyle = c.a; ctx.font = "700 80px 'TE Script', cursive"; ctx.fillText(T("Contáctanos"), 470, 408);
     ctx.strokeStyle = c.a; ctx.lineCap = "round";
     ctx.beginPath(); ctx.moveTo(350, 442); ctx.quadraticCurveTo(470, 428, 590, 436);
     ctx.lineWidth = 8; ctx.stroke();
@@ -158,15 +159,15 @@
       // logo like the brand: ring, divider, RESCATE and the tagline
       if (anilloColor) ctx.drawImage(anilloColor, 38, 446, 70, 70);
       ctx.fillStyle = "#111111"; ctx.fillRect(118, 450, 2.5, 62);
-      ctx.textAlign = "left"; ctx.font = "500 40px 'TE Serif', serif"; ctx.fillText("RESCATE", 130, 489);
+      ctx.textAlign = "left"; ctx.font = "500 40px 'TE Serif', serif"; ctx.fillText(T("RESCATE"), 130, 489);
       // tagline stretched to the exact width of RESCATE
-      var ancho = ctx.measureText("RESCATE").width, lema = "ESPERANZA | PROPÓSITO | VIDA";
+      var ancho = ctx.measureText("RESCATE").width, lema = T("ESPERANZA | PROPÓSITO | VIDA");
       ctx.font = "500 11px 'TE Sans', sans-serif";
       var base0 = 0; for (var q = 0; q < lema.length; q++) base0 += ctx.measureText(lema[q]).width;
       var sp = (ancho - base0) / (lema.length - 1), lx = 131;
       for (var q2 = 0; q2 < lema.length; q2++) { ctx.fillText(lema[q2], lx, 507); lx += ctx.measureText(lema[q2]).width + sp; }
     }
-    ctx.fillStyle = "#4a4f5c"; ctx.textAlign = "center"; ctx.font = "600 19px 'TE Sans', sans-serif"; ctx.fillText("www.RecursosMisioneros.org", 478, 482);
+    ctx.fillStyle = "#4a4f5c"; ctx.textAlign = "center"; ctx.font = "600 19px 'TE Sans', sans-serif"; ctx.fillText(T("www.RecursosMisioneros.org"), 478, 482);
     ctx.restore();
   }
 

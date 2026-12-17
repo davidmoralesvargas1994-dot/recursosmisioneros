@@ -2,6 +2,7 @@
    Draws a letter-size sheet (front and mirrored back) on a canvas. Units: millimetres. */
 (function (global) {
   "use strict";
+  var T = function (s) { return (window.RMI18N && RMI18N.en) ? RMI18N.t(s) : s; };
   var PW = 215.9, PH = 279.4, R = 125, r = 72, D = 20 * Math.PI / 180;
   var PARES = {
     azul:   ["#0b2350", "#c94a0a"],
@@ -9,11 +10,11 @@
     negro:  ["#151515", "#b3261e"]
   };
   var VERSOS = [
-    { t: "Yo soy el camino, y la verdad, y la vida: nadie viene al Padre, sino por mí.", r: "Juan 14:6" },
-    { t: "Y conoceréis la verdad, y la verdad os libertará.", r: "Juan 8:32" },
-    { t: "No mirando nosotros a las cosas que se ven, sino a las que no se ven.", r: "2 Corintios 4:18" },
-    { t: "No juzguéis según lo que parece, mas juzgad justo juicio.", r: "Juan 7:24" },
-    { t: "Hay camino que al hombre parece derecho; empero su fin son caminos de muerte.", r: "Proverbios 14:12" }
+    { t: T("Yo soy el camino, y la verdad, y la vida: nadie viene al Padre, sino por mí."), r: "Juan 14:6" },
+    { t: T("Y conoceréis la verdad, y la verdad os libertará."), r: "Juan 8:32" },
+    { t: T("No mirando nosotros a las cosas que se ven, sino a las que no se ven."), r: "2 Corintios 4:18" },
+    { t: T("No juzguéis según lo que parece, mas juzgad justo juicio."), r: "Juan 7:24" },
+    { t: T("Hay camino que al hombre parece derecho; empero su fin son caminos de muerte."), r: "Proverbios 14:12" }
   ];
   // centres of curvature of the four cards on the front page
   var CX = [172, 237], CY = [82, 212];
@@ -52,8 +53,8 @@
     for (var i = 0; i < n; i++) for (var k = 0; k < n; k++) if (q.isDark(i, k)) ctx.fillRect(x + (k + 1) * m, y + (i + 1) * m, m + 0.03, m + 0.03);
   }
   var MENSAJES = [
-    { t: "...pero Jesús nunca te engañará.", d: "Él es el camino, la verdad y la vida. Conoce su Palabra y descubre su propósito para ti.", r: "Juan 14:6" },
-    { t: "Tus ojos pueden engañarte...", d: "No todo lo que parece bueno lo es, ni todo lo que parece verdadero es verdad.", r: "Proverbios 14:12" }
+    { t: T("...pero Jesús nunca te engañará."), d: T("Él es el camino, la verdad y la vida. Conoce su Palabra y descubre su propósito para ti."), r: "Juan 14:6" },
+    { t: T("Tus ojos pueden engañarte..."), d: T("No todo lo que parece bueno lo es, ni todo lo que parece verdadero es verdad."), r: "Proverbios 14:12" }
   ];
   // back of card i (0 = first colour, 1 = second colour), centred at (x, y)
   function reverso(ctx, x, y, datos, i) {
@@ -88,7 +89,7 @@
     etiqueta("REVERSO", 152);
     CX.forEach(function (cx, i) { var mx = PW - cx; forma(ctx, mx, CY[1], -1); relleno(ctx, par[i]); reverso(ctx, mx + (R + r) / 2, CY[1], datos, i); });
     ctx.fillStyle = "#8a90a0"; ctx.font = "500 3px 'IO Sans', sans-serif";
-    ctx.fillText("Recorta cada tarjeta por su borde · recursosmisioneros.org", PW / 2, PH - 8);
+    ctx.fillText(T("Recorta cada tarjeta por su borde · recursosmisioneros.org"), PW / 2, PH - 8);
     ctx.restore();
   }
   global.Ilusion = { PW: PW, PH: PH, PARES: PARES, VERSOS: VERSOS, cargar: cargar, pagina: pagina };

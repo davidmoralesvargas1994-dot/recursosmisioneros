@@ -2,8 +2,9 @@
    Base images are 2800×1160 (2× the 1400×580 design); boxes below are in design units. */
 (function (w) {
   "use strict";
+  var T = function (s) { return (window.RMI18N && RMI18N.en) ? RMI18N.t(s) : s; };
   var S = 2, W = 1400, H = 580;
-  var MSG = "Hola, quiero más información sobre mi viaje al cielo";
+  var MSG = T("Hola, quiero más información sobre mi viaje al cielo");
   var DIS = {
     cielo:   { qr: [1167.5, 292, 118], cap: [1226.5, 431], ln1: [1144.5, 519, 227], ln2: [1146.9, 546, 224.6] },
     fusion:  { qr: [1151.5, 184, 150], cap: [1226.5, 355], ln1: [1144.5, 513, 227], ln2: [1146.9, 542, 224.6] },
@@ -65,14 +66,14 @@
     qr(ctx, g.qr[0], g.qr[1], g.qr[2], destino(d));
     var wa = digitos(d.tel).length >= 7;
     ctx.fillStyle = "#0d1830"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
-    var cap = wa ? "Escanéame y escríbeme por WhatsApp" : "Escanea y conoce más";
+    var cap = wa ? T("Escanéame y escríbeme por WhatsApp") : T("Escanea y conoce más");
     ajustar(ctx, cap, 280, 13, 800);
     ctx.fillText(cap, g.cap[0], g.cap[1]);
     var nom = (d.nombre || "").trim(), tel = (d.tel || "").trim();
     if (g.una) linea(ctx, [nom, tel].filter(Boolean).join("  ·  "), g.ln1);
     else { linea(ctx, nom, g.ln1); linea(ctx, tel, g.ln2); }
     ctx.textAlign = "center"; ctx.fillStyle = k === "digital" ? "#6b7488" : "#0d1830"; ctx.font = "700 11px MontserratPA, Montserrat, sans-serif";
-    ctx.fillText("recursosmisioneros.org", 1226.5, k === "digital" ? 568 : 574);
+    ctx.fillText(T("recursosmisioneros.org"), 1226.5, k === "digital" ? 568 : 574);
     ctx.restore();
   }
 

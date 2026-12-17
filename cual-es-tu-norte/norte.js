@@ -1,7 +1,8 @@
-/* "¿Cuál es tu norte?" — square card with a compass and the question beside it.
+/* T("¿Cuál es tu norte?") — square card with a compass and the question beside it.
    Draws the front, the back and a letter sheet (3 fold-over cards). Units: millimetres for the sheet. */
 (function (global) {
   "use strict";
+  var T = function (s) { return (window.RMI18N && RMI18N.en) ? RMI18N.t(s) : s; };
   var GIRO = 0;
   var PW = 215.9, PH = 279.4, S = 82;
   var TEMAS = {
@@ -15,7 +16,7 @@
     blanco: { bg: "#ffffff", acc: "#b8860b", txt: "#0d1830", vrs: "#2a3550", lbl: "#4a556b", url: "#6b7488", borde: true },
     crema:  { bg: "#fbf5e2", acc: "#a8760a", txt: "#0d1830", vrs: "#2a3550", lbl: "#5a5f6e", url: "#7a7468", borde: true }
   };
-  var MSG = "Hola, vi la tarjeta «¿Cuál es tu norte?» y quiero conocer más";
+  var MSG = T("Hola, vi la tarjeta «¿Cuál es tu norte?» y quiero conocer más");
   var base = (document.currentScript && document.currentScript.src || "").replace(/[^/]*$/, "");
   var listas = null;
   function cargar() {
@@ -53,8 +54,8 @@
     ctx.translate(x, y); ctx.scale(s / 400, s / 400);
     brujula(ctx, 122, 205, 90, t);
     ctx.textAlign = "left"; ctx.fillStyle = t.copa; ctx.font = "800 32px 'QV Sans', sans-serif";
-    ctx.fillText("¿Cuál", 236, 176); ctx.fillText("es tu", 236, 214);
-    ctx.fillStyle = t.letra; ctx.font = "800 37px 'QV Sans', sans-serif"; ctx.fillText("norte?", 233, 258);
+    ctx.fillText(T("¿Cuál"), 236, 176); ctx.fillText(T("es tu"), 236, 214);
+    ctx.fillStyle = t.letra; ctx.font = "800 37px 'QV Sans', sans-serif"; ctx.fillText(T("norte?"), 233, 258);
     ctx.restore();
   }
   function lineas(ctx, txt, max) {
@@ -79,31 +80,31 @@
     ctx.save(); redondo(ctx, x, y, s, s, 0); ctx.fillStyle = R.bg || t.fondo; ctx.fill(); if (R.borde) { ctx.strokeStyle = "#c9cfdb"; ctx.lineWidth = s * 0.004; ctx.stroke(); } ctx.clip();
     ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
     var cx = x + s / 2, yy = y + p + 6.4 * u;
-    ctx.fillStyle = (R.acc || t.acento); ctx.font = "800 " + 7.2 * u + "px 'QV Sans', sans-serif"; ctx.fillText("¿Cuál es tu norte?", cx, yy);
+    ctx.fillStyle = (R.acc || t.acento); ctx.font = "800 " + 7.2 * u + "px 'QV Sans', sans-serif"; ctx.fillText(T("¿Cuál es tu norte?"), cx, yy);
     ctx.fillStyle = R.txt; ctx.font = "600 " + 3.9 * u + "px 'QV Sans', sans-serif"; yy += 1.2 * u;
-    lineas(ctx, "Así como la brújula siempre señala el norte, la Biblia es una guía segura para nuestras decisiones.", w).forEach(function (l) { yy += 5 * u; ctx.fillText(l, cx, yy); });
+    lineas(ctx, T("Así como la brújula siempre señala el norte, la Biblia es una guía segura para nuestras decisiones."), w).forEach(function (l) { yy += 5 * u; ctx.fillText(l, cx, yy); });
     yy += 3.4 * u; ctx.fillStyle = (R.acc || t.acento); ctx.fillRect(cx - 7 * u, yy, 14 * u, 0.7 * u);
     ctx.fillStyle = R.vrs; ctx.font = "italic 500 " + 4.1 * u + "px 'QV Serif', Georgia, serif"; yy += 1.6 * u;
-    lineas(ctx, "«Lámpara es a mis pies tu palabra, y lumbrera a mi camino».", w).forEach(function (l) { yy += 5.2 * u; ctx.fillText(l, cx, yy); });
-    yy += 5 * u; ctx.fillStyle = (R.acc || t.acento); ctx.font = "700 " + 3.4 * u + "px 'QV Sans', sans-serif"; ctx.fillText("SALMOS 119:105", cx, yy);
+    lineas(ctx, T("«Lámpara es a mis pies tu palabra, y lumbrera a mi camino»."), w).forEach(function (l) { yy += 5.2 * u; ctx.fillText(l, cx, yy); });
+    yy += 5 * u; ctx.fillStyle = (R.acc || t.acento); ctx.font = "700 " + 3.4 * u + "px 'QV Sans', sans-serif"; ctx.fillText(T("SALMOS 119:105"), cx, yy);
     ctx.fillStyle = R.txt; ctx.font = "700 " + 3.3 * u + "px 'QV Sans', sans-serif"; yy += 1 * u;
-    lineas(ctx, "Con Jesús como tu norte, nunca andarás perdido.", w + 10 * u).forEach(function (l) { yy += 4.8 * u; ctx.fillText(l, cx, yy); });
+    lineas(ctx, T("Con Jesús como tu norte, nunca andarás perdido."), w + 10 * u).forEach(function (l) { yy += 4.8 * u; ctx.fillText(l, cx, yy); });
     var conQR = false;
     var nom = (d.nombre || "").trim(), tel = (d.tel || "").trim(), q = 19 * u, by = y + s - 6.5 * u - q;
     if (digitos(tel).length >= 7) {
       qr(ctx, x + p, by, q, destino(d));
       ctx.textAlign = "left"; var tx = x + p + q + 4 * u, ty = by + 4.6 * u;
-      ctx.fillStyle = R.lbl; ctx.font = "500 " + 2.8 * u + "px 'QV Sans', sans-serif"; ctx.fillText("Escanea el código para contactarnos", tx, ty);
+      ctx.fillStyle = R.lbl; ctx.font = "500 " + 2.8 * u + "px 'QV Sans', sans-serif"; ctx.fillText(T("Escanea el código para contactarnos"), tx, ty);
       ctx.fillStyle = R.txt; ctx.font = "700 " + 3.8 * u + "px 'QV Sans', sans-serif";
       if (nom) { ty += 5.6 * u; ctx.fillText(nom, tx, ty); }
       ty += 5.2 * u; ctx.fillText(tel, tx, ty);
-      ty += 4.4 * u; ctx.fillStyle = R.url; ctx.font = "600 " + 2.6 * u + "px 'QV Sans', sans-serif"; ctx.fillText("www.RecursosMisioneros.org", tx, ty); conQR = true;
+      ty += 4.4 * u; ctx.fillStyle = R.url; ctx.font = "600 " + 2.6 * u + "px 'QV Sans', sans-serif"; ctx.fillText(T("www.RecursosMisioneros.org"), tx, ty); conQR = true;
     } else {
       ctx.fillStyle = R.lbl; ctx.font = "500 " + 3.2 * u + "px 'QV Sans', sans-serif";
       var c = nom ? ["Contáctanos para aprender más:", nom + (tel ? " · " + tel : "")] : [];
       c.forEach(function (l, i) { if (i) { ctx.fillStyle = R.txt; ctx.font = "700 " + 3.8 * u + "px 'QV Sans', sans-serif"; } ctx.fillText(l, cx, y + s - 9 * u - (c.length - 1 - i) * 5.4 * u); });
     }
-    ctx.textAlign = "center"; ctx.fillStyle = R.url; ctx.font = "600 " + 2.7 * u + "px 'QV Sans', sans-serif"; if (!conQR) ctx.fillText("www.RecursosMisioneros.org", cx, y + s - 3 * u);
+    ctx.textAlign = "center"; ctx.fillStyle = R.url; ctx.font = "600 " + 2.7 * u + "px 'QV Sans', sans-serif"; if (!conQR) ctx.fillText(T("www.RecursosMisioneros.org"), cx, y + s - 3 * u);
     ctx.restore();
   }
   // letter sheet: 3 rows, each a front and its back side by side; cut around the row and fold on the dashed line
@@ -119,7 +120,7 @@
       ctx.beginPath(); ctx.moveTo(x0 + S, y - 3); ctx.lineTo(x0 + S, y - 0.8); ctx.moveTo(x0 + S, y + S + 0.8); ctx.lineTo(x0 + S, y + S + 3); ctx.stroke();
       ctx.setLineDash([]);
     }
-    ctx.fillStyle = "#6b7488"; ctx.textAlign = "center"; ctx.font = "600 3px 'QV Sans', sans-serif"; ctx.fillText("recursosmisioneros.org · Material misionero gratuito", PW / 2, PH - 4);
+    ctx.fillStyle = "#6b7488"; ctx.textAlign = "center"; ctx.font = "600 3px 'QV Sans', sans-serif"; ctx.fillText(T("recursosmisioneros.org · Material misionero gratuito"), PW / 2, PH - 4);
     ctx.restore();
   }
   function imagen(canvas, d, lado, px) {

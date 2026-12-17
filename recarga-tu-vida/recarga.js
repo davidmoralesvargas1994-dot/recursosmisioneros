@@ -1,7 +1,8 @@
-/* "Recarga tu vida" — square card: an empty phone battery on the front, a full one on the back.
+/* T("Recarga tu vida") — square card: an empty phone battery on the front, a full one on the back.
    Draws the front, the back and a letter sheet (3 fold-over cards). Units: millimetres for the sheet. */
 (function (global) {
   "use strict";
+  var T = function (s) { return (window.RMI18N && RMI18N.en) ? RMI18N.t(s) : s; };
   var CARGA = 0.12;
   var PW = 215.9, PH = 279.4, S = 82;
   var TEMAS = {
@@ -15,7 +16,7 @@
     blanco: { bg: "#ffffff", acc: "#b8860b", txt: "#0d1830", vrs: "#2a3550", lbl: "#4a556b", url: "#6b7488", borde: true },
     crema:  { bg: "#fbf5e2", acc: "#a8760a", txt: "#0d1830", vrs: "#2a3550", lbl: "#5a5f6e", url: "#7a7468", borde: true }
   };
-  var MSG = "Hola, recibí la tarjeta «Recarga tu vida» y quiero conocer más";
+  var MSG = T("Hola, recibí la tarjeta «Recarga tu vida» y quiero conocer más");
   var base = (document.currentScript && document.currentScript.src || "").replace(/[^/]*$/, "");
   var listas = null;
   function cargar() {
@@ -53,7 +54,7 @@
     ctx.strokeStyle = "#e0452b"; ctx.lineWidth = 7; ctx.lineCap = "round";
     ctx.beginPath(); ctx.moveTo(176, 18); ctx.lineTo(183, 30); ctx.moveTo(200, 12); ctx.lineTo(200, 28); ctx.moveTo(224, 18); ctx.lineTo(217, 30); ctx.stroke();
     ctx.fillStyle = t.cara === "#0d1830" ? "#ffffff" : "#0d1830"; ctx.textAlign = "center";
-    ctx.font = "800 27px 'QV Sans', sans-serif"; ctx.fillText("¿Sin batería?", 200, 372);
+    ctx.font = "800 27px 'QV Sans', sans-serif"; ctx.fillText(T("¿Sin batería?"), 200, 372);
     ctx.restore();
   }
   function lineas(ctx, txt, max) {
@@ -78,15 +79,17 @@
     ctx.save(); redondo(ctx, x, y, s, s, 0); ctx.fillStyle = R.bg || t.fondo; ctx.fill(); if (R.borde) { ctx.strokeStyle = "#c9cfdb"; ctx.lineWidth = s * 0.004; ctx.stroke(); } ctx.clip();
     ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
     var cx = x + s / 2, yy = y + p + 6.4 * u;
-    ctx.fillStyle = (R.acc || t.acento); ctx.font = "800 " + 7.2 * u + "px 'QV Sans', sans-serif"; ctx.fillText("Recarga tu vida", cx, yy);
+    ctx.fillStyle = (R.acc || t.acento); var tz = 7.2, tt = T("Recarga tu vida"); ctx.font = "800 " + tz * u + "px 'QV Sans', sans-serif";
+    while (ctx.measureText(tt).width > s - 48 * u && tz > 5) { tz -= 0.2; ctx.font = "800 " + tz * u + "px 'QV Sans', sans-serif"; }
+    ctx.fillText(tt, cx, yy);
     ctx.fillStyle = R.txt; ctx.font = "600 " + 3.9 * u + "px 'QV Sans', sans-serif"; yy += 1.2 * u;
-    lineas(ctx, "Cuando te quedas sin fuerzas, Dios te da nuevas fuerzas.", w).forEach(function (l) { yy += 5 * u; ctx.fillText(l, cx, yy); });
+    lineas(ctx, T("Cuando te quedas sin fuerzas, Dios te da nuevas fuerzas."), w).forEach(function (l) { yy += 5 * u; ctx.fillText(l, cx, yy); });
     yy += 3.4 * u; ctx.fillStyle = (R.acc || t.acento); ctx.fillRect(cx - 7 * u, yy, 14 * u, 0.7 * u);
     ctx.fillStyle = R.vrs; ctx.font = "italic 500 " + 4.1 * u + "px 'QV Serif', Georgia, serif"; yy += 1.6 * u;
-    lineas(ctx, "«Mas los que esperan a Jehová tendrán nuevas fuerzas; levantarán las alas como águilas, correrán, y no se cansarán, caminarán, y no se fatigarán».", w).forEach(function (l) { yy += 5.2 * u; ctx.fillText(l, cx, yy); });
-    yy += 5 * u; ctx.fillStyle = (R.acc || t.acento); ctx.font = "700 " + 3.4 * u + "px 'QV Sans', sans-serif"; ctx.fillText("ISAÍAS 40:31", cx, yy);
+    lineas(ctx, T("«Mas los que esperan a Jehová tendrán nuevas fuerzas; levantarán las alas como águilas, correrán, y no se cansarán, caminarán, y no se fatigarán»."), w).forEach(function (l) { yy += 5.2 * u; ctx.fillText(l, cx, yy); });
+    yy += 5 * u; ctx.fillStyle = (R.acc || t.acento); ctx.font = "700 " + 3.4 * u + "px 'QV Sans', sans-serif"; ctx.fillText(T("ISAÍAS 40:31"), cx, yy);
     ctx.fillStyle = R.txt; ctx.font = "700 " + 3.3 * u + "px 'QV Sans', sans-serif"; yy += 1 * u;
-    lineas(ctx, "Conéctate a Jesús: Él recarga tu vida.", w + 10 * u).forEach(function (l) { yy += 4.8 * u; ctx.fillText(l, cx, yy); });
+    lineas(ctx, T("Conéctate a Jesús: Él recarga tu vida."), w + 10 * u).forEach(function (l) { yy += 4.8 * u; ctx.fillText(l, cx, yy); });
     ctx.fillStyle = R.txt; ctx.strokeStyle = R.txt; ctx.lineWidth = 0.9 * u; redondo(ctx, x + s - 19 * u, y + 5 * u, 11 * u, 6 * u, 1.2 * u); ctx.stroke();
     ctx.fillRect(x + s - 7.6 * u, y + 6.8 * u, 1.2 * u, 2.4 * u); ctx.fillStyle = (R.acc || t.acento); ctx.fillRect(x + s - 17.6 * u, y + 6.4 * u, 8.2 * u, 3.2 * u);
     var conQR = false;
@@ -94,17 +97,17 @@
     if (digitos(tel).length >= 7) {
       qr(ctx, x + p, by, q, destino(d));
       ctx.textAlign = "left"; var tx = x + p + q + 4 * u, ty = by + 4.6 * u;
-      ctx.fillStyle = R.lbl; ctx.font = "500 " + 2.8 * u + "px 'QV Sans', sans-serif"; ctx.fillText("Escanea el código para contactarnos", tx, ty);
+      ctx.fillStyle = R.lbl; ctx.font = "500 " + 2.8 * u + "px 'QV Sans', sans-serif"; ctx.fillText(T("Escanea el código para contactarnos"), tx, ty);
       ctx.fillStyle = R.txt; ctx.font = "700 " + 3.8 * u + "px 'QV Sans', sans-serif";
       if (nom) { ty += 5.6 * u; ctx.fillText(nom, tx, ty); }
       ty += 5.2 * u; ctx.fillText(tel, tx, ty);
-      ty += 4.4 * u; ctx.fillStyle = R.url; ctx.font = "600 " + 2.6 * u + "px 'QV Sans', sans-serif"; ctx.fillText("www.RecursosMisioneros.org", tx, ty); conQR = true;
+      ty += 4.4 * u; ctx.fillStyle = R.url; ctx.font = "600 " + 2.6 * u + "px 'QV Sans', sans-serif"; ctx.fillText(T("www.RecursosMisioneros.org"), tx, ty); conQR = true;
     } else {
       ctx.fillStyle = R.lbl; ctx.font = "500 " + 3.2 * u + "px 'QV Sans', sans-serif";
       var c = nom ? ["Contáctanos para aprender más:", nom + (tel ? " · " + tel : "")] : [];
       c.forEach(function (l, i) { if (i) { ctx.fillStyle = R.txt; ctx.font = "700 " + 3.8 * u + "px 'QV Sans', sans-serif"; } ctx.fillText(l, cx, y + s - 9 * u - (c.length - 1 - i) * 5.4 * u); });
     }
-    ctx.textAlign = "center"; ctx.fillStyle = R.url; ctx.font = "600 " + 2.7 * u + "px 'QV Sans', sans-serif"; if (!conQR) ctx.fillText("www.RecursosMisioneros.org", cx, y + s - 3 * u);
+    ctx.textAlign = "center"; ctx.fillStyle = R.url; ctx.font = "600 " + 2.7 * u + "px 'QV Sans', sans-serif"; if (!conQR) ctx.fillText(T("www.RecursosMisioneros.org"), cx, y + s - 3 * u);
     ctx.restore();
   }
   // letter sheet: 3 rows, each a front and its back side by side; cut around the row and fold on the dashed line
@@ -120,7 +123,7 @@
       ctx.beginPath(); ctx.moveTo(x0 + S, y - 3); ctx.lineTo(x0 + S, y - 0.8); ctx.moveTo(x0 + S, y + S + 0.8); ctx.lineTo(x0 + S, y + S + 3); ctx.stroke();
       ctx.setLineDash([]);
     }
-    ctx.fillStyle = "#6b7488"; ctx.textAlign = "center"; ctx.font = "600 3px 'QV Sans', sans-serif"; ctx.fillText("recursosmisioneros.org · Material misionero gratuito", PW / 2, PH - 4);
+    ctx.fillStyle = "#6b7488"; ctx.textAlign = "center"; ctx.font = "600 3px 'QV Sans', sans-serif"; ctx.fillText(T("recursosmisioneros.org · Material misionero gratuito"), PW / 2, PH - 4);
     ctx.restore();
   }
   function imagen(canvas, d, lado, px) {

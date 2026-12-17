@@ -3,6 +3,7 @@
    The back gets the person's name (gold script) and phone (white strip). */
 (function (global) {
   "use strict";
+  var T = function (s) { return (window.RMI18N && RMI18N.en) ? RMI18N.t(s) : s; };
 
   var W = 470, H = 296;                 // card ratio 85.6 x 54 mm
   var RW = 1331, RH = 839;              // base-reverso.webp pixel size (drawing coordinates)
@@ -19,7 +20,7 @@
     ["JC Sans", "fuentes/outfit-latin-600-normal.woff2", "600", "normal"]
   ];
   var img = {};
-  function ruta(lado, tema) { return base + "base-" + lado + (tema && tema !== "azul" ? "-" + tema : "") + ".webp?v=4"; }
+  function ruta(lado, tema) { var en = window.RMI18N && RMI18N.en ? "-en" : ""; return base + "base-" + lado + (tema && tema !== "azul" ? "-" + tema : "") + en + ".webp?v=4"; }
   function cargarTema(tema) {   // loads the two base images of a colour
     return Promise.all(["frente", "frente-sl", "reverso"].map(function (lado) {
       var k = lado + "-" + (tema || "azul");
@@ -75,7 +76,7 @@
     var ctx = base_(canvas, "reverso", datos.tema);
     var claro = datos.tema === "blanco";
     ctx.scale(canvas.width / RW, canvas.height / RH);
-    frase(ctx, (datos.frase || "").trim() || "La riqueza más grande del mundo es tener a Cristo en nuestro corazón", claro);
+    frase(ctx, T((datos.frase || "").trim()) || T("La riqueza más grande del mundo es tener a Cristo en nuestro corazón"), claro);
     var franja = datos.franja || (datos.tema === "negro" ? "oro" : "");
     if (franja === "oro") {           // gold band, dark text
       var gb = ctx.createLinearGradient(0, 204, 0, 362);
@@ -96,12 +97,12 @@
       ajustar(ctx, tel, "italic 400 {px}px 'JC Phone', sans-serif", 50, 1120);
       ctx.textAlign = "center"; ctx.fillText(tel, 668, 467); tel = "";
     } else {
-      ctx.fillStyle = "#7d7d7d"; tel = "Tu número de teléfono aquí";
+      ctx.fillStyle = "#7d7d7d"; tel = T("Tu número de teléfono aquí");
       ctx.font = "italic 400 40px 'JC Phone', sans-serif";
     }
     if (tel) ctx.fillText(tel, 1250, 467);
     // name: spaced capitals in gold
-    var nombre = ((datos.nombre || "").trim() || "Tu nombre aquí").toLocaleUpperCase("es");
+    var nombre = ((datos.nombre || "").trim() || T("Tu nombre aquí")).toLocaleUpperCase("es");
     ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
     var px = 46, esp;
     do { ctx.font = "500 " + px + "px 'JC Caps', sans-serif"; esp = px * 0.32; px -= 1; } while (ancho(ctx, nombre, esp) > 1150 && px > 14);
@@ -110,7 +111,7 @@
     ctx.shadowColor = claro ? "transparent" : "rgba(0,0,0,.55)"; ctx.shadowBlur = claro ? 3 : 8; ctx.shadowOffsetY = claro ? 1 : 3;
     ctx.fillStyle = g; espaciado(ctx, nombre, esp, 655, 632);
     ctx.shadowColor = "transparent"; ctx.textAlign = "center"; ctx.font = "400 26px 'JC Sans', sans-serif";
-    ctx.fillStyle = claro ? "rgba(28,34,50,.6)" : "rgba(255,255,255,.6)"; ctx.fillText("recursosmisioneros.org", 665, 800);
+    ctx.fillStyle = claro ? "rgba(28,34,50,.6)" : "rgba(255,255,255,.6)"; ctx.fillText(T("recursosmisioneros.org"), 665, 800);
     ctx.restore();
   }
 
@@ -121,11 +122,11 @@
     for (var i = 0; i < t.length; i++) { ctx.fillText(t[i], x, y); x += ctx.measureText(t[i]).width + esp; }
   }
 
-  var VERSO = { t: "La bendición del Señor es un tesoro; nunca viene acompañada de tristeza", r: "Proverbios 10:22 RVC" };
+  var VERSO = { t: T("La bendición del Señor es un tesoro; nunca viene acompañada de tristeza"), r: "Proverbios 10:22 RVC" };
 
   // verse (italic, in quotes) + reference (bold), centred in the black band
   function versiculo(ctx, v, franja) {
-    var t = (v.t || "").trim().replace(/^["“]|["”]$/g, ""), r = (v.r || "").trim().replace(/\s+(RVR\s?1909|RVC)$/i, "");   // no version, saves space
+    var t = T((v.t || "").trim().replace(/^["“]|["”]$/g, "")), r = T((v.r || "").trim().replace(/\s+(RVR\s?1909|RVC)$/i, ""));   // no version, saves space
     if (!t) return;
     var pal = ("“" + t + "”" + (r ? "." : "")).split(/\s+/).map(function (w) { return { w: w, b: false }; });
     if (r) pal.push({ w: r.replace(/\s+/g, " "), b: true });   // the reference never splits
@@ -209,7 +210,7 @@
     var go = ctx.createLinearGradient(0, 140, 0, 260);
     go.addColorStop(0, claro ? "#d9a300" : ORO_A); go.addColorStop(1, claro ? "#a87400" : ORO_B);
     ctx.fillStyle = go; ctx.font = "400 120px 'JC Name', cursive";
-    ctx.fillText("Esto es para ti", 540, 290);
+    ctx.fillText(T("Esto es para ti"), 540, 290);
     ctx.shadowColor = claro ? "rgba(13,24,48,.35)" : "rgba(0,0,0,.55)"; ctx.shadowBlur = 60; ctx.shadowOffsetY = 30;
     var f = tarjeta(frente, datos, 900), r = tarjeta(reverso, datos, 900);
     ctx.drawImage(f, 90, 400);
@@ -217,11 +218,11 @@
     ctx.shadowColor = "transparent";
     var y = 400 + 2 * f.height + 60 + 150;
     ctx.fillStyle = claro ? "#0e1e48" : "#ffffff"; ctx.font = "600 46px 'JC Sans', sans-serif";
-    ctx.fillText("Jesús te ama. ¿Quieres conocerlo?", 540, y);
+    ctx.fillText(T("Jesús te ama. ¿Quieres conocerlo?"), 540, y);
     var tel = (datos.contacto || "").trim();
     ctx.fillStyle = claro ? "#a87400" : ORO_B;
-    if (tel) { ajustar(ctx, "Escríbeme: " + tel, "600 {px}px 'JC Sans', sans-serif", 52, 960); ctx.fillText("Escríbeme: " + tel, 540, y + 80); }
-    else { ctx.font = "400 40px 'JC Sans', sans-serif"; ctx.fillText("recursosmisioneros.org", 540, y + 80); }
+    if (tel) { ajustar(ctx, T("Escríbeme: ") + tel, "600 {px}px 'JC Sans', sans-serif", 52, 960); ctx.fillText(T("Escríbeme: ") + tel, 540, y + 80); }
+    else { ctx.font = "400 40px 'JC Sans', sans-serif"; ctx.fillText(T("recursosmisioneros.org"), 540, y + 80); }
     ctx.restore();
   }
 
