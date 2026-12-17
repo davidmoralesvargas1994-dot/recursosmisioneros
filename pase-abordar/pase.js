@@ -5,6 +5,12 @@
   var T = function (s) { return (window.RMI18N && RMI18N.en) ? RMI18N.t(s) : s; };
   var S = 2, W = 1400, H = 580;
   var EN_LISTOS = ["fusion", "cielo", "clasico", "digital"];   // designs whose English base art exists
+  if (window.RMI18N && RMI18N.en) {   // editor thumbnails use relative paths, so swap them here
+    [].forEach.call(document.querySelectorAll('img[src^="mini-"]'), function (im) {
+      var m = /^mini-(\w+)\.webp/.exec(im.getAttribute("src"));
+      if (m && EN_LISTOS.indexOf(m[1]) >= 0) im.setAttribute("src", "mini-" + m[1] + "-en.webp");
+    });
+  }
   var MSG = T("Hola, quiero más información sobre mi viaje al cielo");
   var DIS = {
     cielo:   { qr: [1167.5, 292, 118], cap: [1226.5, 431], ln1: [1144.5, 519, 227], ln2: [1146.9, 546, 224.6] },
