@@ -45,16 +45,25 @@
     var msg; try { msg = decodeURIComponent(m[2].replace(/\+/g, " ")); } catch (e) { return; }
     var v = tr(msg); if (v !== msg) a.setAttribute("href", m[1] + encodeURIComponent(v) + m[3]);
   }
-  var IMG_EN = /\/(tarjeta-estudios|jesus-card)\/portada-[a-z-]+?(?=\.webp)/;
-  function img(e) {
-    var src = e.getAttribute("src") || "";
-    if (IMG_EN.test(src) && !/-en\.webp/.test(src)) e.setAttribute("src", src.replace(/\.webp/, "-en.webp"));
+  var EN_FILES = ["/ilustraciones/archivos/batalla-espiritual-libro-5.pdf", "/ilustraciones/archivos/batalla-espiritual-libro-5.webp", "/jesus-card/base-frente-blanco.webp", "/jesus-card/base-frente-morado.webp", "/jesus-card/base-frente-negro.webp", "/jesus-card/base-frente-sl-blanco.webp", "/jesus-card/base-frente-sl-morado.webp", "/jesus-card/base-frente-sl-negro.webp", "/jesus-card/base-frente-sl.webp", "/jesus-card/base-frente.webp", "/jesus-card/base-reverso-blanco.webp", "/jesus-card/base-reverso-morado.webp", "/jesus-card/base-reverso-negro.webp", "/jesus-card/base-reverso.webp", "/jesus-card/portada-blanco-frente.webp", "/jesus-card/portada-blanco-reverso.webp", "/jesus-card/portada-frente.webp", "/jesus-card/portada-morado-frente.webp", "/jesus-card/portada-morado-reverso.webp", "/jesus-card/portada-negro-frente.webp", "/jesus-card/portada-negro-reverso.webp", "/jesus-card/portada-reverso.webp", "/tarjeta-estudios/portada-azul-frente.webp", "/tarjeta-estudios/portada-azul-reverso.webp", "/tarjeta-estudios/portada-naranja-frente.webp", "/tarjeta-estudios/portada-naranja-reverso.webp", "/tarjeta-estudios/portada-negro-frente.webp", "/tarjeta-estudios/portada-negro-reverso.webp", "/tarjeta-estudios/portada-verde-frente.webp", "/tarjeta-estudios/portada-verde-reverso.webp"];   // paths that have an English twin named *-en.<ext>
+  function enPath(u) {
+    var m = /^((?:https?:\/\/[^\/]+)?)([^?#]+?)(\.(?:pdf|webp|png|jpg|pptx))([?#].*)?$/i.exec(u || "");
+    if (!m) return null;
+    var path = m[2].replace(/^\.?\//, "/"); if (path[0] !== "/") path = "/" + path;
+    if (/-en$/.test(path) || EN_FILES.indexOf(path + m[3].toLowerCase()) < 0) return null;
+    return m[1] + m[2] + "-en" + m[3] + (m[4] || "").replace(/(descargar=1)/, "$1");
+  }
+  function img(e) { var n = enPath(e.getAttribute("src")); if (n) e.setAttribute("src", n); }
+  function enlace(e) {
+    var n = enPath(e.getAttribute("href")); if (!n) return;
+    e.setAttribute("href", n);
+    var dl = e.getAttribute("download"); if (dl && !/-en\./.test(dl)) e.setAttribute("download", dl.replace(/(\.[a-z]+)$/i, "-en$1"));
   }
   function el(e) {
     if (e.closest && e.closest("script,style,noscript,[data-no-i18n]")) return;
     if (e.tagName === "IMG") img(e);
     for (var i = 0; i < ATTR.length; i++) { var a = e.getAttribute && e.getAttribute(ATTR[i]); if (a) { var v = tr(a); if (v !== a) e.setAttribute(ATTR[i], v); } }
-    if (e.tagName === "A") waLink(e);
+    if (e.tagName === "A") { waLink(e); enlace(e); }
     if ((e.tagName === "INPUT" && /^(button|submit|text)$/i.test(e.type)) || e.tagName === "TEXTAREA") campo(e);
   }
   function campo(e) {   // prefilled message fields: translate only text that is exactly a known default
