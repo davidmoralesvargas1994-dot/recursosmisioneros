@@ -40,7 +40,7 @@
   }
   var ATTR = ["aria-label", "placeholder", "title", "alt"];
   function waLink(a) { var h = a.getAttribute("href") || "", v = waUrl(h); if (v !== h) a.setAttribute("href", v); }
-  var EN_FILES = ["/ilustraciones/archivos/ansiedad-y-descanso-grupo-1.pdf", "/ilustraciones/archivos/ansiedad-y-descanso-grupo-1.webp", "/ilustraciones/archivos/ansiedad-y-descanso-grupo-3.pdf", "/ilustraciones/archivos/ansiedad-y-descanso-grupo-3.webp", "/ilustraciones/archivos/ansiedad-y-descanso-grupo-4.pdf", "/ilustraciones/archivos/ansiedad-y-descanso-grupo-4.webp", "/ilustraciones/archivos/batalla-espiritual-libro-5.pdf", "/ilustraciones/archivos/batalla-espiritual-libro-5.webp", "/img/presentaciones/lecturas-semana-de-oracion-2026.jpg", "/jesus-card/base-frente-blanco.webp", "/jesus-card/base-frente-morado.webp", "/jesus-card/base-frente-negro.webp", "/jesus-card/base-frente-sl-blanco.webp", "/jesus-card/base-frente-sl-morado.webp", "/jesus-card/base-frente-sl-negro.webp", "/jesus-card/base-frente-sl.webp", "/jesus-card/base-frente.webp", "/jesus-card/base-reverso-blanco.webp", "/jesus-card/base-reverso-morado.webp", "/jesus-card/base-reverso-negro.webp", "/jesus-card/base-reverso.webp", "/jesus-card/portada-blanco-frente.webp", "/jesus-card/portada-blanco-reverso.webp", "/jesus-card/portada-frente.webp", "/jesus-card/portada-morado-frente.webp", "/jesus-card/portada-morado-reverso.webp", "/jesus-card/portada-negro-frente.webp", "/jesus-card/portada-negro-reverso.webp", "/jesus-card/portada-reverso.webp", "/losprofetashablan/img/descargar.webp", "/losprofetashablan/img/portada-1.webp", "/losprofetashablan/img/portada-2.webp", "/losprofetashablan/img/portada-3.webp", "/losprofetashablan/img/portada-4.webp", "/losprofetashablan/img/portada-5.webp", "/losprofetashablan/img/portada-6.webp", "/losprofetashablan/img/portada-7.webp", "/losprofetashablan/img/subportada.webp", "/pase-abordar/base-cielo.webp", "/pase-abordar/base-clasico.webp", "/pase-abordar/base-fusion.webp", "/pase-abordar/mini-cielo.webp", "/pase-abordar/mini-clasico.webp", "/pase-abordar/mini-fusion.webp", "/pase-abordar/portada-cielo.webp", "/pase-abordar/portada-clasico.webp", "/pase-abordar/portada-fusion.webp", "/presentaciones/1-el-conflicto-de-los-siglos.pdf", "/presentaciones/1-el-conflicto-de-los-siglos.pptx", "/presentaciones/2-elias-el-tisbita.pdf", "/presentaciones/2-elias-el-tisbita.pptx", "/tarjeta-estudios/portada-azul-frente.webp", "/tarjeta-estudios/portada-azul-reverso.webp", "/tarjeta-estudios/portada-naranja-frente.webp", "/tarjeta-estudios/portada-naranja-reverso.webp", "/tarjeta-estudios/portada-negro-frente.webp", "/tarjeta-estudios/portada-negro-reverso.webp", "/tarjeta-estudios/portada-verde-frente.webp", "/tarjeta-estudios/portada-verde-reverso.webp", "/volante-editor/faro-1-sinqr.jpg", "/volante-editor/faro-1.jpg"];   // paths that have an English twin named *-en.<ext>
+  var EN_FILES = ["/ilustraciones/archivos/ansiedad-y-descanso-grupo-1.pdf", "/ilustraciones/archivos/ansiedad-y-descanso-grupo-1.webp", "/ilustraciones/archivos/ansiedad-y-descanso-grupo-3.pdf", "/ilustraciones/archivos/ansiedad-y-descanso-grupo-3.webp", "/ilustraciones/archivos/ansiedad-y-descanso-grupo-4.pdf", "/ilustraciones/archivos/ansiedad-y-descanso-grupo-4.webp", "/ilustraciones/archivos/batalla-espiritual-libro-5.pdf", "/ilustraciones/archivos/batalla-espiritual-libro-5.webp", "/img/presentaciones/lecturas-semana-de-oracion-2026.jpg", "/jesus-card/base-frente-blanco.webp", "/jesus-card/base-frente-morado.webp", "/jesus-card/base-frente-negro.webp", "/jesus-card/base-frente-sl-blanco.webp", "/jesus-card/base-frente-sl-morado.webp", "/jesus-card/base-frente-sl-negro.webp", "/jesus-card/base-frente-sl.webp", "/jesus-card/base-frente.webp", "/jesus-card/base-reverso-blanco.webp", "/jesus-card/base-reverso-morado.webp", "/jesus-card/base-reverso-negro.webp", "/jesus-card/base-reverso.webp", "/jesus-card/portada-blanco-frente.webp", "/jesus-card/portada-blanco-reverso.webp", "/jesus-card/portada-frente.webp", "/jesus-card/portada-morado-frente.webp", "/jesus-card/portada-morado-reverso.webp", "/jesus-card/portada-negro-frente.webp", "/jesus-card/portada-negro-reverso.webp", "/jesus-card/portada-reverso.webp", "/losprofetashablan/img/descargar.webp", "/losprofetashablan/img/portada-1.webp", "/losprofetashablan/img/portada-2.webp", "/losprofetashablan/img/portada-3.webp", "/losprofetashablan/img/portada-4.webp", "/losprofetashablan/img/portada-5.webp", "/losprofetashablan/img/portada-6.webp", "/losprofetashablan/img/portada-7.webp", "/losprofetashablan/img/subportada.webp", "/pase-abordar/base-cielo.webp", "/pase-abordar/base-clasico.webp", "/pase-abordar/base-digital.webp", "/pase-abordar/base-fusion.webp", "/pase-abordar/mini-cielo.webp", "/pase-abordar/mini-clasico.webp", "/pase-abordar/mini-fusion.webp", "/pase-abordar/portada-cielo.webp", "/pase-abordar/portada-clasico.webp", "/pase-abordar/portada-fusion.webp", "/presentaciones/1-el-conflicto-de-los-siglos.pdf", "/presentaciones/1-el-conflicto-de-los-siglos.pptx", "/presentaciones/2-elias-el-tisbita.pdf", "/presentaciones/2-elias-el-tisbita.pptx", "/presentaciones/3-eliseo-receptor-del-espiritu-santo.pdf", "/presentaciones/3-eliseo-receptor-del-espiritu-santo.pptx", "/tarjeta-estudios/portada-azul-frente.webp", "/tarjeta-estudios/portada-azul-reverso.webp", "/tarjeta-estudios/portada-naranja-frente.webp", "/tarjeta-estudios/portada-naranja-reverso.webp", "/tarjeta-estudios/portada-negro-frente.webp", "/tarjeta-estudios/portada-negro-reverso.webp", "/tarjeta-estudios/portada-verde-frente.webp", "/tarjeta-estudios/portada-verde-reverso.webp", "/volante-editor/faro-1-sinqr.jpg", "/volante-editor/faro-1.jpg"];   // paths that have an English twin named *-en.<ext>
   function enPath(u) {
     var m = /^((?:https?:\/\/[^\/]+)?)([^?#]+?)(\.(?:pdf|webp|png|jpg|pptx))([?#].*)?$/i.exec(u || "");
     if (!m) return null;
@@ -48,6 +48,8 @@
     if (/-en$/.test(path) || EN_FILES.indexOf(path + m[3].toLowerCase()) < 0) return null;
     return m[1] + m[2] + "-en" + m[3] + (m[4] || "").replace(/(descargar=1)/, "$1");
   }
+  function cssUrl(t) { return t.replace(/url\((['"]?)([^'")]+)\1\)/g, function (all, q, u) { var n = enPath(u); return n ? "url(" + q + n + q + ")" : all; }); }
+  function estilo(e) { var s = e.getAttribute && e.getAttribute("style"); if (s && s.indexOf("url(") >= 0) { var v = cssUrl(s); if (v !== s) e.setAttribute("style", v); } }
   function img(e) { var n = enPath(e.getAttribute("src")); if (n) e.setAttribute("src", n); }
   function enlace(e) {
     var n = enPath(e.getAttribute("href")); if (!n) return;
@@ -57,6 +59,7 @@
   function el(e) {
     if (e.closest && e.closest("script,style,noscript,[data-no-i18n]")) return;
     if (e.tagName === "IMG") img(e);
+    estilo(e);
     for (var i = 0; i < ATTR.length; i++) { var a = e.getAttribute && e.getAttribute(ATTR[i]); if (a) { var v = tr(a); if (v !== a) e.setAttribute(ATTR[i], v); } }
     if (e.tagName === "A") { waLink(e); enlace(e); }
     if ((e.tagName === "INPUT" && /^(button|submit|text)$/i.test(e.type)) || e.tagName === "TEXTAREA") campo(e);
@@ -114,6 +117,8 @@
     document.documentElement.lang = "en";
     var tt = tr(document.title); if (tt !== document.title) document.title = tt;
     nodo(document.body);
+    document.querySelectorAll("style").forEach(function (st) { var v = cssUrl(st.textContent); if (v !== st.textContent) st.textContent = v; });
+    document.querySelectorAll("[style*='url(']").forEach(estilo);
     [300, 1200, 3000].forEach(function (ms) { setTimeout(function () { document.querySelectorAll("textarea,input[type=text]").forEach(campo); }, ms); });
     new MutationObserver(function (ms) {
       ms.forEach(function (m) {
@@ -121,7 +126,7 @@
         else if (m.type === "attributes") el(m.target);
         else m.addedNodes.forEach(nodo);
       });
-    }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTR.concat(["href", "src"]) });
+    }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTR.concat(["href", "src", "style"]) });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", arranca); else arranca();
 })();
