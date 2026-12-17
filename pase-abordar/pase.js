@@ -4,6 +4,7 @@
   "use strict";
   var T = function (s) { return (window.RMI18N && RMI18N.en) ? RMI18N.t(s) : s; };
   var S = 2, W = 1400, H = 580;
+  var EN_LISTOS = ["fusion"];   // designs whose English base art exists
   var MSG = T("Hola, quiero más información sobre mi viaje al cielo");
   var DIS = {
     cielo:   { qr: [1167.5, 292, 118], cap: [1226.5, 431], ln1: [1144.5, 519, 227], ln2: [1146.9, 546, 224.6] },
@@ -21,7 +22,7 @@
     });
     var imgs = Object.keys(DIS).map(function (k) {
       return new Promise(function (ok) {
-        var i = new Image(); i.onload = function () { img[k] = i; ok(); }; i.onerror = ok; i.src = "base-" + k + ".webp?v=2";
+        var i = new Image(); i.onload = function () { img[k] = i; ok(); }; i.onerror = ok; i.src = "base-" + k + ((window.RMI18N && RMI18N.en && EN_LISTOS.indexOf(k) >= 0) ? "-en" : "") + ".webp?v=2";
       });
     });
     listo = Promise.all(fuentes.concat(imgs));
