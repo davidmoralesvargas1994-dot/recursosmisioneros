@@ -110,7 +110,7 @@
         else if (m.type === "attributes") el(m.target);
         else m.addedNodes.forEach(nodo);
       });
-    }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTR.concat(["href"]) });
+    }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTR.concat(["href", "src"]) });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", arranca); else arranca();
 })();
