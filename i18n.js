@@ -45,8 +45,14 @@
     var msg; try { msg = decodeURIComponent(m[2].replace(/\+/g, " ")); } catch (e) { return; }
     var v = tr(msg); if (v !== msg) a.setAttribute("href", m[1] + encodeURIComponent(v) + m[3]);
   }
+  var IMG_EN = /\/(tarjeta-estudios|jesus-card)\/portada-[a-z-]+?(?=\.webp)/;
+  function img(e) {
+    var src = e.getAttribute("src") || "";
+    if (IMG_EN.test(src) && !/-en\.webp/.test(src)) e.setAttribute("src", src.replace(/\.webp/, "-en.webp"));
+  }
   function el(e) {
     if (e.closest && e.closest("script,style,noscript,[data-no-i18n]")) return;
+    if (e.tagName === "IMG") img(e);
     for (var i = 0; i < ATTR.length; i++) { var a = e.getAttribute && e.getAttribute(ATTR[i]); if (a) { var v = tr(a); if (v !== a) e.setAttribute(ATTR[i], v); } }
     if (e.tagName === "A") waLink(e);
     if ((e.tagName === "INPUT" && /^(button|submit|text)$/i.test(e.type)) || e.tagName === "TEXTAREA") campo(e);
@@ -63,20 +69,33 @@
     while ((x = w.nextNode())) { if (x.nodeType === 3) nodo(x); else el(x); }
   }
   window.RMI18N = { en: en, lang: lang, t: function (s) { return en ? tr(s) : s; } };
+  var FLAG = { en: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'><rect width='60' height='60' fill='%23fff'/><rect y='0.00' width='60' height='4.62' fill='%23b22234'/><rect y='9.23' width='60' height='4.62' fill='%23b22234'/><rect y='18.46' width='60' height='4.62' fill='%23b22234'/><rect y='27.69' width='60' height='4.62' fill='%23b22234'/><rect y='36.92' width='60' height='4.62' fill='%23b22234'/><rect y='46.15' width='60' height='4.62' fill='%23b22234'/><rect y='55.38' width='60' height='4.62' fill='%23b22234'/><rect width='28' height='32.3' fill='%233c3b6e'/></svg>", es: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'><rect width='60' height='60' fill='%23c60b1e'/><rect y='15' width='60' height='30' fill='%23ffc400'/></svg>" };
   function boton() {
     if (document.querySelector(".rm-lang")) return;
     var st = document.createElement("style");
-    st.textContent = ".rm-lang{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid #F5C518;background:rgba(13,24,48,.55);color:#fff;font:700 13px/1 Montserrat,system-ui,sans-serif;letter-spacing:1.5px;cursor:pointer;margin-left:6px}.rm-lang b{color:#F5C518}.rm-lang:hover{background:#F5C518;color:#0d1830}.rm-lang:hover b{color:#0d1830}@media (max-width:760px){header .top{position:relative}header .top>.rm-lang{position:absolute;top:2px;right:6px;min-height:36px;min-width:44px;justify-content:center;padding:0 8px;font-size:13px}header .top>.rm-lang span{display:none}}.rm-lang.flota{position:fixed;left:14px;bottom:14px;z-index:9999;box-shadow:0 8px 20px -8px rgba(0,0,0,.5);background:#0d1830}";
+    st.textContent = ".rm-lang{position:relative;display:inline-block;margin-left:10px;font-family:Montserrat,system-ui,sans-serif}.rm-lang-b{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 6px;border-radius:999px;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1.5px solid rgba(245,197,24,.85);color:#fff;font:700 13px/1 Montserrat,system-ui,sans-serif;letter-spacing:1.2px;cursor:pointer;box-shadow:0 6px 18px -6px rgba(0,0,0,.5);transition:background .2s,transform .2s}.rm-lang-b:hover{background:rgba(255,255,255,.2);transform:translateY(-1px)}.rm-lang-b img,.rm-lang-m img{width:28px;height:28px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff;flex:none}.rm-lang-b svg{width:10px;height:10px;transition:transform .2s}.rm-lang.ab .rm-lang-b svg{transform:rotate(180deg)}.rm-lang-m{position:absolute;right:0;top:calc(100% + 8px);min-width:190px;margin:0;padding:6px;list-style:none;background:#fff;border-radius:14px;box-shadow:0 18px 40px -12px rgba(13,24,48,.45);z-index:10000;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s,transform .18s,visibility .18s}.rm-lang.ab .rm-lang-m{opacity:1;visibility:visible;transform:none}.rm-lang-m button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 12px 0 8px;border:0;border-radius:10px;background:none;color:#0d1830;font:600 14px Montserrat,system-ui,sans-serif;cursor:pointer;text-align:left}.rm-lang-m button:hover{background:#f3f1ea}.rm-lang-m button[aria-current=true]{background:#fbf4e2}.rm-lang-m button[aria-current=true]::after{content:'✓';margin-left:auto;color:#b8860b;font-weight:800}.rm-lang-m img{width:24px;height:24px;box-shadow:0 0 0 1.5px #e3e6ee}@media (max-width:760px){header .top{position:relative}header .top>.rm-lang{position:absolute;top:0;right:6px;margin:0}header .top>.rm-lang .rm-lang-b{height:38px;padding:0 10px 0 5px}header .top>.rm-lang .rm-lang-b span{display:none}}.rm-lang.flota{position:fixed;left:14px;bottom:14px;z-index:9999}.rm-lang.flota .rm-lang-b{background:#0d1830}.rm-lang.flota .rm-lang-m{top:auto;bottom:calc(100% + 8px);left:0;right:auto}";
     document.head.appendChild(st);
-    var b = document.createElement("button");
-    b.type = "button"; b.className = "rm-lang"; b.setAttribute("data-no-i18n", "");
-    b.setAttribute("aria-label", en ? "Ver la página en español" : "View this page in English");
-    b.setAttribute("lang", en ? "es" : "en");
-    b.innerHTML = en ? "<b>ES</b><span> Español</span>" : "<b>EN</b><span> English</span>";
-    b.onclick = function () { try { localStorage.setItem(KEY, en ? "es" : "en"); } catch (e) {} var u = location.href.replace(/([?&])lang=(en|es)&?/, "$1").replace(/[?&]$/, ""); if (u === location.href) location.reload(); else location.href = u; };
+    var otro = en ? "es" : "en";
+    var w = document.createElement("div");
+    w.className = "rm-lang"; w.setAttribute("data-no-i18n", "");
+    w.innerHTML = '<button type="button" class="rm-lang-b" aria-haspopup="true" aria-expanded="false" aria-label="' + (en ? "Idioma: English. Cambiar a español" : "Language: Español. Switch to English") + '"><img alt="" src="' + FLAG[otro] + '"><span>' + (en ? "ESPAÑOL" : "ENGLISH") + '</span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="#F5C518" stroke-width="1.8"/></svg></button>' +
+      '<ul class="rm-lang-m" role="menu"><li role="none"><button type="button" role="menuitem" lang="es" data-l="es"' + (en ? "" : ' aria-current="true"') + '><img alt="" src="' + FLAG.es + '">Español</button></li><li role="none"><button type="button" role="menuitem" lang="en" data-l="en"' + (en ? ' aria-current="true"' : "") + '><img alt="" src="' + FLAG.en + '">English</button></li></ul>';
+    var b = w.querySelector(".rm-lang-b");
+    function abre(v) { w.classList.toggle("ab", v); b.setAttribute("aria-expanded", v ? "true" : "false"); }
+    b.onclick = function (e) { e.stopPropagation(); abre(!w.classList.contains("ab")); };
+    document.addEventListener("click", function () { abre(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") abre(false); });
+    w.querySelectorAll("[data-l]").forEach(function (x) {
+      x.onclick = function () {
+        var l = x.getAttribute("data-l"); abre(false); if (l === lang) return;
+        try { localStorage.setItem(KEY, l); } catch (e) {}
+        var u = location.href.replace(/([?&])lang=(en|es)&?/, "$1").replace(/[?&]$/, "");
+        if (u === location.href) location.reload(); else location.href = u;
+      };
+    });
     var top = document.querySelector("header .top"), nav = document.querySelector("header nav, nav[aria-label='Principal'], nav");
-    if (top && top.contains(nav) && window.matchMedia("(max-width:760px)").matches) top.appendChild(b);
-    else if (nav) nav.appendChild(b); else { b.className += " flota"; document.body.appendChild(b); }
+    if (top && top.contains(nav) && window.matchMedia("(max-width:760px)").matches) top.appendChild(w);
+    else if (nav) nav.appendChild(w); else { w.className += " flota"; document.body.appendChild(w); }
   }
   function arranca() {
     boton();
