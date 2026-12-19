@@ -15,7 +15,7 @@ export async function onRequestGet({ request, env }) {
   const previas = Number(base.previas || 0);
   const datos = {
     actualizado: new Date().toISOString(),
-    fuente: "Acumulado histórico + visitas contadas en Cloudflare (en tiempo real)",
+    fuente: "Acumulado histórico + solicitudes contadas en Cloudflare (en tiempo real)",
     previas,
     nuevas_cloudflare: nuevas,
     total: paises.reduce((s, [, n]) => s + n, 0) + previas,
