@@ -1,0 +1,13 @@
+# Cloudflare Pages: cabeceras (equivalente al .htaccess de Hostinger)
+
+# Presentaciones: siempre se descargan, sin transformarse
+/*.pptx
+  Content-Disposition: attachment
+  Cache-Control: public, max-age=3600, no-transform
+/*.ppt
+  Content-Disposition: attachment
+  Cache-Control: public, max-age=3600, no-transform
+
+# Las estadísticas se leen siempre frescas
+/data/*
+  Cache-Control: no-cache, must-revalidate
