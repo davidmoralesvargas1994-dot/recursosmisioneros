@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Recursos Misioneros · Cursos bíblicos, presentaciones y material de apoyo</title>
-<script src="/i18n.js?v=20"></script>
+<script src="/i18n.js?v=21"></script>
 <meta name="description" content="Cursos bíblicos, presentaciones en PowerPoint y material de apoyo para misioneros.">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="64x64" href="/img/favicon-64.png?v=2">
@@ -1045,10 +1045,13 @@ play();})();
 <style>
 .cacb{position:relative;overflow:hidden;background:radial-gradient(ellipse at 22% 45%,rgba(245,197,24,.16),transparent 55%),linear-gradient(120deg,#0d1830 0%,#13234a 55%,#0d1830 100%);color:#fff;border-top:1px solid rgba(245,197,24,.35);font-family:Outfit,system-ui,sans-serif}
 .cacb .in{max-width:1240px;margin:0 auto;padding:96px 28px;display:grid;grid-template-columns:.85fr 1.15fr;gap:72px;align-items:center}
-.cacb .bk{position:relative;display:flex;justify-content:center}
-.cacb .bk:before{content:"";position:absolute;width:78%;height:70%;top:15%;border-radius:50%;background:radial-gradient(rgba(245,197,24,.35),transparent 70%);filter:blur(30px)}
-.cacb .bk img{position:relative;width:min(380px,100%);height:auto;filter:drop-shadow(0 40px 50px rgba(0,0,0,.55));transform:rotate(-3deg);transition:transform .5s}
-.cacb .bk img:hover{transform:rotate(0) translateY(-6px)}
+.cacb .bk{position:relative;height:520px}
+.cacb .bk:before{content:"";position:absolute;width:78%;height:70%;left:11%;top:15%;border-radius:50%;background:radial-gradient(rgba(245,197,24,.35),transparent 70%);filter:blur(30px)}
+.cacb .bk .lp{position:absolute;left:50%;top:50%;width:108%;max-width:none;height:auto;transform:translate(-44%,-50%) scale(.82);opacity:.55;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55));animation:cacbLp 9s ease-in-out infinite}
+.cacb .bk .bkimg{position:absolute;left:50%;top:50%;width:min(300px,56%);height:auto;transform:translate(-50%,-50%) rotate(-3deg);filter:drop-shadow(0 40px 50px rgba(0,0,0,.6));animation:cacbBk 9s ease-in-out infinite;z-index:2}
+@keyframes cacbBk{0%,22%{transform:translate(-50%,-50%) rotate(-3deg) scale(1)}38%,74%{transform:translate(-118%,-42%) rotate(-9deg) scale(.82)}90%,100%{transform:translate(-50%,-50%) rotate(-3deg) scale(1)}}
+@keyframes cacbLp{0%,22%{transform:translate(-44%,-50%) scale(.82);opacity:.55}38%,74%{transform:translate(-40%,-50%) scale(1);opacity:1}90%,100%{transform:translate(-44%,-50%) scale(.82);opacity:.55}}
+@media(prefers-reduced-motion:reduce){.cacb .bk .lp,.cacb .bk .bkimg{animation:none}.cacb .bk .bkimg{transform:translate(-118%,-42%) rotate(-9deg) scale(.82)}.cacb .bk .lp{transform:translate(-40%,-50%);opacity:1}}
 .cacb .k{margin:0;font-family:'Covered By Your Grace',cursive;font-size:34px;color:#F5C518;line-height:1}
 .cacb .ey{margin:14px 0 0;font-size:14px;letter-spacing:.28em;font-weight:700;color:#9fb3e0}
 .cacb h2{margin:14px 0 0;font-size:clamp(38px,5.2vw,68px);line-height:1.02;font-weight:800;letter-spacing:-1.5px}
@@ -1058,10 +1061,10 @@ play();})();
 .cacb .sl img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:1px solid rgba(255,255,255,.25);box-shadow:0 16px 30px -14px rgba(0,0,0,.6)}
 .cacb a.bt{margin-top:34px;display:inline-flex;align-items:center;gap:14px;background:#F5C518;color:#0d1830;text-decoration:none;font-weight:800;font-size:17px;letter-spacing:.2em;padding:22px 44px;border-radius:999px;box-shadow:0 18px 34px -14px rgba(245,197,24,.75);transition:transform .2s}
 .cacb a.bt:hover{transform:translateY(-2px)}
-@media(max-width:860px){.cacb .in{grid-template-columns:1fr;gap:40px;padding:72px 22px;text-align:center}.cacb .bk img{width:min(270px,80%)}.cacb p.d,.cacb .sl{margin-left:auto;margin-right:auto}.cacb .sl{grid-template-columns:repeat(3,1fr);gap:8px}.cacb a.bt{padding:18px 30px;font-size:15px}}
+@media(max-width:860px){.cacb .in{grid-template-columns:1fr;gap:40px;padding:72px 22px;text-align:center}.cacb .bk{height:360px;max-width:520px;margin:0 auto;width:100%}.cacb .bk .bkimg{width:min(200px,46%)}.cacb .bk .lp{width:96%}.cacb p.d,.cacb .sl{margin-left:auto;margin-right:auto}.cacb .sl{grid-template-columns:repeat(3,1fr);gap:8px}.cacb a.bt{padding:18px 30px;font-size:15px}}
 </style>
 <div class="in">
-<div class="bk"><img src="/img/camino-libro-olivo-2.webp" alt="Portada de El Camino a Cristo" loading="lazy" width="640" height="1073" style="aspect-ratio:auto"></div>
+<div class="bk"><img class="lp" src="/img/camino-laptop.webp" alt="Presentación del Camino a Cristo en un computador" loading="lazy" width="900" height="611"><img class="bkimg" src="/img/camino-libro-olivo-2.webp" alt="Portada de El Camino a Cristo" loading="lazy" width="640" height="1073"></div>
 <div class="tx">
 <p class="k">Nuevo para tu iglesia</p>
 <p class="ey">NUEVO · 9 PRESENTACIONES</p>
