@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Recursos Misioneros · Cursos bíblicos, presentaciones y material de apoyo</title>
-<script src="/i18n.js?v=18"></script>
+<script src="/i18n.js?v=19"></script>
 <meta name="description" content="Cursos bíblicos, presentaciones en PowerPoint y material de apoyo para misioneros.">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="64x64" href="/img/favicon-64.png?v=2">
@@ -1043,31 +1043,33 @@ play();})();
 
 <section class="cacb" aria-labelledby="cacb-t">
 <style>
-.cacb{background:#f7f5f0;padding:56px 24px 8px;font-family:Outfit,system-ui,sans-serif}
-.cacb .in{max-width:1180px;margin:0 auto;background:linear-gradient(120deg,#0d1830 0%,#16264a 60%,#1f3d7a 100%);border-radius:24px;padding:34px 40px;display:flex;align-items:center;gap:36px;flex-wrap:wrap;position:relative;overflow:hidden;box-shadow:0 24px 50px -24px rgba(13,24,48,.55)}
-.cacb .in:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(rgba(245,197,24,.22),transparent 70%)}
-.cacb .th{position:relative;width:250px;height:150px;flex:0 0 auto}
-.cacb .th img{position:absolute;width:190px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:2px solid rgba(255,255,255,.85);box-shadow:0 14px 28px rgba(0,0,0,.35)}
-.cacb .th img:nth-child(1){left:0;top:36px;transform:rotate(-7deg)}
-.cacb .th img:nth-child(2){left:30px;top:18px;transform:rotate(-1deg)}
-.cacb .th img:nth-child(3){left:60px;top:2px;transform:rotate(5deg)}
-.cacb .tx{flex:1 1 320px;position:relative;z-index:1}
-.cacb .ey{margin:0;font-size:12px;letter-spacing:3px;font-weight:600;color:#F5C518}
-.cacb h2{margin:10px 0 0;color:#fff;font-size:34px;line-height:1.12;font-weight:600;letter-spacing:-.5px}
-.cacb h2 em{font-family:'Instrument Serif',Georgia,serif;font-weight:400;color:#f0d68a}
-.cacb p{margin:10px 0 0;color:#c9d2e3;font-size:16px;font-weight:300;line-height:1.55}
-.cacb a.bt{position:relative;z-index:1;display:inline-flex;align-items:center;gap:10px;background:#F5C518;color:#0d1830;text-decoration:none;font-weight:700;font-size:16px;padding:15px 26px;border-radius:12px;box-shadow:0 12px 24px -10px rgba(245,197,24,.7);transition:transform .2s}
+.cacb{position:relative;overflow:hidden;background:radial-gradient(ellipse at 22% 45%,rgba(245,197,24,.16),transparent 55%),linear-gradient(120deg,#0d1830 0%,#13234a 55%,#0d1830 100%);color:#fff;border-top:1px solid rgba(245,197,24,.35);font-family:Outfit,system-ui,sans-serif}
+.cacb .in{max-width:1240px;margin:0 auto;padding:96px 28px;display:grid;grid-template-columns:.85fr 1.15fr;gap:72px;align-items:center}
+.cacb .bk{position:relative;display:flex;justify-content:center}
+.cacb .bk:before{content:"";position:absolute;width:78%;height:70%;top:15%;border-radius:50%;background:radial-gradient(rgba(245,197,24,.35),transparent 70%);filter:blur(30px)}
+.cacb .bk img{position:relative;width:min(380px,100%);height:auto;filter:drop-shadow(0 40px 50px rgba(0,0,0,.55));transform:rotate(-3deg);transition:transform .5s}
+.cacb .bk img:hover{transform:rotate(0) translateY(-6px)}
+.cacb .k{margin:0;font-family:'Covered By Your Grace',cursive;font-size:34px;color:#F5C518;line-height:1}
+.cacb .ey{margin:14px 0 0;font-size:14px;letter-spacing:.28em;font-weight:700;color:#9fb3e0}
+.cacb h2{margin:14px 0 0;font-size:clamp(38px,5.2vw,68px);line-height:1.02;font-weight:800;letter-spacing:-1.5px}
+.cacb h2 em{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-style:italic;color:#f0d68a;letter-spacing:0}
+.cacb p.d{margin:22px 0 0;max-width:600px;color:#c9d2e3;font-size:19px;font-weight:300;line-height:1.6}
+.cacb .sl{margin-top:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:600px}
+.cacb .sl img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:1px solid rgba(255,255,255,.25);box-shadow:0 16px 30px -14px rgba(0,0,0,.6)}
+.cacb a.bt{margin-top:34px;display:inline-flex;align-items:center;gap:14px;background:#F5C518;color:#0d1830;text-decoration:none;font-weight:800;font-size:17px;letter-spacing:.2em;padding:22px 44px;border-radius:999px;box-shadow:0 18px 34px -14px rgba(245,197,24,.75);transition:transform .2s}
 .cacb a.bt:hover{transform:translateY(-2px)}
-@media(max-width:720px){.cacb .in{padding:26px 22px;gap:22px}.cacb h2{font-size:26px}.cacb .th{width:220px;height:130px}.cacb .th img{width:160px}}
+@media(max-width:860px){.cacb .in{grid-template-columns:1fr;gap:40px;padding:72px 22px;text-align:center}.cacb .bk img{width:min(270px,80%)}.cacb p.d,.cacb .sl{margin-left:auto;margin-right:auto}.cacb .sl{grid-template-columns:repeat(3,1fr);gap:8px}.cacb a.bt{padding:18px 30px;font-size:15px}}
 </style>
 <div class="in">
-<div class="th" aria-hidden="true"><img src="/elcaminoacristo/img/portada-1.webp" alt="" loading="lazy"><img src="/elcaminoacristo/img/portada-5.webp" alt="" loading="lazy"><img src="/elcaminoacristo/img/portada-8.webp" alt="" loading="lazy"></div>
+<div class="bk"><img src="/img/camino-libro-olivo.webp" alt="Portada de El Camino a Cristo" loading="lazy" width="640" height="1073"></div>
 <div class="tx">
+<p class="k">Nuevo para tu iglesia</p>
 <p class="ey">NUEVO · 9 PRESENTACIONES</p>
 <h2 id="cacb-t">Presentaciones en PPT del <em>Camino a Cristo</em></h2>
-<p>Una presentación editable para cada capítulo del libro, lista para proyectar.</p>
+<p class="d">Una presentación editable para cada capítulo del libro, lista para proyectar.</p>
+<div class="sl" aria-hidden="true"><img src="/elcaminoacristo/img/portada-1.webp" alt="" loading="lazy"><img src="/elcaminoacristo/img/portada-5.webp" alt="" loading="lazy"><img src="/elcaminoacristo/img/portada-8.webp" alt="" loading="lazy"></div>
+<a class="bt" href="presentaciones.html#camino-a-cristo-ppt">DESCARGAR <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a>
 </div>
-<a class="bt" href="presentaciones.html#camino-a-cristo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>Descargar</a>
 </div>
 </section>
 <section id="volante-rescate" class="vrb" aria-labelledby="vrb-t">
