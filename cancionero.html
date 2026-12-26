@@ -135,6 +135,19 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 .cnh .tx{max-width:600px}
 .cnh .bgp{display:none}
 @media(max-width:860px){.cnh{background:#21160c}.cnh:before{background:linear-gradient(180deg,rgba(15,10,5,.6),transparent 30%)}.cnh .bgp{display:block;position:relative;z-index:0;height:320px;background:url(/img/cancionero-hero-2-m.webp) 55% center/cover no-repeat;order:2}.cnh .bgp:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#21160c 0%,transparent 25%,transparent 60%,#21160c 100%)}.cnh .in{min-height:0;padding-bottom:64px}}
+.cnv .pn{max-width:1180px}
+.cnv .bd{display:grid;grid-template-columns:minmax(0,1fr) 340px;align-items:start}
+.cnv .cdp{position:sticky;top:150px;margin:22px 26px 22px 0;background:#fbfaf6;border:1px solid #eceff5;border-radius:18px;padding:18px 18px 16px;min-height:160px}
+.cnv .cdp .idle{text-align:center;color:#6b7489;font-size:15px;line-height:1.5;padding:26px 6px}.cnv .cdp .idle b{display:block;font-size:34px;margin-bottom:8px}
+.cnv .cdp .cx{position:absolute;right:12px;top:12px;width:32px;height:32px;border-radius:50%;border:0;background:#eef1f6;color:#0d1830;cursor:pointer;font-size:14px}
+.cnv .cdp .kk{margin:0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#b7791f}
+.cnv .cdp h4{margin:4px 0 8px;font-family:Georgia,'Instrument Serif',serif;font-size:30px;line-height:1.1;color:#0f182e}.cnv .cdp h4 small{font-family:Outfit,sans-serif;font-size:15px;font-weight:500;color:#56607a}
+.cnv .cdp .ap,.cnv .cdp .nf{margin:0 0 6px;font-size:13px;color:#8a6a2a}
+.cnv .cdp .tr{margin:6px 0 0;font-size:14px;color:#3c4760}.cnv .cdp .lg{margin:4px 0 0;font-size:12px;color:#8a93a6}
+.cnv .cdp .gl{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:#2b4c9b}
+.cnv .sng .chd{all:unset;cursor:pointer;color:#b7791f;font-weight:800;border-bottom:1px dotted rgba(183,121,31,.5);border-radius:4px;padding:0 1px}
+.cnv .sng .chd:hover,.cnv .sng .chd:focus-visible{background:#fdf1cf}.cnv .sng .chd.on{background:#0f182e;color:#F5C518;border-bottom-color:transparent;padding:0 3px}
+@media(max-width:860px){.cnv .bd{display:block}.cnv .cdp{display:none}.cnv .cdp.on{display:block;position:fixed;left:10px;right:10px;bottom:10px;top:auto;margin:0;z-index:5;box-shadow:0 -10px 40px -10px rgba(0,0,0,.45);background:#fff;max-height:72vh;overflow:auto}}
 </style>
 </head>
 <body>
@@ -224,7 +237,7 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 </div>
 <div class="keys" id="cnv-ks"></div>
 </div>
-<div class="sng" id="cnv-s"></div>
+<div class="bd"><div class="sng" id="cnv-s"></div><aside class="cdp" id="cnv-cd" aria-live="polite"></aside></div>
 <div class="ft">
 <button type="button" class="dl" id="cnv-d"></button>
 <span class="nv"><button type="button" id="cnv-pv" aria-label="Anterior">‹</button><button type="button" id="cnv-nx" aria-label="Siguiente">›</button></span>
@@ -311,7 +324,7 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 })();
 </script>
 <script src="/cancionero/canciones.js?v=2"></script>
-<script src="/cancionero/cancionero.js?v=2"></script>
+<script src="/cancionero/cancionero.js?v=3"></script>
 <script defer src="/rm-stats.js?v=20261225a"></script>
 </body>
 </html>

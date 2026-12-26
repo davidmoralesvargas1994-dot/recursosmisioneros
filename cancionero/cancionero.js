@@ -34,15 +34,15 @@ function draw(){var s=cur,ki=keyInfo(s.k),r=ki.r+sem,flat=useFlat(r,ki.min);
   if(typeof l==='string'&&!/\s/.test(l.trim())&&/^(Coro|Coda|Puente|Estribillo|Final|Intro)$/i.test(l.trim())){h+='<p class="sec">'+esc(l)+'</p>';return}
   if(typeof l==='string'){h+='<p class="ln">'+esc(l)+'</p>';return}
   var txt=l[0],cs=l[1];
-  if(!txt){h+='<p class="ln co">'+cs.map(function(c){return '<b>'+esc(tr(c[1],sem,flat))+'</b>'}).join('')+'</p>';return}
+  if(!txt){h+='<p class="ln co">'+cs.map(function(c){var n=tr(c[1],sem,flat);return '<b><button type="button" class="chd" data-c="'+esc(n)+'">'+esc(n)+'</button></b>'}).join('')+'</p>';return}
   var out='',pos=cs.map(function(c){return c[0]});
   if(pos[0]>0)out+='<span class="sg"><b> </b><span>'+esc(txt.slice(0,pos[0]))+'</span></span>';
-  cs.forEach(function(c,k){var a=c[0],b=k+1<cs.length?cs[k+1][0]:Math.max(txt.length,a);var seg=txt.slice(a,b);if(!seg)seg=' ';out+='<span class="sg"><b>'+esc(tr(c[1],sem,flat))+'</b><span>'+esc(seg)+'</span></span>'});
+  cs.forEach(function(c,k){var a=c[0],b=k+1<cs.length?cs[k+1][0]:Math.max(txt.length,a);var seg=txt.slice(a,b);if(!seg)seg=' ';var n=tr(c[1],sem,flat);out+='<span class="sg"><b><button type="button" class="chd" data-c="'+esc(n)+'">'+esc(n)+'</button></b><span>'+esc(seg)+'</span></span>'});
   h+='<p class="ln">'+out+'</p>'});
  $('cnv-s').innerHTML=h;$('cnv-s').style.fontSize=fsz+'px';
  $('cnv-d').textContent=T('↓ Descargar esta canción (PDF)','↓ Download this song (PDF)');
  $('cnv-x').setAttribute('aria-label',T('Cerrar','Close'))}
-function open(n){var s=S.filter(function(x){return x.n===n})[0];if(!s)return;cur=s;sem=0;lastFocus=document.activeElement;draw();V.hidden=false;document.body.style.overflow='hidden';V.scrollTop=0;try{history.replaceState(null,'','#cancion-'+n)}catch(e){};$('cnv-x').focus()}
+function open(n){var s=S.filter(function(x){return x.n===n})[0];if(!s)return;cur=s;sem=0;if(window.cdIdle2)cdIdle2();lastFocus=document.activeElement;draw();V.hidden=false;document.body.style.overflow='hidden';V.scrollTop=0;try{history.replaceState(null,'','#cancion-'+n)}catch(e){};$('cnv-x').focus()}
 function close(){V.hidden=true;document.body.style.overflow='';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){};if(lastFocus&&lastFocus.focus)lastFocus.focus()}
 $('cnv-x').onclick=close;V.addEventListener('click',function(e){if(e.target===V)close()});
 document.addEventListener('keydown',function(e){if(V.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
@@ -85,6 +85,39 @@ function makePDF(){var s=cur,ki=keyInfo(s.k),r=ki.r+sem,flat=useFlat(r,ki.min),k
   y+=h});
  footer();doc.save(String(s.n).padStart(3,'0')+'-'+slug(s.t)+'-'+key.replace('#','sost')+'.pdf')}
 if(EN()){q.placeholder='Search by title, number or a line of the song';}
+
+// ---- chord diagrams ----
+var CDB={"C":[[-1,3,2,0,1,0],[0,3,2,0,1,0]],"Db":[[-1,4,6,6,6,4],[0,1,3,3,3,1]],"C#":[[-1,4,6,6,6,4],[0,1,3,3,3,1]],"D":[[-1,-1,0,2,3,2],[0,0,0,1,3,2]],"Eb":[[-1,6,8,8,8,6],[0,1,3,3,3,1]],"D#":[[-1,6,8,8,8,6],[0,1,3,3,3,1]],"E":[[0,2,2,1,0,0],[0,2,3,1,0,0]],"F":[[-1,-1,3,2,1,1],[0,0,3,2,1,1]],"F#":[[2,4,4,3,2,2],[1,3,4,2,1,1]],"Gb":[[2,4,4,3,2,2],[1,3,4,2,1,1]],"G":[[3,2,0,0,0,3],[2,1,0,0,0,3]],"Ab":[[4,6,6,5,4,4],[1,3,4,2,1,1]],"G#":[[4,6,6,5,4,4],[1,3,4,2,1,1]],"A":[[-1,0,2,2,2,0],[0,0,1,2,3,0]],"Bb":[[-1,1,3,3,3,1],[0,1,3,3,3,1]],"A#":[[-1,1,3,3,3,1],[0,1,3,3,3,1]],"B":[[-1,2,4,4,4,2],[0,1,3,3,3,1]],"Cm":[[-1,3,5,5,4,3],[0,1,3,4,2,1]],"Dbm":[[-1,4,6,6,5,4],[0,1,3,4,2,1]],"C#m":[[-1,4,6,6,5,4],[0,1,3,4,2,1]],"Dm":[[-1,-1,0,2,3,1],[0,0,0,2,3,1]],"Ebm":[[-1,6,8,8,7,6],[0,1,3,4,2,1]],"D#m":[[-1,6,8,8,7,6],[0,1,3,4,2,1]],"Em":[[0,2,2,0,0,0],[0,2,3,0,0,0]],"Fm":[[1,3,3,1,1,1],[1,3,4,1,1,1]],"F#m":[[2,4,4,2,2,2],[1,3,4,1,1,1]],"Gbm":[[2,4,4,2,2,2],[1,3,4,1,1,1]],"Gm":[[3,5,5,3,3,3],[1,3,4,1,1,1]],"Abm":[[4,6,6,4,4,4],[1,3,4,1,1,1]],"G#m":[[4,6,6,4,4,4],[1,3,4,1,1,1]],"Am":[[-1,0,2,2,1,0],[0,0,2,3,1,0]],"Bbm":[[-1,1,3,3,2,1],[0,1,3,4,2,1]],"A#m":[[-1,1,3,3,2,1],[0,1,3,4,2,1]],"Bm":[[-1,2,4,4,3,2],[0,1,3,4,2,1]],"C°":[[-1,3,4,5,4,-1],[0,1,2,4,3,0]],"Db°":[[-1,4,5,6,5,-1],[0,1,2,4,3,0]],"C#°":[[-1,4,5,6,5,-1],[0,1,2,4,3,0]],"D°":[[-1,-1,0,1,3,1],[0,0,0,1,3,1]],"Eb°":[[-1,-1,1,2,4,2],[0,0,1,2,4,2]],"D#°":[[-1,-1,1,2,4,2],[0,0,1,2,4,2]],"E°":[[0,1,2,0,-1,-1],[0,1,2,0,0,0]],"F°":[[1,-1,3,1,0,-1],[2,0,4,3,0,0]],"F#°":[[2,-1,4,2,1,-1],[2,0,4,3,1,0]],"Gb°":[[2,-1,4,2,1,-1],[2,0,4,3,1,0]],"G°":[[3,-1,5,3,2,-1],[2,0,4,3,1,0]],"Ab°":[[4,-1,6,4,3,-1],[2,0,4,3,1,0]],"G#°":[[4,-1,6,4,3,-1],[2,0,4,3,1,0]],"A°":[[-1,0,1,2,1,-1],[0,0,1,3,2,0]],"Bb°":[[-1,1,2,3,2,-1],[0,1,2,4,3,0]],"A#°":[[-1,1,2,3,2,-1],[0,1,2,4,3,0]],"B°":[[-1,2,3,4,3,-1],[0,1,2,4,3,0]],"C7":[[-1,3,5,3,5,3],[0,1,3,1,4,1]],"Db7":[[-1,4,6,4,6,4],[0,1,3,1,4,1]],"C#7":[[-1,4,6,4,6,4],[0,1,3,1,4,1]],"D7":[[-1,-1,0,2,1,2],[0,0,0,2,1,3]],"Eb7":[[-1,6,8,6,8,6],[0,1,3,1,4,1]],"D#7":[[-1,6,8,6,8,6],[0,1,3,1,4,1]],"E7":[[0,2,0,1,0,0],[0,2,0,1,0,0]],"F7":[[1,3,1,2,1,1],[1,3,1,2,1,1]],"F#7":[[2,4,2,3,2,2],[1,3,1,2,1,1]],"Gb7":[[2,4,2,3,2,2],[1,3,1,2,1,1]],"G7":[[3,2,0,0,0,1],[3,2,0,0,0,1]],"Ab7":[[4,6,4,5,4,4],[1,3,1,2,1,1]],"G#7":[[4,6,4,5,4,4],[1,3,1,2,1,1]],"A7":[[-1,0,2,0,2,0],[0,0,2,0,3,0]],"Bb7":[[-1,1,3,1,3,1],[0,1,3,1,4,1]],"A#7":[[-1,1,3,1,3,1],[0,1,3,1,4,1]],"B7":[[-1,2,4,2,4,2],[0,1,3,1,4,1]],"Cmaj7":[[-1,3,2,0,0,0],[0,3,2,0,0,0]],"Dbmaj7":[[-1,4,6,5,6,4],[0,1,3,2,4,1]],"C#maj7":[[-1,4,6,5,6,4],[0,1,3,2,4,1]],"Dmaj7":[[-1,-1,0,2,2,2],[0,0,0,1,1,1]],"Ebmaj7":[[-1,6,8,7,8,6],[0,1,3,2,4,1]],"D#maj7":[[-1,6,8,7,8,6],[0,1,3,2,4,1]],"Emaj7":[[0,2,1,1,0,0],[0,3,1,2,0,0]],"Fmaj7":[[-1,-1,3,2,1,0],[0,0,3,2,1,0]],"F#maj7":[[2,4,3,3,2,2],[1,4,2,3,1,1]],"Gbmaj7":[[2,4,3,3,2,2],[1,4,2,3,1,1]],"Gmaj7":[[3,2,0,0,0,2],[2,1,0,0,0,3]],"Abmaj7":[[4,6,5,5,4,4],[1,4,2,3,1,1]],"G#maj7":[[4,6,5,5,4,4],[1,4,2,3,1,1]],"Amaj7":[[-1,0,2,1,2,0],[0,0,2,1,3,0]],"Bbmaj7":[[-1,1,3,2,3,1],[0,1,3,2,4,1]],"A#maj7":[[-1,1,3,2,3,1],[0,1,3,2,4,1]],"Bmaj7":[[-1,2,4,3,4,2],[0,1,3,2,4,1]]};
+var RES={'C':'Do','C#':'Do sostenido','Db':'Re bemol','D':'Re','D#':'Re sostenido','Eb':'Mi bemol','E':'Mi','F':'Fa','F#':'Fa sostenido','Gb':'Sol bemol','G':'Sol','G#':'Sol sostenido','Ab':'La bemol','A':'La','A#':'La sostenido','Bb':'Si bemol','B':'Si'};
+var REN={'C#':'C sharp','Db':'D flat','D#':'D sharp','Eb':'E flat','F#':'F sharp','Gb':'G flat','G#':'G sharp','Ab':'A flat','A#':'A sharp','Bb':'B flat'};
+var FIX={'E#':'F','B#':'C','Cb':'B','Fb':'E'};
+function lookup(c){c=String(c).replace(/[()]/g,'').split('/')[0];var m=/^([A-G][#b]?)(.*)$/.exec(c);if(!m)return null;var r=FIX[m[1]]||m[1],s=m[2],t;
+ if(s===''||s==='M')t='';else if(s==='m')t='m';else if(s==='°'||s==='dim')t='°';else if(s==='7')t='7';else if(/^maj7|^M7/.test(s))t='maj7';else if(/^m/.test(s))t='m';else t='';
+ var k=r+t;var en={'Db':'C#','D#':'Eb','Gb':'F#','G#':'Ab','A#':'Bb','C#':'Db','Eb':'D#','F#':'Gb','Ab':'G#','Bb':'A#'};
+ var sh=CDB[k]||CDB[(en[r]||r)+t];if(!sh)return null;return{name:c,shape:k,root:r,type:t,sh:sh,approx:(r+s)!==k&&s!==''&&t!==s}}
+function typeName(t){if(EN())return{'':'major','m':'minor','°':'diminished','7':'dominant seventh','maj7':'major seventh'}[t];return{'':'mayor','m':'menor','°':'disminuido','7':'séptima','maj7':'séptima mayor'}[t]}
+function chordSVG(sh){var fr=sh[0],fg=sh[1],pos=fr.filter(function(v){return v>0}),mx=Math.max.apply(null,pos.concat([0])),mn=Math.min.apply(null,pos.length?pos:[1]);
+ var base=mx<=4?1:mn,N=Math.max(4,mx-base+1),fw=Math.min(62,240/N),R=272,L=R-fw*N,top=18,rs=28,bot=top+rs*5;
+ var o='<svg viewBox="0 0 320 210" width="100%" role="img" aria-hidden="true"><rect x="'+L+'" y="'+(top-8)+'" width="'+(R-L)+'" height="'+(rs*5+16)+'" fill="#634a3a" rx="3"/>';
+ for(var i=0;i<=N;i++){var x=R-i*fw;o+='<line x1="'+x+'" y1="'+(top-8)+'" x2="'+x+'" y2="'+(bot+8)+'" stroke="#e8d9b5" stroke-width="'+(i===0&&base===1?6:2)+'"/>'}
+ for(var r=0;r<6;r++){var y=top+r*rs;o+='<line x1="'+L+'" y1="'+y+'" x2="'+R+'" y2="'+y+'" stroke="#e8d9b5" stroke-width="'+(1.2+(5-r)*0.25)+'"/>';
+  if(fr[r]<0)o+='<text x="292" y="'+(y+5)+'" font-size="15" font-weight="700" fill="#56607a" text-anchor="middle">×</text>';else if(fr[r]===0)o+='<circle cx="292" cy="'+y+'" r="7" fill="none" stroke="#56607a" stroke-width="2.4"/>'}
+ for(var c=0;c<N;c++)o+='<text x="'+(R-(c+0.5)*fw)+'" y="'+(bot+30)+'" font-size="13" fill="#6b7489" text-anchor="middle">'+(base+c)+'</text>';
+ // barre
+ var bar=null;for(var r2=0;r2<6;r2++){if(fg[r2]===1&&fr[r2]>0){if(!bar)bar={f:fr[r2],a:r2,b:r2};else if(fr[r2]===bar.f)bar.b=r2}}
+ if(bar&&bar.b>bar.a){var bx=R-(bar.f-base+0.5)*fw;o+='<rect x="'+(bx-13)+'" y="'+(top+bar.a*rs-13)+'" width="26" height="'+((bar.b-bar.a)*rs+26)+'" rx="13" fill="#24507a" stroke="#fff" stroke-width="1.5"/><text x="'+bx+'" y="'+(top+((bar.a+bar.b)/2)*rs+5)+'" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">1</text>'}
+ for(var r3=0;r3<6;r3++){if(fr[r3]>0&&!(bar&&bar.b>bar.a&&fg[r3]===1&&fr[r3]===bar.f)){var cx=R-(fr[r3]-base+0.5)*fw,cy=top+r3*rs;o+='<circle cx="'+cx+'" cy="'+cy+'" r="13" fill="#24507a" stroke="#fff" stroke-width="1.5"/>'+(fg[r3]?'<text x="'+cx+'" y="'+(cy+5)+'" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">'+fg[r3]+'</text>':'')}}
+ o+='</svg>';return{svg:o,base:base}}
+var CD=document.getElementById('cnv-cd');
+function cdIdle(){CD.classList.remove('on');CD.innerHTML='<div class="idle"><b>🎸</b><p>'+T('Toca un acorde de la canción para ver cómo se toca en la guitarra.','Tap a chord in the song to see how to play it on the guitar.')+'</p></div>'}
+function showChord(c){var L=lookup(c);CD.classList.add('on');
+ if(!L){CD.innerHTML='<button type="button" class="cx" aria-label="'+T('Cerrar','Close')+'">✕</button><h4>'+esc(c)+'</h4><p class="nf">'+T('Aún no tenemos el diagrama de este acorde.','We don’t have a diagram for this chord yet.')+'</p>';return}
+ var d=chordSVG(L.sh),rn=EN()?((REN[L.root]||L.root)+' '+typeName(L.type)):(RES[L.root]+' '+typeName(L.type));
+ CD.innerHTML='<button type="button" class="cx" aria-label="'+T('Cerrar','Close')+'">✕</button><p class="kk">'+T('Acorde','Chord')+'</p><h4>'+esc(c)+' <small>('+esc(rn)+')</small></h4>'+(L.approx?'<p class="ap">'+T('Se muestra la forma básica de ','Showing the basic shape of ')+esc(L.shape)+'</p>':'')+d.svg+'<p class="tr">'+T('Trastes','Frets')+': <b>'+L.sh[0].map(function(v){return v<0?'×':v}).join(' ')+'</b></p><p class="lg">'+T('E A D G B e · de la 6.ª a la 1.ª cuerda. ○ al aire · × no se toca','E A D G B e · 6th to 1st string. ○ open · × don’t play')+'</p><a class="gl" href="/cancionero/guia-visual-de-acordes.pdf" target="_blank" rel="noopener">'+T('Ver la guía completa de acordes','See the full chord guide')+'</a>'}
+CD.addEventListener('click',function(e){if(e.target.closest('.cx')){cdIdle();document.querySelectorAll('#cnv-s .chd.on').forEach(function(b){b.classList.remove('on')})}});
+document.getElementById('cnv-s').addEventListener('click',function(e){var b=e.target.closest('.chd');if(!b)return;document.querySelectorAll('#cnv-s .chd.on').forEach(function(x){x.classList.remove('on')});b.classList.add('on');showChord(b.getAttribute('data-c'))});
+
+cdIdle();window.cdIdle2=cdIdle;
 renderList();
 var m=/^#cancion-(\d+)$/.exec(location.hash);if(m)setTimeout(function(){open(+m[1])},50);
 window.addEventListener('rm:lang',function(){renderList();if(!V.hidden)draw()});
