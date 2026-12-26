@@ -148,6 +148,10 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 .cnv .sng .chd{all:unset;cursor:pointer;color:#b7791f;font-weight:800;border-bottom:1px dotted rgba(183,121,31,.5);border-radius:4px;padding:0 1px}
 .cnv .sng .chd:hover,.cnv .sng .chd:focus-visible{background:#fdf1cf}.cnv .sng .chd.on{background:#0f182e;color:#F5C518;border-bottom-color:transparent;padding:0 3px}
 @media(max-width:860px){.cnv .bd{display:block}.cnv .cdp{display:none}.cnv .cdp.on{display:block;position:fixed;left:10px;right:10px;bottom:10px;top:auto;margin:0;z-index:5;box-shadow:0 -10px 40px -10px rgba(0,0,0,.45);background:#fff;max-height:72vh;overflow:auto}}
+.cng .im img.gt{z-index:3;width:150px;right:-30px;top:-8px;left:auto;border-radius:0;box-shadow:none;filter:drop-shadow(0 22px 22px rgba(0,0,0,.55));animation:cngFlota 4.2s ease-in-out infinite}
+@keyframes cngFlota{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.cng .im img.gt{animation:none}}
+@media(max-width:860px){.cng .im img.gt{width:115px;right:-6px;top:-12px}}
 </style>
 </head>
 <body>
@@ -204,7 +208,7 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 <ul><li>60 acordes</li><li>Mayores, menores, disminuidos y séptimas</li><li>Afinación estándar</li></ul>
 <div class="bt2"><a class="o" href="/cancionero/guia-visual-de-acordes.pdf" target="_blank" rel="noopener">Ver</a><a class="d" href="/cancionero/guia-visual-de-acordes.pdf" download>Descargar PDF</a></div>
 </div>
-<div class="im" aria-hidden="true"><img class="b" src="/img/guia-acordes-pagina.webp" alt="" width="800" height="1131" loading="lazy"><img class="a" src="/img/guia-acordes-portada.webp" alt="" width="800" height="1131" loading="lazy"></div>
+<div class="im" aria-hidden="true"><img class="gt" src="/img/guitarra-flotante.webp" alt="" width="502" height="548"><img class="b" src="/img/guia-acordes-pagina.webp" alt="" width="800" height="1131" loading="lazy"><img class="a" src="/img/guia-acordes-portada.webp" alt="" width="800" height="1131" loading="lazy"></div>
 </div>
 </section>
 
