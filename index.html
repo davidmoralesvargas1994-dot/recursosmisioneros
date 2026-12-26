@@ -255,16 +255,6 @@ html body .mundo .verse small{color:#6b7590}
 </div>
 <div class="live"><i></i>Estadísticas actualizadas automáticamente</div>
 <div class="fl"><div class="ftitle">Nuestra comunidad misionera en el mundo</div><div class="flags-v"><div class="flags" data-flags></div></div><div class="flags-v f2"><div class="flags rev" data-flags2></div></div></div>
-<div class="share"><div>
-<h3>¡Tú también eres parte de esta misión!</h3>
-<p>Comparte esta plataforma con tus amigos, familiares y hermanos de iglesia. Un pequeño gesto puede llevar el mensaje de esperanza a muchas vidas.</p></div>
-<div class="btns">
-<a class="b-wa" data-wa target="_blank" rel="noopener" href="https://wa.me/"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2z"/></svg>WhatsApp</a>
-<a class="b-fb" data-fb target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 10-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0022 12z"/></svg>Facebook</a>
-<button type="button" class="b-ig" data-ig><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</button>
-<button type="button" class="b-cp" data-cp><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Copiar enlace</button>
-</div>
-</div>
 
 </div>
 <div class="mundo-toast" id="mundo-toast" role="status" aria-live="polite"></div>
@@ -276,8 +266,8 @@ var URL_OF="https://recursosmisioneros.org/";
 var MSG="¡Hola! 🙌 Quiero compartir contigo Recursos Misioneros, una plataforma con material misionero gratuito y de gran bendición para tu vida y tu ministerio: cursos bíblicos, presentaciones en PowerPoint listas para usar y herramientas para llevar esperanza a muchas personas. ✨ Entra aquí 👉";
 var S=document.getElementById('mision-mundial');var G={};GEO.forEach(function(g){G[g[0]]=g});
 var fmt=function(n){return n.toLocaleString('es-CO')};
-S.querySelector('[data-wa]').href="https://api.whatsapp.com/send?text="+encodeURIComponent(MSG+" "+URL_OF);
-S.querySelector('[data-fb]').href="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(URL_OF);
+function onShare(f){if(document.readyState!=="loading")f();else document.addEventListener("DOMContentLoaded",f)}onShare(function(){document.querySelector('.mshare [data-wa]').href="https://api.whatsapp.com/send?text="+encodeURIComponent(MSG+" "+URL_OF);});
+onShare(function(){document.querySelector('.mshare [data-fb]').href="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(URL_OF);});
 function edges(P){var n=P.length,inT=[0],E=[];if(n<2)return E;function d(a,b){return Math.hypot(P[a][0]-P[b][0],P[a][1]-P[b][1])}
  while(inT.length<n){var best=null;inT.forEach(function(i){for(var j=0;j<n;j++)if(inT.indexOf(j)<0){var v=d(i,j);if(!best||v<best[2])best=[i,j,v]}});inT.push(best[1]);E.push([best[0],best[1]])}
  [0,1].forEach(function(h){[2,5,10,7].forEach(function(j){if(j<n&&h<n&&j!==h&&!E.some(function(e){return(e[0]==h&&e[1]==j)||(e[1]==h&&e[0]==j)}))E.push([h,j])})});return E}
@@ -310,11 +300,11 @@ S.querySelectorAll('.flags-v').forEach(function(v){v.addEventListener('click',fu
 var T=document.getElementById('mundo-toast');function toast(m){T.textContent=m;T.classList.add('on');clearTimeout(T._h);T._h=setTimeout(function(){T.classList.remove('on')},2800)}
 function copy(txt){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(txt).then(function(){return true},function(){return legacy(txt)});return Promise.resolve(legacy(txt))}
 function legacy(txt){var a=document.createElement('textarea');a.value=txt;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();return ok}
-S.querySelector('[data-fb]').addEventListener('click',function(){copy(MSG+' '+URL_OF).then(function(ok){if(ok)toast('Mensaje copiado ✔ En Facebook, pégalo donde dice «¿Qué estás pensando?» (mantén pulsado y Pegar, o Ctrl/Cmd+V).')})});
-S.querySelector('[data-wa]').addEventListener('click',function(e){var full=MSG+' '+URL_OF,q=encodeURIComponent(full);copy(full);if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){e.preventDefault();var t0=Date.now();window.location.href='whatsapp://send?text='+q;setTimeout(function(){if(!document.hidden&&Date.now()-t0<2500)window.location.href='https://api.whatsapp.com/send?text='+q},1500)}});
-S.querySelector('[data-cp]').addEventListener('click',function(){copy(URL_OF).then(function(ok){toast(ok?'¡Enlace copiado! Compártelo con quien quieras.':'Copia este enlace: '+URL_OF)})});
+onShare(function(){document.querySelector('.mshare [data-fb]').addEventListener('click',function(){copy(MSG+' '+URL_OF).then(function(ok){if(ok)toast('Mensaje copiado ✔ En Facebook, pégalo donde dice «¿Qué estás pensando?» (mantén pulsado y Pegar, o Ctrl/Cmd+V).')})});});
+onShare(function(){document.querySelector('.mshare [data-wa]').addEventListener('click',function(e){var full=MSG+' '+URL_OF,q=encodeURIComponent(full);copy(full);if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){e.preventDefault();var t0=Date.now();window.location.href='whatsapp://send?text='+q;setTimeout(function(){if(!document.hidden&&Date.now()-t0<2500)window.location.href='https://api.whatsapp.com/send?text='+q},1500)}});});
+onShare(function(){document.querySelector('.mshare [data-cp]').addEventListener('click',function(){copy(URL_OF).then(function(ok){toast(ok?'¡Enlace copiado! Compártelo con quien quieras.':'Copia este enlace: '+URL_OF)})});});
 var IGF=null;fetch('/img/compartir.jpg').then(function(r){return r.blob()}).then(function(b){IGF=new File([b],'recursos-misioneros.jpg',{type:'image/jpeg'})}).catch(function(){});
-S.querySelector('[data-ig]').addEventListener('click',function(){var full=MSG+' '+URL_OF;copy(full);var d=IGF?{files:[IGF],text:full}:null;if(navigator.share&&d&&navigator.canShare&&navigator.canShare(d)){navigator.share(d).catch(function(){})}else if(navigator.share&&/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)){navigator.share({title:'Recursos Misioneros',text:MSG,url:URL_OF}).catch(function(){})}else{toast('Mensaje copiado ✔ Pégalo en tu historia o mensaje directo de Instagram.')}});
+onShare(function(){document.querySelector('.mshare [data-ig]').addEventListener('click',function(){var full=MSG+' '+URL_OF;copy(full);var d=IGF?{files:[IGF],text:full}:null;if(navigator.share&&d&&navigator.canShare&&navigator.canShare(d)){navigator.share(d).catch(function(){})}else if(navigator.share&&/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)){navigator.share({title:'Recursos Misioneros',text:MSG,url:URL_OF}).catch(function(){})}else{toast('Mensaje copiado ✔ Pégalo en tu historia o mensaje directo de Instagram.')}});});
 function count(el){var to=+el.dataset.to||0,t0=performance.now(),D=1800;(function f(t){var p=Math.min(1,(t-t0)/D);el.textContent=fmt(Math.round(to*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(f)})(t0)}
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){io.disconnect();S._seen=1;S.querySelectorAll('[data-k]').forEach(count)}})},{threshold:.3});io.observe(S.querySelector('.cards'))}else{S._seen=1;S.querySelectorAll('[data-k]').forEach(function(el){el.textContent=fmt(+el.dataset.to)})}
 })();
@@ -1703,6 +1693,22 @@ if(j.ok){st.className="estado";st.textContent="¡Gracias, "+n+"! Recibimos tu me
 })();
 </script>
 </form>
+</div>
+</section>
+
+<section class="mundo mshare" aria-label="Comparte esta plataforma">
+<style>html body .mundo.mshare{background:#f7f6f1;padding:8px 28px 84px}.mundo.mshare:before{display:none}.mundo.mshare .in{max-width:1144px;margin:0 auto}.mundo.mshare .share{margin-top:0}@media(max-width:700px){html body .mundo.mshare{padding:0 18px 56px}}</style>
+<div class="in">
+<div class="share"><div>
+<h3>¡Tú también eres parte de esta misión!</h3>
+<p>Comparte esta plataforma con tus amigos, familiares y hermanos de iglesia. Un pequeño gesto puede llevar el mensaje de esperanza a muchas vidas.</p></div>
+<div class="btns">
+<a class="b-wa" data-wa target="_blank" rel="noopener" href="https://wa.me/"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2z"/></svg>WhatsApp</a>
+<a class="b-fb" data-fb target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 10-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0022 12z"/></svg>Facebook</a>
+<button type="button" class="b-ig" data-ig><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</button>
+<button type="button" class="b-cp" data-cp><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Copiar enlace</button>
+</div>
+</div>
 </div>
 </section>
 
