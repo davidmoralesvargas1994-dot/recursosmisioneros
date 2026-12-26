@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "org.recursosmisioneros.app",
+    "sha256_cert_fingerprints": ["E8:B8:95:3C:1E:93:21:17:1D:33:0B:EA:9B:B8:FB:B6:71:DA:8C:C4:12:14:4D:39:F8:F3:33:33:F5:97:C1:63"]
+  }
+}]
