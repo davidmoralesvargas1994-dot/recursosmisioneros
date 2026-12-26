@@ -154,3 +154,61 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", arranca); else arranca();
 })();
+
+/* ===== App instalable (PWA): service worker, botón "Instalar app" y conteo anónimo ===== */
+(function () {
+  if (!("serviceWorker" in navigator) || location.protocol === "file:") return;
+  addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });
+  var EN = !!(window.RMI18N && window.RMI18N.en);
+  var T = function (es, en) { return EN ? en : es; };
+  var standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  function contar(v) {
+    try { var b = new Blob([JSON.stringify([{ t: "app", v: v }])], { type: "application/json" });
+      if (navigator.sendBeacon) navigator.sendBeacon("/api/evento", b); else fetch("/api/evento", { method: "POST", body: b, keepalive: true }); } catch (e) {}
+  }
+  // Count app opens: once per device per day
+  if (standalone) { try { var hoy = new Date().toISOString().slice(0, 10); if (localStorage.getItem("rm-app-dia") !== hoy) { localStorage.setItem("rm-app-dia", hoy); contar("abierta"); } } catch (e) {} return; }
+  addEventListener("appinstalled", function () { contar("instalada"); quitar(); });
+  try { var x = +localStorage.getItem("rm-app-x") || 0; if (Date.now() - x < 10 * 864e5) return; } catch (e) {}
+  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var aviso = null, btn = null;
+  function css() {
+    if (document.getElementById("rm-app-css")) return;
+    var s = document.createElement("style"); s.id = "rm-app-css";
+    s.textContent = ".rmapp{position:fixed;left:16px;bottom:16px;z-index:9998;display:flex;align-items:center;gap:10px;background:#0a1326;color:#fff;border:1px solid rgba(245,197,24,.55);border-radius:999px;padding:8px 8px 8px 10px;box-shadow:0 16px 34px -12px rgba(0,0,0,.55);font:600 14px Outfit,system-ui,-apple-system,sans-serif;animation:rmappIn .5s ease both}" +
+      ".rmapp img{width:34px;height:34px;border-radius:9px}.rmapp .go{border:0;background:#F5C518;color:#0a1326;font:800 13px Outfit,system-ui,sans-serif;letter-spacing:.06em;padding:10px 14px;border-radius:999px;cursor:pointer}" +
+      ".rmapp .x{border:0;background:transparent;color:#aab4c8;font-size:16px;cursor:pointer;padding:6px 8px}.rmapp .t{line-height:1.15}.rmapp .t small{display:block;font-weight:400;color:#aab4c8;font-size:12px}" +
+      ".rmapp-ios{position:fixed;left:12px;right:12px;bottom:84px;z-index:9999;background:#fff;color:#0a1326;border-radius:18px;padding:16px 18px;box-shadow:0 20px 50px -10px rgba(0,0,0,.5);font:15px/1.5 Outfit,system-ui,-apple-system,sans-serif;max-width:420px}" +
+      ".rmapp-ios b{color:#b7791f}.rmapp-ios ol{margin:8px 0 0;padding-left:20px}.rmapp-ios .ok{margin-top:10px;border:0;background:#0a1326;color:#fff;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer}" +
+      "@keyframes rmappIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}@media print{.rmapp,.rmapp-ios{display:none}}";
+    document.head.appendChild(s);
+  }
+  function quitar() { if (btn) btn.remove(); if (aviso) aviso.remove(); btn = aviso = null; }
+  function mostrar(alTocar) {
+    if (btn) return; css();
+    btn = document.createElement("div"); btn.className = "rmapp"; btn.setAttribute("data-no-i18n", "");
+    btn.innerHTML = '<img src="/img/icon-192.png" alt=""><span class="t">' + T("Recursos Misioneros", "Recursos Misioneros") + '<small>' + T("Úsala como app, también sin internet", "Use it as an app, even offline") + '</small></span><button type="button" class="go">' + T("INSTALAR", "INSTALL") + '</button><button type="button" class="x" aria-label="' + T("Cerrar", "Close") + '">✕</button>';
+    document.body.appendChild(btn); contar("boton-visto");
+    btn.querySelector(".go").onclick = function () { contar("boton-tocado"); alTocar(); };
+    btn.querySelector(".x").onclick = function () { try { localStorage.setItem("rm-app-x", Date.now()); } catch (e) {} quitar(); };
+  }
+  var diferido = null;
+  addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault(); diferido = e;
+    setTimeout(function () { mostrar(function () { diferido.prompt(); diferido.userChoice.then(function (r) { if (r.outcome === "accepted") quitar(); diferido = null; }); }); }, 3000);
+  });
+  if (ios && /safari/i.test(navigator.userAgent) && !/crios|fxios|edgios/i.test(navigator.userAgent)) {
+    setTimeout(function () {
+      mostrar(function () {
+        if (aviso) { aviso.remove(); aviso = null; return; }
+        aviso = document.createElement("div"); aviso.className = "rmapp-ios"; aviso.setAttribute("data-no-i18n", "");
+        aviso.innerHTML = "<b>" + T("Instala Recursos Misioneros en tu iPhone", "Install Recursos Misioneros on your iPhone") + "</b><ol><li>" +
+          T("Toca el botón <b>Compartir</b> (el cuadrito con la flecha ⬆️) en la barra de Safari.", "Tap the <b>Share</b> button (the square with the arrow ⬆️) in Safari's bar.") + "</li><li>" +
+          T("Elige <b>Agregar a pantalla de inicio</b>.", "Choose <b>Add to Home Screen</b>.") + "</li><li>" +
+          T("Toca <b>Agregar</b>. ¡Listo! Aparece el ícono con las demás apps.", "Tap <b>Add</b>. Done! The icon appears with your other apps.") + '</li></ol><button type="button" class="ok">' + T("Entendido", "Got it") + "</button>";
+        document.body.appendChild(aviso);
+        aviso.querySelector(".ok").onclick = function () { aviso.remove(); aviso = null; };
+      });
+    }, 3000);
+  }
+})();

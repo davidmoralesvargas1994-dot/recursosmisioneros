@@ -2,7 +2,7 @@
 // The page sends {t, v}: t = "idioma" (language of a page view), "seccion" (a homepage
 // section that stayed on screen) or "descarga" (a file downloaded). Only daily totals
 // per type, value and country are kept: no IP, no cookies, nothing personal.
-const TIPOS = new Set(["idioma", "seccion", "descarga", "pagina"]);
+const TIPOS = new Set(["idioma", "seccion", "descarga", "pagina", "app"]);
 const CREAR = "CREATE TABLE IF NOT EXISTS eventos (dia TEXT NOT NULL, tipo TEXT NOT NULL, valor TEXT NOT NULL, pais TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (dia, tipo, valor, pais))";
 
 export async function onRequestPost({ request, env }) {

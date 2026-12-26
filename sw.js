@@ -1,0 +1,67 @@
+/* Recursos Misioneros — service worker (app instalable).
+   - Pages: network first, the saved copy when offline.
+   - Songbook (songs, chords, scripts, images): saved at install, works offline.
+   - PDFs: saved the first time they are opened, then open offline.
+   - PowerPoint, video, zip, stats and contact: always online (too heavy / live data). */
+var V = "rm-2026-12-27a";
+var CORE = "rm-core-" + V, RUN = "rm-run-" + V, PDF = "rm-pdf";
+var PRE = [
+  "/", "/index.html", "/cancionero.html", "/bosquejos.html", "/articulos.html", "/cursos.html",
+  "/presentaciones.html", "/colportaje.html", "/offline.html",
+  "/i18n.js", "/manifest.webmanifest",
+  "/cancionero/canciones.js", "/cancionero/cancionero.js", "/cancionero/jspdf.umd.min.js",
+  "/img/logo-rm.webp", "/img/icon-192.png", "/img/icon-512.png",
+  "/img/guitarra-flotante.webp", "/img/cuatro-flotante.webp", "/img/ukelele-flotante.webp",
+  "/img/cancionero-hero-2.webp", "/img/cancionero-hero-2-m.webp", "/img/cancionero-portada.webp"
+];
+self.addEventListener("install", function (e) {
+  e.waitUntil(caches.open(CORE).then(function (c) {
+    return Promise.all(PRE.map(function (u) { return c.add(new Request(u, { cache: "reload" })).catch(function () {}); }));
+  }).then(function () { return self.skipWaiting(); }));
+});
+self.addEventListener("activate", function (e) {
+  e.waitUntil(caches.keys().then(function (ks) {
+    return Promise.all(ks.filter(function (k) { return k !== CORE && k !== RUN && k !== PDF; }).map(function (k) { return caches.delete(k); }));
+  }).then(function () { return self.clients.claim(); }));
+});
+function fromCache(req) { return caches.match(req, { ignoreSearch: true }); }
+self.addEventListener("fetch", function (e) {
+  var req = e.request;
+  if (req.method !== "GET") return;
+  var u = new URL(req.url);
+  var fonts = /fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
+  if (u.origin !== location.origin && !fonts) return;
+  var p = u.pathname.toLowerCase();
+  // Always online
+  if (/\.(pptx?|mp4|mov|zip|docx?)$/.test(p) || /^\/(api|data|functions)\//.test(p) || /\.php$/.test(p) || p === "/sw.js") return;
+  // PDFs: save on first open (exact version), any saved version when offline
+  if (/\.pdf$/.test(p)) {
+    if (req.headers.has("range")) { e.respondWith(fetch(req).catch(function () { return fromCache(req); })); return; }
+    e.respondWith(caches.open(PDF).then(function (c) {
+      return c.match(req).then(function (hit) {
+        return hit || fetch(req).then(function (r) { if (r.ok && r.status === 200) c.put(req, r.clone()); return r; })
+          .catch(function () { return fromCache(req); });
+      });
+    }));
+    return;
+  }
+  // Pages: network first
+  if (req.mode === "navigate" || (req.headers.get("accept") || "").indexOf("text/html") > -1) {
+    e.respondWith(fetch(req).then(function (r) {
+      if (r.ok) { var cp = r.clone(); caches.open(RUN).then(function (c) { c.put(u.pathname === "/" ? "/" : u.pathname, cp); }); }
+      return r;
+    }).catch(function () {
+      return fromCache(req).then(function (hit) { return hit || caches.match(u.pathname === "/" ? "/index.html" : u.pathname + ".html") || caches.match("/offline.html"); })
+        .then(function (hit) { return hit || caches.match("/offline.html"); });
+    }));
+    return;
+  }
+  // Everything else (scripts, images, fonts): exact saved copy, else network, else any saved version
+  e.respondWith(caches.match(req).then(function (hit) {
+    if (hit) return hit;
+    return fetch(req).then(function (r) {
+      if (r && (r.ok || r.type === "opaque")) { var cp = r.clone(); caches.open(fonts || /^\/(cancionero|img)\//.test(p) || /\.js$/.test(p) ? CORE : RUN).then(function (c) { c.put(req, cp); }); }
+      return r;
+    }).catch(function () { return fromCache(req); });
+  }));
+});
