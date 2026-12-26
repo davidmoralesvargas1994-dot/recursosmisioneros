@@ -30,6 +30,7 @@ function draw(){var s=cur,ki=keyInfo(s.k),r=ki.r+sem,flat=useFlat(r,ki.min);
  $('cnv-r').textContent=T('Tono original ('+s.k+')','Original key ('+s.k+')');$('cnv-r').style.display=sem?'':'none';
  var ks='';for(var i=0;i<12;i++){var d=i-ki.r;var on=((d-sem)%12+12)%12===0;ks+='<button type="button" data-d="'+d+'" class="'+(on?'on ':'')+(i===ki.r?'or':'')+'"'+(i===ki.r?' title="'+T('Tono original','Original key')+'"':'')+'>'+keyName(i,ki.min)+'</button>'}
  $('cnv-ks').innerHTML=ks;
+ $('cnv-th').innerHTML='<span class="n">🎵</span><span><b>'+T('Cambia el tono','Change the key')+'</b> '+T('al que mejor se acomode a tu voz: los acordes se ajustan solos.','to whatever suits your voice best: the chords adjust automatically.')+'</span>';
  var h='';s.L.forEach(function(l){
   if(typeof l==='string'&&!/\s/.test(l.trim())&&/^(Coro|Coda|Puente|Estribillo|Final|Intro)$/i.test(l.trim())){h+='<p class="sec">'+esc(l)+'</p>';return}
   if(typeof l==='string'){h+='<p class="ln">'+esc(l)+'</p>';return}
