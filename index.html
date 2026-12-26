@@ -349,7 +349,13 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
 .bibp h2 span{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-style:italic;color:#b7791f}
 .bibp p{margin:8px 0 0;font-size:18px;color:#4a556b;font-weight:300}
 .bibp a{display:inline-flex;align-items:center;gap:10px;background:#0d1830;color:#F5C518;text-decoration:none;font-weight:800;letter-spacing:.2em;padding:20px 38px;border-radius:999px;font-size:16px;transition:transform .2s}
-.bibp a:hover{transform:translateY(-2px)}
+.bibp a{animation:bqbFlota 2.6s ease-in-out infinite}.bibp a:hover{animation-play-state:paused}
+.bibp .ic i{animation:bibLibro 2.4s ease-in-out infinite}
+.bibp .ic i:nth-child(2){animation-delay:.25s}.bibp .ic i:nth-child(3){animation-delay:.5s}.bibp .ic i:nth-child(4){animation-delay:.75s}.bibp .ic i:nth-child(5){animation-name:bibLibroInc;animation-delay:1s}
+@keyframes bibLibro{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-12px)}}
+@keyframes bibLibroInc{0%,60%,100%{transform:rotate(10deg)}30%{transform:rotate(2deg) translateY(-10px)}}
+.bibp .ic{animation:bibCaja 4s ease-in-out infinite}@keyframes bibCaja{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(-2deg)}}
+@media (prefers-reduced-motion:reduce){.bibp a,.bibp .ic,.bibp .ic i{animation:none}}
 @media(max-width:860px){.bibp .in{min-height:0;padding:300px 22px 56px;align-items:center;text-align:center;background-size:auto 290px;background-position:65% top}}
 </style>
 <div class="in">
