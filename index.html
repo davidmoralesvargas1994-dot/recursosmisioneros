@@ -1166,40 +1166,33 @@ setInterval(function(){if(!document.hidden)paso()},3200);
 
 <section id="cancionero" class="cnb" aria-labelledby="cnb-t">
 <style>
-.cnb{position:relative;overflow:hidden;background:linear-gradient(135deg,#fbf7ee 0%,#f4efe2 100%);color:#0d1830;font-family:Outfit,system-ui,sans-serif}
-.cnb:before{content:"";position:absolute;right:-140px;top:-140px;width:460px;height:460px;border-radius:50%;background:radial-gradient(rgba(245,197,24,.22),transparent 70%)}
-.cnb .in{position:relative;max-width:1240px;margin:0 auto;padding:96px 28px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:64px;align-items:center}
-.cnb .k{margin:0;font-family:'Covered By Your Grace',cursive;font-size:36px;line-height:1;color:#b7791f}
-.cnb .ey{margin:14px 0 0;font-size:13px;letter-spacing:.24em;font-weight:700;color:#6b7489}
-.cnb h2{margin:14px 0 0;font-size:clamp(42px,5.4vw,72px);line-height:1;font-weight:800;letter-spacing:-1.5px}
-.cnb h2 em{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-style:italic;color:#b7791f;letter-spacing:0}
-.cnb p.d{margin:22px 0 0;max-width:560px;font-size:19px;line-height:1.6;font-weight:300;color:#3c4760}
+.cnb{position:relative;overflow:hidden;color:#fff;font-family:Outfit,system-ui,sans-serif;background:#0b2630 url(/img/cancionero-franja-fondo.webp) left 38%/auto 112% no-repeat}
+.cnb:before{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(9,26,33,.95) 0%,rgba(12,32,40,.82) 36%,rgba(12,32,40,.25) 58%,rgba(0,0,0,0) 72%)}
+.cnb .in{position:relative;max-width:1240px;margin:0 auto;padding:100px 28px;min-height:560px;display:flex;align-items:center;justify-content:flex-end}
+.cnb .tx{max-width:560px}
+.cnb .k{margin:0;font-family:'Covered By Your Grace',cursive;font-size:36px;line-height:1;color:#F5C518}
+.cnb .ey{margin:14px 0 0;font-size:13px;letter-spacing:.24em;font-weight:700;color:#bcd3d8}
+.cnb h2{margin:14px 0 0;font-size:clamp(42px,5vw,66px);line-height:1;font-weight:800;letter-spacing:-1.5px}
+.cnb h2 span{white-space:nowrap}
+.cnb h2 em{display:block;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-style:italic;color:#f0d68a;letter-spacing:0}
+.cnb p.d{margin:22px 0 0;font-size:19px;line-height:1.6;font-weight:300;color:#e1eaec}
 .cnb ul{margin:22px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px}
-.cnb li{background:#fff;border:1px solid #e6dfcc;border-radius:999px;padding:8px 15px;font-size:14px;font-weight:600;color:#3c4760}
-.cnb li b{color:#b7791f}
-.cnb .bt{margin-top:32px;display:inline-flex;align-items:center;gap:14px;background:#0f182e;color:#F5C518;text-decoration:none;font-weight:800;font-size:17px;letter-spacing:.2em;padding:22px 44px;border-radius:999px;box-shadow:0 18px 34px -16px rgba(13,24,48,.6);transition:transform .2s}
-.cnb .bt:hover{transform:translateY(-2px);color:#F5C518}
-.cnb .vis{position:relative;justify-self:center;width:100%;max-width:440px}
-.cnb .vis img{display:block;width:78%;height:auto;margin-left:auto;border-radius:14px;box-shadow:0 40px 70px -28px rgba(13,24,48,.55);transform:rotate(3deg)}
-.cnb .kc{position:absolute;left:0;bottom:16%;background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 24px 44px -18px rgba(13,24,48,.5);font-weight:700}
-.cnb .kc small{display:block;font-size:11px;letter-spacing:.16em;color:#8a93a6;text-transform:uppercase}
-.cnb .kc .ks{margin-top:8px;display:flex;gap:6px}
-.cnb .kc .ks span{min-width:36px;text-align:center;border:1px solid #e1e5ee;border-radius:8px;padding:5px 6px;font-size:14px}
-.cnb .kc .ks span.on{background:#0f182e;border-color:#0f182e;color:#F5C518}
-.cnb .kc .ln{margin-top:12px;font-size:14px;color:#3c4760}.cnb .kc .ln b{display:block;color:#b7791f;font-size:13px}
-@media(max-width:860px){.cnb .in{grid-template-columns:minmax(0,1fr);gap:48px;padding:72px 22px;text-align:center}.cnb p.d{margin-left:auto;margin-right:auto}.cnb ul{justify-content:center}.cnb .bt{padding:18px 32px;font-size:15px}.cnb .vis{max-width:340px}.cnb .kc{text-align:left}}
+.cnb li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:8px 15px;font-size:14px;font-weight:600}
+.cnb li b{color:#F5C518}
+.cnb .bt{margin-top:32px;display:inline-flex;align-items:center;gap:14px;background:#F5C518;color:#0d1830;text-decoration:none;font-weight:800;font-size:17px;letter-spacing:.2em;padding:22px 44px;border-radius:999px;box-shadow:0 18px 34px -14px rgba(245,197,24,.7);transition:transform .2s}
+.cnb .bt:hover{transform:translateY(-2px);color:#0d1830}
+.cnb .ph{display:none}
+@media(max-width:860px){.cnb{background:#0b2630}.cnb:before{display:none}.cnb .ph{display:block;position:relative;height:300px;background:url(/img/cancionero-franja-fondo-m.webp) 30% center/cover no-repeat}.cnb .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#0b2630)}.cnb .in{min-height:0;padding:28px 22px 64px;justify-content:center;text-align:center}.cnb ul{justify-content:center}.cnb h2 span{white-space:normal}.cnb .bt{padding:18px 32px;font-size:15px}}
 </style>
+<div class="ph" aria-hidden="true"></div>
 <div class="in">
 <div class="tx">
 <p class="k">Cancionero misionero</p>
 <p class="ey">NUEVO · LETRAS CON ACORDES</p>
-<h2 id="cnb-t">Evangeliza con la <em>música</em></h2>
+<h2 id="cnb-t"><span>Evangeliza con la</span> <em>música</em></h2>
 <p class="d">Más de 200 cantos cristianos con letra y acordes sencillos para llevar el mensaje de esperanza a través de la música. En nuestra plataforma puedes cambiar el tono de cada canción al que mejor se acomode a tu voz.</p>
 <ul><li><b>205</b> canciones</li><li>Cambia el tono</li><li>Descarga en PDF</li></ul>
 <a class="bt" href="cancionero.html">VER CANCIONES <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-</div>
-<div class="vis"><img src="/img/cancionero-portada.webp" alt="Portada del cancionero Evangelizando con la música" width="900" height="1272" loading="lazy">
-<div class="kc" aria-hidden="true"><small>Tono</small><div class="ks" data-no-i18n><span>C</span><span>D</span><span class="on">E</span><span>F</span></div><div class="ln" data-no-i18n><b style="white-space:pre">E                      B</b>No sé cómo alabarte</div></div>
 </div>
 </div>
 </section>
