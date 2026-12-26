@@ -372,6 +372,38 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
 <a href="articulos.html">VER <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </div>
 </section>
+<section id="cancionero" class="cnb" aria-labelledby="cnb-t">
+<style>
+.cnb{position:relative;overflow:hidden;color:#fff;font-family:Outfit,system-ui,sans-serif;background:#0b2630 url(/img/cancionero-franja-fondo.webp) left 38%/auto 112% no-repeat}
+.cnb:before{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(9,26,33,.95) 0%,rgba(12,32,40,.82) 36%,rgba(12,32,40,.25) 58%,rgba(0,0,0,0) 72%)}
+.cnb .in{position:relative;max-width:1240px;margin:0 auto;padding:100px 28px;min-height:560px;display:flex;align-items:center;justify-content:flex-end}
+.cnb .tx{max-width:560px}
+.cnb .k{margin:0;font-family:'Covered By Your Grace',cursive;font-size:36px;line-height:1;color:#F5C518}
+.cnb .ey{margin:14px 0 0;font-size:13px;letter-spacing:.24em;font-weight:700;color:#bcd3d8}
+.cnb h2{margin:14px 0 0;font-size:clamp(42px,5vw,66px);line-height:1;font-weight:800;letter-spacing:-1.5px}
+.cnb h2 span{white-space:nowrap}
+.cnb h2 em{display:block;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-style:italic;color:#f0d68a;letter-spacing:0}
+.cnb p.d{margin:22px 0 0;font-size:19px;line-height:1.6;font-weight:300;color:#e1eaec}
+.cnb ul{margin:22px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px}
+.cnb li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:8px 15px;font-size:14px;font-weight:600}
+.cnb li b{color:#F5C518}
+.cnb .bt{margin-top:32px;display:inline-flex;align-items:center;gap:14px;background:#F5C518;color:#0d1830;text-decoration:none;font-weight:800;font-size:17px;letter-spacing:.2em;padding:22px 44px;border-radius:999px;box-shadow:0 18px 34px -14px rgba(245,197,24,.7);transition:transform .2s}
+.cnb .bt:hover{transform:translateY(-2px);color:#0d1830}
+.cnb .ph{display:none}
+@media(max-width:860px){.cnb{background:#0b2630}.cnb:before{display:none}.cnb .ph{display:block;position:relative;height:300px;background:url(/img/cancionero-franja-fondo-m.webp) 30% center/cover no-repeat}.cnb .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#0b2630)}.cnb .in{min-height:0;padding:28px 22px 64px;justify-content:center;text-align:center}.cnb ul{justify-content:center}.cnb h2 span{white-space:normal}.cnb .bt{padding:18px 32px;font-size:15px}}
+</style>
+<div class="ph" aria-hidden="true"></div>
+<div class="in">
+<div class="tx">
+<p class="k">Cancionero misionero</p>
+<p class="ey">NUEVO · LETRAS CON ACORDES</p>
+<h2 id="cnb-t"><span>Evangeliza con la</span> <em>música</em></h2>
+<p class="d">Más de 200 cantos cristianos con letra y acordes sencillos para llevar el mensaje de esperanza a través de la música. En nuestra plataforma puedes cambiar el tono de cada canción al que mejor se acomode a tu voz.</p>
+<ul><li><b>205</b> canciones</li><li>Cambia el tono</li><li>Descarga en PDF</li></ul>
+<a class="bt" href="cancionero.html">VER CANCIONES <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+</div>
+</section>
 <section id="tarjeta-estudios" class="rmjc rmte" aria-labelledby="rmte-t">
 <style>
 .rmjc.rmte{background:radial-gradient(circle at 25% 40%,#1d3263 0%,#0d1830 55%,#08101f 100%);position:relative}
@@ -1164,38 +1196,7 @@ setInterval(function(){if(!document.hidden)paso()},3200);
 
 </section>
 
-<section id="cancionero" class="cnb" aria-labelledby="cnb-t">
-<style>
-.cnb{position:relative;overflow:hidden;color:#fff;font-family:Outfit,system-ui,sans-serif;background:#0b2630 url(/img/cancionero-franja-fondo.webp) left 38%/auto 112% no-repeat}
-.cnb:before{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(9,26,33,.95) 0%,rgba(12,32,40,.82) 36%,rgba(12,32,40,.25) 58%,rgba(0,0,0,0) 72%)}
-.cnb .in{position:relative;max-width:1240px;margin:0 auto;padding:100px 28px;min-height:560px;display:flex;align-items:center;justify-content:flex-end}
-.cnb .tx{max-width:560px}
-.cnb .k{margin:0;font-family:'Covered By Your Grace',cursive;font-size:36px;line-height:1;color:#F5C518}
-.cnb .ey{margin:14px 0 0;font-size:13px;letter-spacing:.24em;font-weight:700;color:#bcd3d8}
-.cnb h2{margin:14px 0 0;font-size:clamp(42px,5vw,66px);line-height:1;font-weight:800;letter-spacing:-1.5px}
-.cnb h2 span{white-space:nowrap}
-.cnb h2 em{display:block;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-style:italic;color:#f0d68a;letter-spacing:0}
-.cnb p.d{margin:22px 0 0;font-size:19px;line-height:1.6;font-weight:300;color:#e1eaec}
-.cnb ul{margin:22px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px}
-.cnb li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:8px 15px;font-size:14px;font-weight:600}
-.cnb li b{color:#F5C518}
-.cnb .bt{margin-top:32px;display:inline-flex;align-items:center;gap:14px;background:#F5C518;color:#0d1830;text-decoration:none;font-weight:800;font-size:17px;letter-spacing:.2em;padding:22px 44px;border-radius:999px;box-shadow:0 18px 34px -14px rgba(245,197,24,.7);transition:transform .2s}
-.cnb .bt:hover{transform:translateY(-2px);color:#0d1830}
-.cnb .ph{display:none}
-@media(max-width:860px){.cnb{background:#0b2630}.cnb:before{display:none}.cnb .ph{display:block;position:relative;height:300px;background:url(/img/cancionero-franja-fondo-m.webp) 30% center/cover no-repeat}.cnb .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#0b2630)}.cnb .in{min-height:0;padding:28px 22px 64px;justify-content:center;text-align:center}.cnb ul{justify-content:center}.cnb h2 span{white-space:normal}.cnb .bt{padding:18px 32px;font-size:15px}}
-</style>
-<div class="ph" aria-hidden="true"></div>
-<div class="in">
-<div class="tx">
-<p class="k">Cancionero misionero</p>
-<p class="ey">NUEVO · LETRAS CON ACORDES</p>
-<h2 id="cnb-t"><span>Evangeliza con la</span> <em>música</em></h2>
-<p class="d">Más de 200 cantos cristianos con letra y acordes sencillos para llevar el mensaje de esperanza a través de la música. En nuestra plataforma puedes cambiar el tono de cada canción al que mejor se acomode a tu voz.</p>
-<ul><li><b>205</b> canciones</li><li>Cambia el tono</li><li>Descarga en PDF</li></ul>
-<a class="bt" href="cancionero.html">VER CANCIONES <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-</div>
-</div>
-</section>
+
 
 <section class="rmtx" aria-label="Colección de textos misioneros" aria-live="polite">
 <style>
