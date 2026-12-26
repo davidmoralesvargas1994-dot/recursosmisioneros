@@ -157,10 +157,20 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 @keyframes cngFlotaC{0%,100%{transform:translateY(0) rotate(14deg)}50%{transform:translateY(-14px) rotate(21deg)}}
 @media (prefers-reduced-motion:reduce){.cng .im img.cu{animation:none;transform:rotate(16deg)}}
 @media(max-width:860px){.cng .im img.cu{width:66px;right:4px;top:-16px}}
-.cnv .ins{margin-top:10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.cnv .ins .lb{margin-right:4px}
-.cnv .ins button{height:36px;border-radius:999px;border:1px solid #e1e5ee;background:#fff;font:700 14px Outfit,sans-serif;color:#13203f;cursor:pointer;padding:0 16px}
-.cnv .ins button.on{background:#b7791f;border-color:#b7791f;color:#fff}
+.cnv .ins{margin-top:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:linear-gradient(90deg,#fff6dd,#fdf0c8);border:1px solid #f0d98c;border-radius:16px;padding:10px 12px}
+.cnv .ins .lb{margin-right:6px;font-weight:800;color:#7a5410;font-size:14px}
+.cnv .ins button{display:inline-flex;align-items:center;gap:8px;height:44px;border-radius:999px;border:1.5px solid #ead9a8;background:#fff;font:800 15px Outfit,sans-serif;color:#13203f;cursor:pointer;padding:0 18px 0 8px;transition:transform .15s,box-shadow .15s}
+.cnv .ins button img{height:34px;width:auto;transform:rotate(18deg)}
+.cnv .ins button:hover{transform:translateY(-1px);box-shadow:0 8px 16px -10px rgba(122,84,16,.6)}
+.cnv .ins button.on{background:#b7791f;border-color:#b7791f;color:#fff;box-shadow:0 10px 20px -10px rgba(183,121,31,.8)}
+.cnv .cdp .idle{padding:18px 6px 10px}
+.cnv .cdp .idle img{display:block;margin:0 auto 6px;height:150px;width:auto;filter:drop-shadow(0 16px 16px rgba(13,24,48,.3));animation:cdpFlota 4s ease-in-out infinite}
+.cnv .cdp .idle.i-g img{height:120px}
+@keyframes cdpFlota{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+.cnv .cdp .idle p.in{margin:8px 0 4px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#b7791f}
+@media (prefers-reduced-motion:reduce){.cnv .cdp .idle img{animation:none}}
+@media(max-width:860px){.cnv .ins .lb{flex-basis:100%}.cnv .ins button{height:40px;font-size:14px;padding:0 14px 0 6px}.cnv .ins button img{height:28px}}
+.cnv .cdp{background:linear-gradient(180deg,#fffaf0,#fbf3dc);border:1.5px solid #f0d98c;box-shadow:0 18px 36px -24px rgba(122,84,16,.45)}
 </style>
 </head>
 <body>
@@ -361,7 +371,7 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 })();
 </script>
 <script src="/cancionero/canciones.js?v=2"></script>
-<script src="/cancionero/cancionero.js?v=4"></script>
+<script src="/cancionero/cancionero.js?v=5"></script>
 <script defer src="/rm-stats.js?v=20261225a"></script>
 </body>
 </html>

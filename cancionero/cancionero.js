@@ -114,7 +114,8 @@ function chordSVG(sh){var fr=sh[0],fg=sh[1],pos=fr.filter(function(v){return v>0
  for(var r3=0;r3<ns;r3++){if(fr[r3]>0&&!(bar&&bar.b>bar.a&&fg[r3]===1&&fr[r3]===bar.f)){var cx=R-(fr[r3]-base+0.5)*fw,cy=top+r3*rs;o+='<circle cx="'+cx+'" cy="'+cy+'" r="13" fill="#24507a" stroke="#fff" stroke-width="1.5"/>'+(fg[r3]?'<text x="'+cx+'" y="'+(cy+5)+'" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">'+fg[r3]+'</text>':'')}}
  o+='</svg>';return{svg:o,base:base}}
 var CD=document.getElementById('cnv-cd');
-function cdIdle(){CD.classList.remove('on');CD.innerHTML='<div class="idle"><b>🎸</b><p>'+T('Toca un acorde de la canción para ver cómo se toca en la guitarra.','Tap a chord in the song to see how to play it on the guitar.')+'</p></div>'}
+var IMG={g:'/img/guitarra-flotante.webp',c:'/img/cuatro-flotante.webp',u:'/img/ukelele-flotante.webp'};
+function cdIdle(){var I=INST[INS],nm=EN()?I.en.toLowerCase():I.es.toLowerCase();CD.classList.remove('on');CD.innerHTML='<div class="idle i-'+INS+'"><img src="'+IMG[INS]+'" alt=""><p class="in">'+(EN()?I.en:I.es)+'</p><p>'+T('Toca un acorde de la canción para ver cómo se toca en '+(INS==='g'?'la ':'el ')+nm+'.','Tap a chord in the song to see how to play it on the '+nm+'.')+'</p></div>'}
 function showChord(c){var L=lookup(c);CD.classList.add('on');
  if(!L){CD.innerHTML='<button type="button" class="cx" aria-label="'+T('Cerrar','Close')+'">✕</button><h4>'+esc(c)+'</h4><p class="nf">'+T('Aún no tenemos el diagrama de este acorde.','We don’t have a diagram for this chord yet.')+'</p>';return}
  var d=chordSVG(L.sh),rn=EN()?((REN[L.root]||L.root)+' '+typeName(L.type)):(RES[L.root]+' '+typeName(L.type));
@@ -123,8 +124,8 @@ CD.addEventListener('click',function(e){if(e.target.closest('.cx')){cdIdle();doc
 document.getElementById('cnv-s').addEventListener('click',function(e){var b=e.target.closest('.chd');if(!b)return;document.querySelectorAll('#cnv-s .chd.on').forEach(function(x){x.classList.remove('on')});b.classList.add('on');showChord(b.getAttribute('data-c'))});
 
 cdIdle();window.cdIdle2=cdIdle;
-function insUI(){var h='<span class="lb">'+T('Instrumento:','Instrument:')+'</span>';['g','c','u'].forEach(function(k){h+='<button type="button" data-i="'+k+'" class="'+(k===INS?'on':'')+'">'+(EN()?INST[k].en:INST[k].es.replace(' venezolano',''))+'</button>'});document.getElementById('cnv-in').innerHTML=h}
-insUI();document.getElementById('cnv-in').addEventListener('click',function(e){var b=e.target.closest('button[data-i]');if(!b)return;INS=b.getAttribute('data-i');try{localStorage.setItem('rm_inst',INS)}catch(x){}insUI();var on=document.querySelector('#cnv-s .chd.on');if(on)showChord(on.getAttribute('data-c'))});
+function insUI(){var h='<span class="lb">'+T('¿Qué instrumento tocas?','Which instrument do you play?')+'</span>';['g','c','u'].forEach(function(k){h+='<button type="button" data-i="'+k+'" class="'+(k===INS?'on':'')+'"><img src="'+IMG[k]+'" alt="">'+(EN()?INST[k].en:INST[k].es.replace(' venezolano',''))+'</button>'});document.getElementById('cnv-in').innerHTML=h}
+insUI();document.getElementById('cnv-in').addEventListener('click',function(e){var b=e.target.closest('button[data-i]');if(!b)return;INS=b.getAttribute('data-i');try{localStorage.setItem('rm_inst',INS)}catch(x){}insUI();var on=document.querySelector('#cnv-s .chd.on');if(on)showChord(on.getAttribute('data-c'));else cdIdle()});
 renderList();
 var m=/^#cancion-(\d+)$/.exec(location.hash);if(m)setTimeout(function(){open(+m[1])},50);
 window.addEventListener('rm:lang',function(){renderList();if(!V.hidden)draw()});
