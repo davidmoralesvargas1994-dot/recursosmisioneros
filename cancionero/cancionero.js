@@ -39,7 +39,10 @@ function draw(){var s=cur,ki=keyInfo(s.k),r=ki.r+sem,flat=useFlat(r,ki.min);
   if(pos[0]>0)out+='<span class="sg"><b> </b><span>'+esc(txt.slice(0,pos[0]))+'</span></span>';
   cs.forEach(function(c,k){var a=c[0],b=k+1<cs.length?cs[k+1][0]:Math.max(txt.length,a);var seg=txt.slice(a,b);if(!seg)seg=' ';var n=tr(c[1],sem,flat);out+='<span class="sg"><b><button type="button" class="chd" data-c="'+esc(n)+'">'+esc(n)+'</button></b><span>'+esc(seg)+'</span></span>'});
   h+='<p class="ln">'+out+'</p>'});
- $('cnv-s').innerHTML=h;$('cnv-s').style.fontSize=fsz+'px';
+ var _I=INST[INS],_nm=(EN()?_I.en:_I.es).toLowerCase();
+ var tip='<div class="tip"><span class="tc">G</span><span class="tx"><b>'+T('Toca el acorde','Tap the chord')+'</b> '+T('y te mostramos cómo tocarlo en '+(INS==='g'?'la ':'el ')+_nm+'.','and we show you how to play it on the '+_nm+'.')+'</span><span class="hd" aria-hidden="true">👆</span></div>';
+ $('cnv-s').innerHTML=tip+h;$('cnv-s').style.fontSize=fsz+'px';
+ var _tp=0;try{_tp=localStorage.getItem('rm_tip')}catch(e){}if(!_tp){var _f=$('cnv-s').querySelector('.chd');if(_f)_f.classList.add('pl')}
  $('cnv-d').textContent=T('↓ Descargar esta canción (PDF)','↓ Download this song (PDF)');
  $('cnv-x').setAttribute('aria-label',T('Cerrar','Close'))}
 function open(n){var s=S.filter(function(x){return x.n===n})[0];if(!s)return;cur=s;sem=0;if(window.cdIdle2)cdIdle2();lastFocus=document.activeElement;draw();V.hidden=false;document.body.style.overflow='hidden';V.scrollTop=0;try{history.replaceState(null,'','#cancion-'+n)}catch(e){};$('cnv-x').focus()}
@@ -121,7 +124,7 @@ function showChord(c){var L=lookup(c);CD.classList.add('on');
  var d=chordSVG(L.sh),rn=EN()?((REN[L.root]||L.root)+' '+typeName(L.type)):(RES[L.root]+' '+typeName(L.type));
  var I=INST[INS];CD.innerHTML='<button type="button" class="cx" aria-label="'+T('Cerrar','Close')+'">✕</button><p class="kk">'+T('Acorde','Chord')+' · '+(EN()?I.en:I.es)+'</p><h4>'+esc(c)+' <small>('+esc(rn)+')</small></h4>'+(L.approx?'<p class="ap">'+T('Se muestra la forma básica de ','Showing the basic shape of ')+esc(L.shape)+'</p>':'')+d.svg+'<p class="tr">'+T('Trastes','Frets')+': <b>'+L.sh[0].map(function(v){return v<0?'×':v}).join(' ')+'</b></p><p class="lg">'+I.st.join(' ')+' · '+T('de la '+I.st.length+'.ª a la 1.ª cuerda. ○ al aire · × no se toca',I.st.length+'th to 1st string. ○ open · × don’t play')+'</p><a class="gl" href="'+(EN()?I.pdf.replace('.pdf','-en.pdf'):I.pdf)+'" target="_blank" rel="noopener">'+T('Ver la guía completa de acordes','See the full chord guide')+'</a>'}
 CD.addEventListener('click',function(e){if(e.target.closest('.cx')){cdIdle();document.querySelectorAll('#cnv-s .chd.on').forEach(function(b){b.classList.remove('on')})}});
-document.getElementById('cnv-s').addEventListener('click',function(e){var b=e.target.closest('.chd');if(!b)return;document.querySelectorAll('#cnv-s .chd.on').forEach(function(x){x.classList.remove('on')});b.classList.add('on');showChord(b.getAttribute('data-c'))});
+document.getElementById('cnv-s').addEventListener('click',function(e){var b=e.target.closest('.chd');if(!b)return;document.querySelectorAll('#cnv-s .chd.on').forEach(function(x){x.classList.remove('on')});b.classList.add('on');showChord(b.getAttribute('data-c'));try{localStorage.setItem('rm_tip','1')}catch(x){}document.querySelectorAll('#cnv-s .chd.pl').forEach(function(x){x.classList.remove('pl')})});
 
 cdIdle();window.cdIdle2=cdIdle;
 function insUI(){var h='<span class="lb">'+T('¿Qué instrumento tocas?','Which instrument do you play?')+'</span>';['g','c','u'].forEach(function(k){h+='<button type="button" data-i="'+k+'" class="'+(k===INS?'on':'')+'"><img src="'+IMG[k]+'" alt="">'+(EN()?INST[k].en:INST[k].es.replace(' venezolano',''))+'</button>'});document.getElementById('cnv-in').innerHTML=h}
