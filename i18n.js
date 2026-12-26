@@ -90,7 +90,7 @@
   function boton() {
     if (document.querySelector(".rm-lang")) return;
     var st = document.createElement("style");
-    st.textContent = ".rm-lang{position:relative;display:inline-block;margin-left:12px;font-family:Montserrat,system-ui,sans-serif;vertical-align:middle}" +
+    st.textContent = ".rm-lang{position:relative;z-index:10010;display:inline-block;margin-left:12px;font-family:Montserrat,system-ui,sans-serif;vertical-align:middle}" +
       ".rm-lang-s{display:inline-flex;align-items:center;padding:3px;border-radius:999px;background:rgba(13,24,48,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1.5px solid #F5C518;box-shadow:0 6px 18px -6px rgba(0,0,0,.55)}" +
       ".rm-lang-s button{display:inline-flex;align-items:center;gap:6px;height:36px;min-width:44px;padding:0 12px 0 5px;border:0;border-radius:999px;background:none;color:#fff;font:800 13px/1 Montserrat,system-ui,sans-serif;letter-spacing:1px;cursor:pointer;transition:background .2s,color .2s}" +
       ".rm-lang-s button:hover{background:rgba(255,255,255,.14)}" +
