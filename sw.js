@@ -12,7 +12,7 @@ var PRE = [
   "/cancionero/canciones.js", "/cancionero/cancionero.js", "/cancionero/jspdf.umd.min.js",
   "/img/logo-rm.webp", "/img/icon-192.png", "/img/icon-512.png",
   "/img/guitarra-flotante.webp", "/img/cuatro-flotante.webp", "/img/ukelele-flotante.webp",
-  "/img/cancionero-hero-2.webp", "/img/cancionero-hero-2-m.webp", "/img/cancionero-portada.webp"
+  "/img/cancionero-hero-2.webp", "/img/cancionero-hero-2-m.webp", "/img/cancionero-portada.webp?v=2"
 ];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CORE).then(function (c) {
