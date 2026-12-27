@@ -10,7 +10,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Recursos Misioneros · Cursos bíblicos, presentaciones y material de apoyo</title>
-<script src="/i18n.js?v=64"></script>
+<script src="/i18n.js?v=65"></script>
 <meta name="description" content="Cursos bíblicos, presentaciones en PowerPoint y material de apoyo para misioneros.">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="64x64" href="/img/favicon-64.png?v=2">
@@ -427,7 +427,16 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
 .apb .ph{display:flex;justify-content:center;align-items:center}
 .apb .fr{position:relative;width:290px;aspect-ratio:9/18.6;border-radius:46px;background:linear-gradient(145deg,#2a3346,#0b0f19 60%);padding:11px;box-shadow:0 0 0 2px #3a4560 inset,0 0 0 1px rgba(255,255,255,.06),0 50px 80px -30px rgba(0,0,0,.8),0 0 90px -10px rgba(70,110,200,.35);animation:apbTel 5s ease-in-out infinite}
 .apb .fr:before{content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);width:88px;height:24px;border-radius:20px;background:#05070c;z-index:2}
-.apb .fr .sc{width:100%;height:100%;border-radius:36px;overflow:hidden;background:#33363d url(/img/app-pantalla.webp) center 30%/cover no-repeat}
+.apb .fr .sc{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#f7f5ef url(/img/app-pantalla.webp?v=2) center 26px/100% auto no-repeat}
+.apb .fr .ib{position:absolute;left:8px;right:8px;bottom:14px;display:flex;align-items:center;gap:7px;background:#0a1326;border:1.5px solid #F5C518;border-radius:999px;padding:6px 6px 6px 8px;box-shadow:0 10px 20px -8px rgba(0,0,0,.55);animation:ibIn 5s ease-in-out infinite}
+.apb .fr .ib img{width:26px;height:26px;border-radius:7px}
+.apb .fr .ib span{flex:1;min-width:0;line-height:1.1;text-align:left}
+.apb .fr .ib b{display:block;font:700 10px Outfit,system-ui,sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.apb .fr .ib small{display:block;font:400 9px Outfit,system-ui,sans-serif;color:#aab4c8}
+.apb .fr .ib i{font-style:normal;background:#F5C518;color:#0a1326;font:800 11.5px Outfit,system-ui,sans-serif;letter-spacing:.06em;padding:9px 12px;border-radius:999px;white-space:nowrap;animation:ibPulse 1.6s ease-in-out infinite}
+@keyframes ibPulse{0%,100%{box-shadow:0 0 0 0 rgba(245,197,24,.75);transform:scale(1)}50%{box-shadow:0 0 0 7px rgba(245,197,24,0);transform:scale(1.06)}}
+@keyframes ibIn{0%,12%{transform:translateY(70px);opacity:0}22%,88%{transform:none;opacity:1}100%{transform:translateY(70px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.apb .fr .ib{animation:none}}
 .apb .sh{display:none}
 @keyframes apbTel{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(-1.5deg)}}
 @media (prefers-reduced-motion:reduce){.apb .bt,.apb .fr{animation:none}}
@@ -450,7 +459,7 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
 <button type="button" class="bt" id="apb-dl" onclick="window.RMApp&&RMApp.install()">DESCÁRGALA GRATIS <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 21h14"/></svg></button>
 <p class="nt">Gratis · Para Android, iPhone y computador · El cancionero funciona sin internet</p>
 </div>
-<div class="ph"><div class="fr" role="img" aria-label="La app de Recursos Misioneros en un celular"><div class="sc"></div></div><div class="sh"></div></div>
+<div class="ph"><div class="fr" role="img" aria-label="La app de Recursos Misioneros en un celular"><div class="sc"><div class="ib" aria-hidden="true" data-no-i18n><img src="/img/icon-192.png" alt=""><span><b>Recursos</b><b>Misioneros</b></span><i>⬇ DESCARGAR</i></div></div></div><div class="sh"></div></div>
 </div>
 </section>
 <section id="grupo-whatsapp" class="wag" aria-labelledby="wag-t">
