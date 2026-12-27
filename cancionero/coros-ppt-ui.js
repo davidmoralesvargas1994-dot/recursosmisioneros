@@ -115,11 +115,19 @@
   document.addEventListener("DOMContentLoaded", function () {
     if (!$("cpv")) return;
     bgUI(); cover();
-    Array.prototype.forEach.call(document.querySelectorAll(".cpbg"), function (g) {
+    Array.prototype.forEach.call(document.querySelectorAll(".cpsel .cpbg"), function (g) {
       g.addEventListener("click", function (e) { var b = e.target.closest("button[data-bg]"); if (b && !busy) setBG(b.getAttribute("data-bg")); });
     });
     $("cpp-ver").onclick = open;
-    $("cpp-dl").onclick = function () { downloadAll(this); };
+    $("cpp-dl").onclick = function () {
+      if (busy) return;
+      var op = $("cpp-op"), on = op.hidden; op.hidden = !on; this.setAttribute("aria-expanded", on);
+    };
+    $("cpp-op").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-bg]"); if (!b || busy) return;
+      setBG(b.getAttribute("data-bg")); this.hidden = true; $("cpp-dl").setAttribute("aria-expanded", "false");
+      downloadAll($("cpp-dl"));
+    });
     $("cpv-all").onclick = function () { downloadAll(this); };
     $("cpv-x").onclick = close;
     $("cpv-b").onclick = function () { $("cpv").classList.remove("sel"); $("cpv-f").src = "about:blank"; cur = null; list($("cpv-q").value); };
