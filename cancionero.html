@@ -328,7 +328,10 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 <div class="ord nota" role="group" aria-label="Notación de los acordes"><button type="button" data-l="am" class="on" title="Cifrado americano">C D E</button><button type="button" data-l="lat" title="Notación latina">Do Re Mi</button></div>
 </div>
 <p class="cnt" id="cn-c" data-no-i18n></p>
-<ol class="lst" id="cn-l" data-no-i18n></ol>
+<div class="vols">
+<div class="vb"><div class="vh"><span class="vt">Cancionero</span><span class="vol">Vol. 1</span><span class="vc" id="cn-c1" data-no-i18n></span></div><ol class="lst" id="cn-l" data-no-i18n></ol></div>
+<div class="vb"><div class="vh"><span class="vt">Cancionero</span><span class="vol">Vol. 2</span><span class="vc" id="cn-c2" data-no-i18n></span></div><ol class="lst" id="cn-l2" data-no-i18n></ol></div>
+</div>
 </div>
 </section>
 
@@ -497,6 +500,15 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 .cpp2 .bt2 button[disabled]{opacity:.45;cursor:not-allowed}
 .cpp2 .stk .pr{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-6deg);z-index:3;background:#F5C518;color:#0d1830;font:800 15px Outfit,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:8px 16px;border-radius:999px;box-shadow:0 10px 20px -8px rgba(13,24,48,.5)}
 
+
+.cni .vols{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.cni .vb .vh{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#0f182e;color:#fff;border-radius:16px;position:sticky;top:76px;z-index:4;box-shadow:0 12px 24px -18px rgba(13,24,48,.7)}
+.cni .vb .vt{font:700 18px Outfit,system-ui,sans-serif}
+.cni .vb .vol{padding:3px 10px;border-radius:8px;background:#F5C518;color:#0d1830;font:800 13px Outfit,system-ui,sans-serif}
+.cni .vb .vc{margin-left:auto;font:500 13px Outfit,system-ui,sans-serif;color:#b9c3d8}
+.cni .vb .lst{margin-top:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.cni .vb .lst .vac{grid-column:1/-1;color:#8a93a6;padding:14px 4px}
+@media(max-width:860px){.cni .vols{grid-template-columns:1fr}.cni .vb.empty{display:none}.cni .vb .vh{top:70px}}
 </style>
 <div class="band"><div class="mk" aria-hidden="true">“</div><q>«Cantad a Jehová, bendecid su nombre; <span>anunciad de día en día su salvación</span>».</q><small>Salmos 96:2 · RVR 1960</small></div>
 <div class="w">
@@ -540,10 +552,11 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 })();
 </script>
 <script src="/cancionero/canciones.js?v=2"></script>
+<script src="/cancionero/canciones-2.js?v=1"></script>
 <script src="/cancionero/coros-ppt.js?v=1"></script>
 <script src="/cancionero/coros-ppt-2.js?v=1"></script>
 <script src="/cancionero/coros-ppt-ui.js?v=7"></script>
-<script src="/cancionero/cancionero.js?v=10"></script>
+<script src="/cancionero/cancionero.js?v=11"></script>
 <script defer src="/rm-stats.js?v=20261225a"></script>
 </body>
 </html>
