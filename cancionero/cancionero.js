@@ -7,6 +7,9 @@ function ni(n){if(ALT[n]!=null)return ALT[n];var i=SH.indexOf(n);return i<0?FL.i
 var MAJ=['C','Db','D','Eb','E','F','F#','G','Ab','A','Bb','B'],MIN=['C','C#','D','Eb','E','F','F#','G','G#','A','Bb','B'];
 function keyInfo(k){var m=/^([A-G][#b]?)(m?)$/.exec(k||'C')||[0,'C',''];return{r:ni(m[1]),min:!!m[2]}}
 function keyName(r,min){r=(r%12+12)%12;return min?MIN[r]+'m':MAJ[r]}
+var LAT=false;try{LAT=localStorage.getItem('rm_nota')==='lat'}catch(e){}
+var LATN={C:'Do',D:'Re',E:'Mi',F:'Fa',G:'Sol',A:'La',B:'Si'};
+function nm(c){if(!LAT||!c)return c;return String(c).replace(/(^|\/)([A-G])/g,function(m,p,l){return p+LATN[l]})}
 function useFlat(r,min){r=(r%12+12)%12;return min?[2,7,0,5,10,3].indexOf(r)>=0:[5,10,3,8,1].indexOf(r)>=0}
 function tr(c,sem,flat){if(!sem)return c;return c.replace(/([A-G][#b]?)/g,function(n){var i=ni(n);if(i<0)return n;i=((i+sem)%12+12)%12;return(flat?FL:SH)[i]})}
 function norm(s){return(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ')}
@@ -17,28 +20,29 @@ function renderList(){var v=norm(q.value).trim();var a=IDX.slice();if(ord==='a')
  if(v){var ws=v.split(/\s+/);a=a.filter(function(x){return ws.every(function(w){return x.q.indexOf(w)>=0})});a.sort(function(x,y){var px=x.tq.indexOf(v)>=0?0:1,py=y.tq.indexOf(v)>=0?0:1;return px-py})}
  cnt.textContent=v?(a.length+' '+T(a.length===1?'canción encontrada':'canciones encontradas',a.length===1?'song found':'songs found')):(S.length+' '+T('canciones','songs'));
  if(!a.length){list.innerHTML='<li class="vac">'+T('No encontramos esa canción. Prueba con otra palabra.','We couldn’t find that song. Try another word.')+'</li>';return}
- list.innerHTML=a.map(function(x){return '<li><button type="button" data-n="'+x.s.n+'"><span class="n">'+x.s.n+'</span><span class="t">'+esc(x.s.t)+'<small>'+esc(x.first)+'</small></span><span class="kk">'+esc(x.s.k||'')+'</span></button></li>'}).join('')}
+ list.innerHTML=a.map(function(x){return '<li><button type="button" data-n="'+x.s.n+'"><span class="n">'+x.s.n+'</span><span class="t">'+esc(x.s.t)+'<small>'+esc(x.first)+'</small></span><span class="kk">'+esc(nm(x.s.k||''))+'</span></button></li>'}).join('')}
 q.addEventListener('input',renderList);
-document.querySelectorAll('.cni .ord button').forEach(function(b){b.addEventListener('click',function(){ord=b.getAttribute('data-o');document.querySelectorAll('.cni .ord button').forEach(function(x){x.classList.toggle('on',x===b)});renderList()})});
+document.querySelectorAll('.cni .nota button').forEach(function(b){b.classList.toggle('on',(b.getAttribute('data-l')==='lat')===LAT);b.addEventListener('click',function(){LAT=b.getAttribute('data-l')==='lat';try{localStorage.setItem('rm_nota',LAT?'lat':'am')}catch(e){}document.querySelectorAll('.cni .nota button').forEach(function(x){x.classList.toggle('on',(x.getAttribute('data-l')==='lat')===LAT)});renderList();if(cur&&!V.hidden){draw();if(CD.classList.contains('on')&&window._lastC)showChord(window._lastC)}})});
+document.querySelectorAll('.cni .ord:not(.nota) button').forEach(function(b){b.addEventListener('click',function(){ord=b.getAttribute('data-o');document.querySelectorAll('.cni .ord:not(.nota) button').forEach(function(x){x.classList.toggle('on',x===b)});renderList()})});
 list.addEventListener('click',function(e){var b=e.target.closest('button[data-n]');if(b)open(+b.getAttribute('data-n'))});
 // viewer
 var V=document.getElementById('cnv'),cur=null,sem=0,fsz=(window.innerWidth<520?15:18),lastFocus=null;
 var $=function(id){return document.getElementById(id)};
 function draw(){var s=cur,ki=keyInfo(s.k),r=ki.r+sem,flat=useFlat(r,ki.min);
  $('cnv-n').textContent=T('Canción ','Song ')+s.n;$('cnv-t').textContent=s.t;
- $('cnv-lt').textContent=T('Tono:','Key:');$('cnv-k').textContent=keyName(r,ki.min);
- $('cnv-r').textContent=T('Tono original ('+s.k+')','Original key ('+s.k+')');$('cnv-r').style.display=sem?'':'none';
- var ks='';for(var i=0;i<12;i++){var d=i-ki.r;var on=((d-sem)%12+12)%12===0;ks+='<button type="button" data-d="'+d+'" class="'+(on?'on ':'')+(i===ki.r?'or':'')+'"'+(i===ki.r?' title="'+T('Tono original','Original key')+'"':'')+'>'+keyName(i,ki.min)+'</button>'}
+ $('cnv-lt').textContent=T('Tono:','Key:');$('cnv-k').textContent=nm(keyName(r,ki.min));
+ $('cnv-r').textContent=T('Tono original ('+nm(s.k)+')','Original key ('+nm(s.k)+')');$('cnv-r').style.display=sem?'':'none';
+ var ks='';for(var i=0;i<12;i++){var d=i-ki.r;var on=((d-sem)%12+12)%12===0;ks+='<button type="button" data-d="'+d+'" class="'+(on?'on ':'')+(i===ki.r?'or':'')+'"'+(i===ki.r?' title="'+T('Tono original','Original key')+'"':'')+'>'+nm(keyName(i,ki.min))+'</button>'}
  $('cnv-ks').innerHTML=ks;
  $('cnv-th').innerHTML='<span class="n">🎵</span><span><b>'+T('Cambia el tono','Change the key')+'</b> '+T('al que mejor se acomode a tu voz: los acordes se ajustan solos.','to whatever suits your voice best: the chords adjust automatically.')+'</span>';
  var h='';s.L.forEach(function(l){
   if(typeof l==='string'&&!/\s/.test(l.trim())&&/^(Coro|Coda|Puente|Estribillo|Final|Intro)$/i.test(l.trim())){h+='<p class="sec">'+esc(l)+'</p>';return}
   if(typeof l==='string'){h+='<p class="ln">'+esc(l)+'</p>';return}
   var txt=l[0],cs=l[1];
-  if(!txt){h+='<p class="ln co">'+cs.map(function(c){var n=tr(c[1],sem,flat);return '<b><button type="button" class="chd" data-c="'+esc(n)+'">'+esc(n)+'</button></b>'}).join('')+'</p>';return}
+  if(!txt){h+='<p class="ln co">'+cs.map(function(c){var n=tr(c[1],sem,flat);return '<b><button type="button" class="chd" data-c="'+esc(n)+'">'+esc(nm(n))+'</button></b>'}).join('')+'</p>';return}
   var out='',pos=cs.map(function(c){return c[0]});
   if(pos[0]>0)out+='<span class="sg"><b> </b><span>'+esc(txt.slice(0,pos[0]))+'</span></span>';
-  cs.forEach(function(c,k){var a=c[0],b=k+1<cs.length?cs[k+1][0]:Math.max(txt.length,a);var seg=txt.slice(a,b);if(!seg)seg=' ';var n=tr(c[1],sem,flat);out+='<span class="sg"><b><button type="button" class="chd" data-c="'+esc(n)+'">'+esc(n)+'</button></b><span>'+esc(seg)+'</span></span>'});
+  cs.forEach(function(c,k){var a=c[0],b=k+1<cs.length?cs[k+1][0]:Math.max(txt.length,a);var seg=txt.slice(a,b);if(!seg)seg=' ';var n=tr(c[1],sem,flat);out+='<span class="sg"><b><button type="button" class="chd" data-c="'+esc(n)+'">'+esc(nm(n))+'</button></b><span>'+esc(seg)+'</span></span>'});
   h+='<p class="ln">'+out+'</p>'});
  var _I=INST[INS],_nm=(EN()?_I.en:_I.es).toLowerCase();
  var tip='<div class="tip"><span class="tc">G</span><span class="tx"><b>'+T('Toca el acorde','Tap the chord')+'</b> '+T('y te mostramos cómo tocarlo en '+(INS==='g'?'la ':'el ')+_nm+'.','and we show you how to play it on the '+_nm+'.')+'</span><span class="hd" aria-hidden="true">👆</span></div>';
@@ -61,12 +65,12 @@ function loadJsPDF(cb){if(window.jspdf)return cb();var s=document.createElement(
 function clean(t){return String(t).replace(/[“”«»]/g,'"').replace(/[‘’]/g,"'").replace(/…/g,'...').replace(/[–—]/g,'-').replace(/\u00a0/g,' ')}
 function slug(t){return norm(t).trim().replace(/\s+/g,'-')}
 $('cnv-d').onclick=function(){var btn=this;btn.disabled=true;loadJsPDF(function(){try{makePDF()}finally{btn.disabled=false}})};
-function makePDF(){var s=cur,ki=keyInfo(s.k),r=ki.r+sem,flat=useFlat(r,ki.min),key=keyName(r,ki.min);
+function makePDF(){var s=cur,ki=keyInfo(s.k),r=ki.r+sem,flat=useFlat(r,ki.min),key=nm(keyName(r,ki.min));
  var doc=new window.jspdf.jsPDF({unit:'pt',format:'a4'});var W=595.28,H=841.89,M=48;
  var NAVY=[15,24,46],GOLD=[183,121,31];
  function header(cont){doc.setFillColor.apply(doc,NAVY);doc.rect(0,0,W,cont?50:112,'F');doc.setTextColor(227,199,110);doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.text('CANCIONERO MISIONERO  ·  EVANGELIZANDO CON LA MÚSICA',M,cont?30:36);
   if(!cont){doc.setTextColor(255,255,255);doc.setFontSize(24);var tt=doc.splitTextToSize(clean(s.n+'. '+s.t),W-2*M-110);doc.text(tt[0],M,72);doc.setFillColor(245,197,24);doc.roundedRect(W-M-96,52,96,34,8,8,'F');doc.setTextColor.apply(doc,NAVY);doc.setFontSize(9);doc.text('TONO',W-M-48,64,{align:'center'});doc.setFontSize(15);doc.text(key,W-M-48,80,{align:'center'});
-   doc.setTextColor(200,208,224);doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text(sem?('Tono original: '+s.k):'Tono original',M,96)}}
+   doc.setTextColor(200,208,224);doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text(sem?('Tono original: '+nm(s.k)):'Tono original',M,96)}}
  function footer(){doc.setDrawColor(230,232,238);doc.line(M,H-40,W-M,H-40);doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(130,138,154);doc.text('Compilación: Edinson Noé Papamija Samboni  ·  Diagramación: David Morales Vargas',M,H-26);doc.setTextColor.apply(doc,GOLD);doc.setFont('helvetica','bold');doc.text('www.RecursosMisioneros.org',W-M,H-26,{align:'right'})}
  // measure
  function lineH(l,fs){if(typeof l==='string')return /^(Coro|Coda|Puente)$/i.test(l.trim())?fs*1.9:fs*1.45;return l[0]?fs*2.55:fs*1.5}
@@ -84,7 +88,7 @@ function makePDF(){var s=cur,ki=keyInfo(s.k),r=ki.r+sem,flat=useFlat(r,ki.min),k
   var txt=clean(l[0]),cs=l[1];doc.setFont('helvetica','normal');doc.setFontSize(fs);var sp=doc.getTextWidth(' ');
   var xs=cs.map(function(c){var i=c[0];return x0+(i<=txt.length?doc.getTextWidth(txt.slice(0,i)):doc.getTextWidth(txt)+(i-txt.length)*sp)});
   doc.setFont('helvetica','bold');doc.setFontSize(fs*0.92);doc.setTextColor.apply(doc,GOLD);var last=-1e9;
-  cs.forEach(function(c,k){var name=tr(c[1],sem,flat);var x=txt?Math.max(xs[k],last+4):Math.max(x0+k*0,last+(k?10:0));doc.text(name,x,y+fs*0.95);last=x+doc.getTextWidth(name)});
+  cs.forEach(function(c,k){var name=nm(tr(c[1],sem,flat));var x=txt?Math.max(xs[k],last+4):Math.max(x0+k*0,last+(k?10:0));doc.text(name,x,y+fs*0.95);last=x+doc.getTextWidth(name)});
   if(txt){doc.setFont('helvetica','normal');doc.setFontSize(fs);doc.setTextColor.apply(doc,NAVY);doc.text(txt,x0,y+fs*2.1)}
   y+=h});
  footer();doc.save(String(s.n).padStart(3,'0')+'-'+slug(s.t)+'-'+key.replace('#','sost')+'.pdf')}
@@ -120,10 +124,10 @@ function chordSVG(sh){var fr=sh[0],fg=sh[1],pos=fr.filter(function(v){return v>0
 var CD=document.getElementById('cnv-cd');
 var IMG={g:'/img/guitarra-flotante.webp',c:'/img/cuatro-flotante.webp',u:'/img/ukelele-flotante.webp'};
 function cdIdle(){var I=INST[INS],nm=EN()?I.en.toLowerCase():I.es.toLowerCase();CD.classList.remove('on');CD.innerHTML='<div class="idle i-'+INS+'"><img src="'+IMG[INS]+'" alt=""><p class="in">'+(EN()?I.en:I.es)+'</p><p>'+T('Toca un acorde de la canción para ver cómo se toca en '+(INS==='g'?'la ':'el ')+nm+'.','Tap a chord in the song to see how to play it on the '+nm+'.')+'</p></div>'}
-function showChord(c){var L=lookup(c);CD.classList.add('on');
- if(!L){CD.innerHTML='<button type="button" class="cx" aria-label="'+T('Cerrar','Close')+'">✕</button><h4>'+esc(c)+'</h4><p class="nf">'+T('Aún no tenemos el diagrama de este acorde.','We don’t have a diagram for this chord yet.')+'</p>';return}
+function showChord(c){window._lastC=c;var L=lookup(c);CD.classList.add('on');
+ if(!L){CD.innerHTML='<button type="button" class="cx" aria-label="'+T('Cerrar','Close')+'">✕</button><h4>'+esc(nm(c))+'</h4><p class="nf">'+T('Aún no tenemos el diagrama de este acorde.','We don’t have a diagram for this chord yet.')+'</p>';return}
  var d=chordSVG(L.sh),rn=EN()?((REN[L.root]||L.root)+' '+typeName(L.type)):(RES[L.root]+' '+typeName(L.type));
- var I=INST[INS];CD.innerHTML='<button type="button" class="cx" aria-label="'+T('Cerrar','Close')+'">✕</button><p class="kk">'+T('Acorde','Chord')+' · '+(EN()?I.en:I.es)+'</p><h4>'+esc(c)+' <small>('+esc(rn)+')</small></h4>'+(L.approx?'<p class="ap">'+T('Se muestra la forma básica de ','Showing the basic shape of ')+esc(L.shape)+'</p>':'')+d.svg+'<p class="tr">'+T('Trastes','Frets')+': <b>'+L.sh[0].map(function(v){return v<0?'×':v}).join(' ')+'</b></p><p class="lg">'+I.st.join(' ')+' · '+T('de la '+I.st.length+'.ª a la 1.ª cuerda. ○ al aire · × no se toca',I.st.length+'th to 1st string. ○ open · × don’t play')+'</p><a class="gl" href="'+(EN()?I.pdf.replace('.pdf','-en.pdf'):I.pdf)+'" target="_blank" rel="noopener">'+T('Ver la guía completa de acordes','See the full chord guide')+'</a>'}
+ var I=INST[INS];CD.innerHTML='<button type="button" class="cx" aria-label="'+T('Cerrar','Close')+'">✕</button><p class="kk">'+T('Acorde','Chord')+' · '+(EN()?I.en:I.es)+'</p><h4>'+esc(nm(c))+' <small>('+esc(rn)+')</small></h4>'+(L.approx?'<p class="ap">'+T('Se muestra la forma básica de ','Showing the basic shape of ')+esc(L.shape)+'</p>':'')+d.svg+'<p class="tr">'+T('Trastes','Frets')+': <b>'+L.sh[0].map(function(v){return v<0?'×':v}).join(' ')+'</b></p><p class="lg">'+I.st.join(' ')+' · '+T('de la '+I.st.length+'.ª a la 1.ª cuerda. ○ al aire · × no se toca',I.st.length+'th to 1st string. ○ open · × don’t play')+'</p><a class="gl" href="'+(EN()?I.pdf.replace('.pdf','-en.pdf'):I.pdf)+'" target="_blank" rel="noopener">'+T('Ver la guía completa de acordes','See the full chord guide')+'</a>'}
 CD.addEventListener('click',function(e){if(e.target.closest('.cx')){cdIdle();document.querySelectorAll('#cnv-s .chd.on').forEach(function(b){b.classList.remove('on')})}});
 document.getElementById('cnv-s').addEventListener('click',function(e){var b=e.target.closest('.chd');if(!b)return;document.querySelectorAll('#cnv-s .chd.on').forEach(function(x){x.classList.remove('on')});b.classList.add('on');showChord(b.getAttribute('data-c'));try{localStorage.setItem('rm_tip','1')}catch(x){}document.querySelectorAll('#cnv-s .chd.pl').forEach(function(x){x.classList.remove('pl')})});
 
