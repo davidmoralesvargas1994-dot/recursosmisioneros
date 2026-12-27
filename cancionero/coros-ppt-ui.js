@@ -14,7 +14,12 @@
       var on = b.getAttribute("data-bg") === BG; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
     });
   }
-  function cover() { var im = document.querySelector("#coros-ppt .cv"); if (im) im.src = BG === "claro" ? "/img/coros-ppt-portada-claro.webp" : "/img/coros-ppt-portada.webp"; }
+  function cover() {
+    var k = document.querySelector("#coros-ppt .stk"); if (!k) return;
+    k.classList.toggle("claro", BG === "claro");
+    k.querySelector(".s1").src = "/img/coros-ppt-" + BG + "-1.webp"; k.querySelector(".s2").src = "/img/coros-ppt-" + BG + "-2.webp";
+    var a = $("cpv-all"); if (a && !busy) a.innerHTML = "⬇ <span>" + T("Descargar los 205 · fondo " + BG, "Download all 205 · " + (BG === "claro" ? "light" : "dark")) + "</span>";
+  }
   function setBG(v) { BG = v; try { localStorage.setItem("rm_ppt_bg", v); } catch (e) {} bgUI(); cover(); if (cur && !$("cpv").hidden) show(cur.n); }
   function title(x) { var s = S[x.n - 1]; return s && s.n === x.n ? s.t : x.z.replace(/^\d+ - |\.pptx$/g, ""); }
   function norm(s) { return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
@@ -44,6 +49,7 @@
   }
   function open() {
     $("cpv").hidden = false; document.documentElement.style.overflow = "hidden";
+    var g = document.querySelector(".cpsel .cpbg"); if (g) { g.classList.remove("hint"); void g.offsetWidth; g.classList.add("hint"); }
     list($("cpv-q").value);
     if (!cur && matchMedia("(min-width:900px)").matches) show(1);
     setTimeout(function () { try { $("cpv-q").focus({ preventScroll: true }); } catch (e) {} }, 50);
@@ -114,6 +120,7 @@
     });
     $("cpp-ver").onclick = open;
     $("cpp-dl").onclick = function () { downloadAll(this); };
+    $("cpv-all").onclick = function () { downloadAll(this); };
     $("cpv-x").onclick = close;
     $("cpv-b").onclick = function () { $("cpv").classList.remove("sel"); $("cpv-f").src = "about:blank"; cur = null; list($("cpv-q").value); };
     $("cpv-q").oninput = function () { list(this.value); };

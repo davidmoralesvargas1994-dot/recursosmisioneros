@@ -10,7 +10,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cancionero misionero · Evangeliza con la música · Recursos Misioneros</title>
-<script src="/i18n.js?v=57"></script>
+<script src="/i18n.js?v=58"></script>
 <meta name="description" content="Más de 200 cantos cristianos con letra y acordes. Cambia el tono de cada canción y descárgala en PDF, o descarga el cancionero completo.">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="64x64" href="/img/favicon-64.png?v=2">
@@ -229,21 +229,21 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 
 <section id="coros-ppt" class="cnd cpp" aria-labelledby="cpp-t">
 <div class="in">
-<img class="cv" src="/img/coros-ppt-portada.webp" alt="Diapositivas de un coro en PowerPoint" width="600" height="440" loading="lazy">
+<div class="stk" role="img" aria-label="Diapositivas de un coro en PowerPoint"><img class="s2" src="/img/coros-ppt-oscuro-2.webp" alt="" width="1200" height="675" loading="lazy"><img class="s1" src="/img/coros-ppt-oscuro-1.webp" alt="" width="1200" height="675" loading="lazy"></div>
 <div>
 <p class="m">205 coros · PowerPoint</p>
 <h2 id="cpp-t">Coros en PowerPoint</h2>
 <p class="s">Todas las canciones del cancionero en presentaciones listas para proyectar en la iglesia, en grupos y en campañas, con letras grandes y sin acordes.</p>
-<div class="cpbg" role="group" aria-label="Fondo de las diapositivas"><button type="button" data-bg="oscuro"><i class="sw k"></i>Fondo oscuro</button><button type="button" data-bg="claro"><i class="sw w"></i>Fondo claro</button></div>
 <div class="bt2"><button type="button" class="o" id="cpp-ver">Ver canciones PPT</button><button type="button" class="d" id="cpp-dl">Descargar todo</button></div>
-<p class="nt">Descargar todo trae los 205 coros en un ZIP (unos 45 MB) con el fondo que elijas.</p>
+<p class="nt">Dentro de "Ver canciones PPT" eliges fondo oscuro o claro. Descargar todo trae los 205 coros en un ZIP (unos 45 MB).</p>
 </div>
 </div>
 </section>
 
 <div id="cpv" class="cpv" hidden role="dialog" aria-modal="true" aria-labelledby="cpv-h">
 <div class="bx">
-<div class="hd"><h3 id="cpv-h">Coros en PowerPoint</h3><div class="cpbg" role="group" aria-label="Fondo de las diapositivas"><button type="button" data-bg="oscuro"><i class="sw k"></i>Fondo oscuro</button><button type="button" data-bg="claro"><i class="sw w"></i>Fondo claro</button></div><button type="button" class="x" id="cpv-x" aria-label="Cerrar">✕</button></div>
+<div class="hd"><h3 id="cpv-h">Coros en PowerPoint</h3><button type="button" class="x" id="cpv-x" aria-label="Cerrar">✕</button></div>
+<div class="cpsel"><p class="lb"><span class="ic">🎨</span><span><b>Elige el fondo</b> de las diapositivas</span></p><div class="cpbg" role="group" aria-label="Fondo de las diapositivas"><button type="button" data-bg="oscuro"><img src="/img/coros-ppt-oscuro-1.webp" alt="" width="1200" height="675"><span>Fondo oscuro</span><i class="ck">✓</i></button><button type="button" data-bg="claro"><img src="/img/coros-ppt-claro-1.webp" alt="" width="1200" height="675"><span>Fondo claro</span><i class="ck">✓</i></button></div><button type="button" class="all" id="cpv-all">⬇ <span>Descargar los 205</span></button></div>
 <div class="bd">
 <div class="ls"><input type="search" id="cpv-q" placeholder="Busca un coro por nombre o número" autocomplete="off"><p class="c" id="cpv-c" data-no-i18n></p><div class="l" id="cpv-l" data-no-i18n></div></div>
 <div class="vw"><div class="vh"><button type="button" class="bk" id="cpv-b">← Lista</button><b id="cpv-t" data-no-i18n></b><a class="dl" id="cpv-d" href="#" download>Descargar este coro</a></div><iframe id="cpv-f" title="Vista previa del coro" src="about:blank" allowfullscreen></iframe></div>
@@ -427,16 +427,30 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 .cpp .in{grid-template-columns:minmax(0,1fr)}.cpp .cv{width:240px;margin:0 auto}
 }
 
-.cpbg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:#f1efe8;border:1px solid #e4dfcf;margin-top:16px}
-.cpbg button{display:inline-flex;align-items:center;gap:8px;border:0;background:transparent;border-radius:999px;padding:8px 14px;font:600 14px Outfit,system-ui,sans-serif;color:#4a556b;cursor:pointer}
-.cpbg button.on{background:#0f182e;color:#fff;box-shadow:0 6px 14px -8px rgba(13,24,48,.6)}
-.cpbg .sw{width:16px;height:16px;border-radius:5px;display:inline-block;border:1px solid rgba(0,0,0,.2)}
-.cpbg .sw.k{background:#0d1b33}.cpbg .sw.w{background:#fff}
-.cpbg button.on .sw.w{border-color:#fff}
-.cpv .hd .cpbg{margin:0 12px 0 auto;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.18)}
-.cpv .hd .cpbg button{color:#dfe5f1;padding:6px 12px;font-size:13px}
-.cpv .hd .cpbg button.on{background:#F5C518;color:#0d1830}
-@media(max-width:899px){.cpp .cpbg{margin-top:14px}.cpv .hd{flex-wrap:wrap;gap:8px}.cpv .hd .cpbg{order:3;margin:0;width:100%;justify-content:center}.cpv .hd .cpbg button{flex:1;justify-content:center}}
+
+.cpp .stk{position:relative;width:260px;height:210px}
+.cpp .stk img{position:absolute;width:220px;height:auto;border-radius:10px;box-shadow:0 18px 34px -16px rgba(13,24,48,.45),0 4px 10px -6px rgba(13,24,48,.25)}
+.cpp .stk .s2{right:0;top:6px;transform:rotate(5deg);animation:stkB 7s ease-in-out infinite}
+.cpp .stk .s1{left:0;bottom:8px;transform:rotate(-4deg);animation:stkA 6s ease-in-out infinite}
+.cpp .stk.claro img{outline:1px solid #e3e7ef}
+@keyframes stkA{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(-2.5deg)}}
+@keyframes stkB{0%,100%{transform:translateY(0) rotate(5deg)}50%{transform:translateY(8px) rotate(6.5deg)}}
+@media (prefers-reduced-motion:reduce){.cpp .stk img{animation:none}}
+.cpsel{display:flex;align-items:center;gap:16px;padding:12px 18px;background:linear-gradient(90deg,#fff7dc,#fdf0c8);border-bottom:1px solid #ecd27f}
+.cpsel .lb{margin:0;display:flex;align-items:center;gap:10px;font:500 15px Outfit,system-ui,sans-serif;color:#3c4760;line-height:1.25}
+.cpsel .lb b{color:#0d1830;font-weight:800}.cpsel .lb .ic{font-size:22px}
+.cpsel .cpbg{display:flex;gap:10px}
+.cpsel .cpbg button{position:relative;display:flex;align-items:center;gap:10px;border:2px solid #e2d3a6;background:#fff;border-radius:14px;padding:6px 14px 6px 6px;font:700 15px Outfit,system-ui,sans-serif;color:#0d1830;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.cpsel .cpbg button:hover{transform:translateY(-1px)}
+.cpsel .cpbg img{width:72px;height:auto;border-radius:6px;box-shadow:0 0 0 1px rgba(13,24,48,.15)}
+.cpsel .cpbg .ck{display:none;position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:50%;background:#0d1830;color:#F5C518;font:800 12px/22px Outfit,sans-serif;text-align:center;font-style:normal}
+.cpsel .cpbg button.on{border-color:#0d1830;box-shadow:0 0 0 3px #F5C518,0 10px 20px -10px rgba(13,24,48,.5)}
+.cpsel .cpbg button.on .ck{display:block}
+.cpsel .cpbg.hint button:not(.on){animation:cpHint 1.6s ease-in-out 3}
+@keyframes cpHint{0%,100%{box-shadow:0 0 0 0 rgba(245,197,24,.0)}50%{box-shadow:0 0 0 6px rgba(245,197,24,.55)}}
+.cpsel .all{margin-left:auto;border:0;background:#4e9a58;color:#fff;border-radius:12px;padding:12px 16px;font:700 14px Outfit,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.cpsel .all.busy{opacity:.85;cursor:progress}
+@media(max-width:899px){.cpsel{flex-wrap:wrap;gap:10px;padding:10px 12px}.cpsel .lb{width:100%;font-size:14px}.cpsel .cpbg{flex:1}.cpsel .cpbg button{flex:1;padding:5px 10px 5px 5px;font-size:14px}.cpsel .cpbg img{width:52px}.cpsel .all{width:100%;margin:0}.cpp .stk{margin:0 auto}}
 </style>
 <div class="band"><div class="mk" aria-hidden="true">“</div><q>«Cantad a Jehová, bendecid su nombre; <span>anunciad de día en día su salvación</span>».</q><small>Salmos 96:2 · RVR 1960</small></div>
 <div class="w">
@@ -481,7 +495,7 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 </script>
 <script src="/cancionero/canciones.js?v=2"></script>
 <script src="/cancionero/coros-ppt.js?v=1"></script>
-<script src="/cancionero/coros-ppt-ui.js?v=4"></script>
+<script src="/cancionero/coros-ppt-ui.js?v=5"></script>
 <script src="/cancionero/cancionero.js?v=9"></script>
 <script defer src="/rm-stats.js?v=20261225a"></script>
 </body>
