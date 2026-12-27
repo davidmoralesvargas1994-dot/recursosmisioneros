@@ -7,7 +7,15 @@
   var EN = function () { return !!(window.RMI18N && window.RMI18N.en); };
   var T = function (es, en) { return EN() ? en : es; };
   var $ = function (id) { return document.getElementById(id); };
-  var base = location.origin + "/cancionero/ppt/";
+  var BG = "oscuro"; try { BG = localStorage.getItem("rm_ppt_bg") === "claro" ? "claro" : "oscuro"; } catch (e) {}
+  function base() { return location.origin + (BG === "claro" ? "/cancionero/ppt-claro/" : "/cancionero/ppt/"); }
+  function bgUI() {
+    Array.prototype.forEach.call(document.querySelectorAll(".cpbg button"), function (b) {
+      var on = b.getAttribute("data-bg") === BG; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
+    });
+  }
+  function cover() { var im = document.querySelector("#coros-ppt .cv"); if (im) im.src = BG === "claro" ? "/img/coros-ppt-portada-claro.webp" : "/img/coros-ppt-portada.webp"; }
+  function setBG(v) { BG = v; try { localStorage.setItem("rm_ppt_bg", v); } catch (e) {} bgUI(); cover(); if (cur && !$("cpv").hidden) show(cur.n); }
   function title(x) { var s = S[x.n - 1]; return s && s.n === x.n ? s.t : x.z.replace(/^\d+ - |\.pptx$/g, ""); }
   function norm(s) { return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
 
@@ -27,7 +35,7 @@
   }
   function show(n) {
     var x = L[n - 1]; if (!x) return; cur = x;
-    var url = base + x.f;
+    var url = base() + x.f;
     $("cpv-t").textContent = x.n + ". " + title(x);
     $("cpv-f").src = "https://view.officeapps.live.com/op/embed.aspx?src=" + encodeURIComponent(url);
     $("cpv-d").href = url; $("cpv-d").setAttribute("download", x.z);
@@ -77,18 +85,18 @@
     function worker() {
       if (i >= L.length) return Promise.resolve();
       var k = i++, x = L[k];
-      return fetch(base + x.f).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); })
-        .then(function (b) { out[k] = { name: "205 Coros en PowerPoint - Recursos Misioneros/" + x.z, data: new Uint8Array(b) }; })
+      return fetch(base() + x.f).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); })
+        .then(function (b) { out[k] = { name: "205 Coros en PowerPoint - Fondo " + (BG === "claro" ? "claro" : "oscuro") + " - Recursos Misioneros/" + x.z, data: new Uint8Array(b) }; })
         .catch(function () { fail++; })
         .then(function () { done++; upd(); return worker(); });
     }
     Promise.all([worker(), worker(), worker(), worker()]).then(function () {
       if (fail) throw new Error("fail");
       var blob = zip(out), a = document.createElement("a");
-      a.href = URL.createObjectURL(blob); a.download = "205-Coros-PowerPoint-RecursosMisioneros.zip";
+      a.href = URL.createObjectURL(blob); a.download = "205-Coros-PowerPoint-Fondo-" + (BG === "claro" ? "Claro" : "Oscuro") + "-RecursosMisioneros.zip";
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
-      try { navigator.sendBeacon && navigator.sendBeacon("/api/evento", new Blob([JSON.stringify([{ t: "descarga", v: "coros-ppt-zip" }])], { type: "application/json" })); } catch (e) {}
+      try { navigator.sendBeacon && navigator.sendBeacon("/api/evento", new Blob([JSON.stringify([{ t: "descarga", v: "coros-ppt-zip-" + BG }])], { type: "application/json" })); } catch (e) {}
       btn.innerHTML = T("¡Listo! ✓", "Done! ✓");
     }).catch(function () {
       btn.innerHTML = T("Revisa tu conexión e intenta de nuevo", "Check your connection and try again");
@@ -100,6 +108,10 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     if (!$("cpv")) return;
+    bgUI(); cover();
+    Array.prototype.forEach.call(document.querySelectorAll(".cpbg"), function (g) {
+      g.addEventListener("click", function (e) { var b = e.target.closest("button[data-bg]"); if (b && !busy) setBG(b.getAttribute("data-bg")); });
+    });
     $("cpp-ver").onclick = open;
     $("cpp-dl").onclick = function () { downloadAll(this); };
     $("cpv-x").onclick = close;
