@@ -427,7 +427,10 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
 .apb .ph{display:flex;justify-content:center;align-items:center}
 .apb .fr{position:relative;width:290px;aspect-ratio:9/18.6;border-radius:46px;background:linear-gradient(145deg,#2a3346,#0b0f19 60%);padding:11px;box-shadow:0 0 0 2px #3a4560 inset,0 0 0 1px rgba(255,255,255,.06),0 50px 80px -30px rgba(0,0,0,.8),0 0 90px -10px rgba(70,110,200,.35);animation:apbTel 5s ease-in-out infinite}
 .apb .fr:before{content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);width:88px;height:24px;border-radius:20px;background:#05070c;z-index:2}
-.apb .fr .sc{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#f7f5ef url(/img/app-pantalla.webp?v=2) center 26px/100% auto no-repeat}
+.apb .fr .sc{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#f7f5ef}
+.apb .fr .sl{position:absolute;inset:0;background:#f7f5ef center 22px/100% auto no-repeat;opacity:0;transition:opacity .8s ease}
+.apb .fr .sl.on{opacity:1}
+.apb .fr .ib{z-index:3}
 .apb .fr .ib{position:absolute;left:8px;right:8px;bottom:14px;display:flex;align-items:center;gap:7px;background:#0a1326;border:1.5px solid #F5C518;border-radius:999px;padding:6px 6px 6px 8px;box-shadow:0 10px 20px -8px rgba(0,0,0,.55);animation:ibIn 5s ease-in-out infinite}
 .apb .fr .ib img{width:26px;height:26px;border-radius:7px}
 .apb .fr .ib span{flex:1;min-width:0;line-height:1.1;text-align:left}
@@ -459,8 +462,9 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
 <button type="button" class="bt" id="apb-dl" onclick="window.RMApp&&RMApp.install()">DESCÁRGALA GRATIS <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 21h14"/></svg></button>
 <p class="nt">Gratis · Para Android, iPhone y computador · El cancionero funciona sin internet</p>
 </div>
-<div class="ph"><div class="fr" role="img" aria-label="La app de Recursos Misioneros en un celular"><div class="sc"><div class="ib" aria-hidden="true" data-no-i18n><img src="/img/icon-192.png" alt=""><span><b>Recursos</b><b>Misioneros</b></span><i>⬇ DESCARGAR</i></div></div></div><div class="sh"></div></div>
+<div class="ph"><div class="fr" role="img" aria-label="La app de Recursos Misioneros en un celular"><div class="sc"><div class="sl on" style="background-image:url(/img/app-pantalla.webp?v=2);background-position:center 26px"></div><div class="sl" style="background-image:url(/img/app-pantalla-2.webp?v=2);background-color:#1c1005;background-position:center 0"></div><div class="sl" style="background-image:url(/img/app-pantalla-3.webp?v=2);background-color:#0f1830;background-position:center 20px"></div><div class="sl" style="background-image:url(/img/app-pantalla-4.webp?v=4);background-color:#f4f2ec;background-position:center 42%"></div><div class="sl" style="background-image:url(/img/app-pantalla-5.webp?v=2);background-color:#f9f7f0;background-position:center 30px"></div><div class="ib" aria-hidden="true" data-no-i18n><img src="/img/icon-192.png" alt=""><span><b>Recursos</b><b>Misioneros</b></span><i>⬇ DESCARGAR</i></div></div></div><div class="sh"></div></div>
 </div>
+<script>(function(){var s=document.querySelectorAll('#app-rm .sl'),i=0;if(s.length<2||matchMedia('(prefers-reduced-motion:reduce)').matches)return;setInterval(function(){if(document.hidden)return;s[i].classList.remove('on');i=(i+1)%s.length;s[i].classList.add('on')},3000)})();</script>
 </section>
 <section id="grupo-whatsapp" class="wag" aria-labelledby="wag-t">
 <style>
