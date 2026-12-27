@@ -230,7 +230,7 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 
 <section id="coros-ppt" class="cnd cpp" aria-labelledby="cpp-t">
 <div class="in">
-<div class="stk" role="img" aria-label="Diapositivas de un coro en PowerPoint"><img class="s2" src="/img/coros-ppt-oscuro-2.webp" alt="" width="1200" height="675" loading="lazy"><img class="s1" src="/img/coros-ppt-oscuro-1.webp" alt="" width="1200" height="675" loading="lazy"></div>
+<div class="stk" role="img" aria-label="Diapositivas de un coro en PowerPoint"><img class="s2 lt" src="/img/coros-ppt-claro-1.webp" alt="" width="1200" height="675" loading="lazy"><img class="s1" src="/img/coros-ppt-oscuro-1.webp" alt="" width="1200" height="675" loading="lazy"></div>
 <div>
 <p class="m">205 coros · PowerPoint · Vol. 1</p>
 <h2 id="cpp-t">Coros en PowerPoint <span class="vol">Vol. 1</span></h2>
@@ -255,7 +255,7 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 
 <section id="coros-ppt-vol2" class="cnd cpp cpp2" aria-labelledby="cpp2-t">
 <div class="in">
-<div class="stk" role="img" aria-label="Diapositivas de un coro en PowerPoint"><img class="s2" src="/img/coros-ppt2-claro-1.webp" alt="" width="1200" height="675" loading="lazy"><img class="s1" src="/img/coros-ppt2-oscuro-1.webp" alt="" width="1200" height="675" loading="lazy"></div>
+<div class="stk" role="img" aria-label="Diapositivas de un coro en PowerPoint"><img class="s2 lt" src="/img/coros-ppt2-claro-1.webp" alt="" width="1200" height="675" loading="lazy"><img class="s1" src="/img/coros-ppt2-oscuro-1.webp" alt="" width="1200" height="675" loading="lazy"></div>
 <div>
 <p class="m">141 coros · PowerPoint · Vol. 2</p>
 <h2 id="cpp2-t">Coros en PowerPoint <span class="vol">Vol. 2</span></h2>
@@ -459,10 +459,10 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 }
 
 
-.cpp .stk{position:relative;width:260px;height:210px}
+.cpp .stk{position:relative;width:270px;height:230px}
 .cpp .stk img{position:absolute;width:220px;height:auto;border-radius:10px;box-shadow:0 18px 34px -16px rgba(13,24,48,.45),0 4px 10px -6px rgba(13,24,48,.25)}
-.cpp .stk .s2{right:0;top:6px;transform:rotate(5deg);animation:stkB 7s ease-in-out infinite}
-.cpp .stk .s1{left:0;bottom:8px;transform:rotate(-4deg);animation:stkA 6s ease-in-out infinite}
+.cpp .stk .s2{right:-6px;top:-4px;transform:rotate(5deg);animation:stkB 7s ease-in-out infinite}
+.cpp .stk .s1{left:-6px;bottom:0;transform:rotate(-4deg);animation:stkA 6s ease-in-out infinite}
 .cpp .stk.claro img{outline:1px solid #e3e7ef}
 @keyframes stkA{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(-2.5deg)}}
 @keyframes stkB{0%,100%{transform:translateY(0) rotate(5deg)}50%{transform:translateY(8px) rotate(6.5deg)}}
@@ -509,6 +509,10 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 .cni .vb .lst{margin-top:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 .cni .vb .lst .vac{grid-column:1/-1;color:#8a93a6;padding:14px 4px}
 @media(max-width:860px){.cni .vols{grid-template-columns:1fr}.cni .vb.empty{display:none}.cni .vb .vh{top:70px}}
+
+.cpp .stk img.lt{background:#fff;outline:none;box-shadow:0 0 0 2px #cdd5e2,0 26px 44px -16px rgba(13,24,48,.6),0 8px 16px -8px rgba(13,24,48,.35)}
+.cpp .stk .s2.lt{filter:none}
+.cpp .stk.claro img{outline:none}
 </style>
 <div class="band"><div class="mk" aria-hidden="true">“</div><q>«Cantad a Jehová, bendecid su nombre; <span>anunciad de día en día su salvación</span>».</q><small>Salmos 96:2 · RVR 1960</small></div>
 <div class="w">
@@ -555,7 +559,7 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 <script src="/cancionero/canciones-2.js?v=1"></script>
 <script src="/cancionero/coros-ppt.js?v=1"></script>
 <script src="/cancionero/coros-ppt-2.js?v=1"></script>
-<script src="/cancionero/coros-ppt-ui.js?v=7"></script>
+<script src="/cancionero/coros-ppt-ui.js?v=8"></script>
 <script src="/cancionero/cancionero.js?v=11"></script>
 <script defer src="/rm-stats.js?v=20261225a"></script>
 </body>

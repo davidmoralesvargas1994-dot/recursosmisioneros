@@ -27,12 +27,12 @@
     var a = $("cpv-all"); if (a && !busy) a.innerHTML = "⬇ <span>" + T("Descargar los " + C.list.length + " · fondo " + BG, "Download all " + C.list.length + " · " + (BG === "claro" ? "light" : "dark")) + "</span>";
   }
   function cover() {
-    [["#coros-ppt .stk", "coros-ppt-", "-2"], ["#coros-ppt-vol2 .stk", "coros-ppt2-", "-1"]].forEach(function (c) {
+    // front slide = chosen background, back slide = the other one, so both styles are visible
+    [["#coros-ppt .stk", "coros-ppt-"], ["#coros-ppt-vol2 .stk", "coros-ppt2-"]].forEach(function (c) {
       var k = document.querySelector(c[0]); if (!k) return;
-      k.classList.toggle("claro", BG === "claro");
-      var o = BG === "claro" ? "oscuro" : "claro";
-      k.querySelector(".s1").src = "/img/" + c[1] + BG + "-1.webp";
-      k.querySelector(".s2").src = c[2] === "-2" ? "/img/" + c[1] + BG + "-2.webp" : "/img/" + c[1] + o + "-1.webp";
+      var o = BG === "claro" ? "oscuro" : "claro", s1 = k.querySelector(".s1"), s2 = k.querySelector(".s2");
+      s1.src = "/img/" + c[1] + BG + "-1.webp"; s2.src = "/img/" + c[1] + o + "-1.webp";
+      s1.classList.toggle("lt", BG === "claro"); s2.classList.toggle("lt", o === "claro");
     });
     allLabel();
   }
