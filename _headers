@@ -24,3 +24,11 @@
 /.well-known/assetlinks.json
   Content-Type: application/json
   Access-Control-Allow-Origin: *
+
+# Admin area: never cached
+/admin
+  Cache-Control: no-store
+  X-Robots-Tag: noindex
+/admin.html
+  Cache-Control: no-store
+  X-Robots-Tag: noindex

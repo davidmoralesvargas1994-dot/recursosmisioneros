@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Administración · Recursos Misioneros</title>
+<link rel="icon" href="/img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--n:#0d1830;--n2:#13234a;--g:#F5C518;--c:#f6f4ee;--t:#3c4760;--m:#8a93a6;--l:#e6e9f0}
+*{box-sizing:border-box}
+body{margin:0;font-family:Outfit,system-ui,sans-serif;background:var(--c);color:var(--n)}
+a{color:inherit}
+header{background:linear-gradient(120deg,var(--n),var(--n2));color:#fff;padding:18px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header .lg{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:.06em}
+header .lg img{width:38px;height:38px}
+header h1{margin:0 0 0 auto;font:400 italic 26px 'Instrument Serif',Georgia,serif;color:#f0d68a}
+header .x{border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;border-radius:999px;padding:8px 16px;font:600 14px Outfit,sans-serif;cursor:pointer}
+main{max-width:1240px;margin:0 auto;padding:26px 20px 80px}
+/* login */
+.lgn{max-width:420px;margin:70px auto;background:#fff;border-radius:22px;padding:34px 30px;box-shadow:0 30px 60px -30px rgba(13,24,48,.4)}
+.lgn h2{margin:0;font-size:28px}.lgn p{color:var(--m);margin:8px 0 22px}
+.lgn label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+.lgn input{width:100%;border:2px solid var(--l);border-radius:12px;padding:13px 14px;font:500 16px Outfit,sans-serif;outline:0}
+.lgn input:focus{border-color:var(--g)}
+.lgn button{margin-top:22px;width:100%;border:0;border-radius:999px;background:var(--g);color:var(--n);font:800 15px Outfit,sans-serif;letter-spacing:.14em;padding:16px;cursor:pointer}
+.lgn .er{color:#b3261e;font-weight:600;min-height:22px;margin-top:12px}
+/* bar */
+.tb{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.tb .per{display:flex;background:#fff;border:1px solid var(--l);border-radius:999px;padding:4px}
+.tb .per button{border:0;background:transparent;border-radius:999px;padding:8px 14px;font:600 14px Outfit,sans-serif;color:var(--t);cursor:pointer}
+.tb .per button.on{background:var(--n);color:#fff}
+.tb .live{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--m);font-size:14px}
+.tb .live i{width:10px;height:10px;border-radius:50%;background:#2e9e5b;box-shadow:0 0 0 0 rgba(46,158,91,.6);animation:lv 1.8s infinite}
+@keyframes lv{70%{box-shadow:0 0 0 9px rgba(46,158,91,0)}100%{box-shadow:0 0 0 0 rgba(46,158,91,0)}}
+/* cards */
+.kp{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-bottom:22px}
+.kp div{background:#fff;border-radius:18px;padding:18px;border:1px solid var(--l)}
+.kp b{display:block;font-size:30px;font-weight:800;letter-spacing:-1px}
+.kp span{color:var(--m);font-size:13.5px;font-weight:500}
+.kp .gd{background:var(--n);color:#fff;border:0}.kp .gd b{color:var(--g)}.kp .gd span{color:#b9c3d8}
+.gr{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:900px){.gr{grid-template-columns:1fr}}
+.bx{background:#fff;border-radius:20px;border:1px solid var(--l);padding:20px;margin-bottom:18px;min-width:0}
+.bx h3{margin:0 0 4px;font-size:19px}.bx .sb{margin:0 0 14px;color:var(--m);font-size:13.5px}
+.bx.full{grid-column:1/-1}
+.ch{display:flex;align-items:flex-end;gap:3px;height:180px;padding-top:10px}
+.ch div{flex:1;background:linear-gradient(180deg,var(--g),#e0a800);border-radius:5px 5px 0 0;position:relative;min-height:2px}
+.ch div:hover:after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--n);color:#fff;font-size:12px;padding:4px 8px;border-radius:6px;white-space:nowrap;margin-bottom:4px;z-index:2}
+.chx{display:flex;justify-content:space-between;color:var(--m);font-size:12px;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;color:var(--m);font-weight:600;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;padding:8px 6px;border-bottom:1px solid var(--l);position:sticky;top:0;background:#fff}
+td{padding:8px 6px;border-bottom:1px solid #f1f2f6;vertical-align:middle}
+td.n{text-align:right;font-weight:700;white-space:nowrap}
+.br{height:8px;background:#f1ead2;border-radius:99px;overflow:hidden;min-width:60px}.br i{display:block;height:100%;background:var(--g);border-radius:99px}
+.lgb{display:flex;height:10px;border-radius:99px;overflow:hidden;min-width:90px;background:#eee}.lgb .e{background:#c8102e}.lgb .u{background:#1f3d7a}
+.sc{max-height:460px;overflow:auto}
+.fl{font-size:18px;margin-right:6px}
+.q{width:100%;border:2px solid var(--l);border-radius:999px;padding:10px 16px;font:500 15px Outfit,sans-serif;margin-bottom:10px;outline:0}
+.q:focus{border-color:var(--g)}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;background:#eef1f6;color:#4a556b;margin-left:6px}
+.det{color:var(--m);font-size:12.5px}
+.big{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.big .pc{font-size:44px;font-weight:800}
+.nt{background:#fff8e1;border:1px solid #ecd27f;border-radius:14px;padding:14px 16px;color:#6b5312;font-size:14px;line-height:1.5}
+.cfg{max-width:640px;margin:60px auto;background:#fff;border-radius:22px;padding:30px;line-height:1.6}
+</style>
+</head>
+<body>
+<header><a class="lg" href="/"><img src="/img/icon-192.png" alt="">RECURSOS MISIONEROS</a><h1>Administración</h1><button class="x" id="out" hidden>Cerrar sesión</button></header>
+<main id="app">
+<form class="lgn" id="lgn" hidden autocomplete="on">
+<h2>Acceso privado</h2><p>Solo para el administrador del sitio.</p>
+<label for="em">Correo</label><input id="em" type="email" autocomplete="username" required>
+<label for="pw">Contraseña</label><input id="pw" type="password" autocomplete="current-password" required>
+<button type="submit">ENTRAR</button><div class="er" id="er"></div>
+</form>
+<div id="cfg" class="cfg" hidden><h2>Falta un paso de configuración</h2><p>El acceso de administración todavía no tiene su correo y contraseña guardados en Cloudflare. Una vez que se agreguen las variables <b>ADMIN_EMAIL</b>, <b>ADMIN_PASSWORD</b> y <b>SESSION_SECRET</b>, esta página pedirá el ingreso.</p></div>
+<div id="dash" hidden>
+<div class="tb"><div class="per" id="per"><button data-d="1">Hoy</button><button data-d="7">7 días</button><button data-d="30" class="on">30 días</button><button data-d="90">90 días</button><button data-d="365">1 año</button></div>
+<div class="live"><i></i><span id="upd">Actualizando…</span></div></div>
+<div class="kp" id="kp"></div>
+<div class="gr">
+<div class="bx full"><h3>Visitas por día</h3><p class="sb">Páginas vistas por personas reales (no cuenta robots ni imágenes).</p><div class="ch" id="chv"></div><div class="chx" id="chvx"></div></div>
+<div class="bx full"><h3>Países</h3><p class="sb">Lista completa del período: visitas, idioma que usan y descargas.</p><input class="q" id="qp" placeholder="Buscar país…"><div class="sc"><table><thead><tr><th>País</th><th>Visitas</th><th></th><th>Español / Inglés</th><th>Descargas</th><th>Apps</th></tr></thead><tbody id="tp"></tbody></table></div></div>
+<div class="bx"><h3>Idioma</h3><p class="sb">Visitas de página por idioma elegido.</p><div id="lg"></div></div>
+<div class="bx"><h3>Hoy</h3><p class="sb">Países que han entrado hoy (hora UTC).</p><div class="sc" style="max-height:260px"><table><tbody id="th"></tbody></table></div></div>
+<div class="bx full"><h3>Descargas</h3><p class="sb">Cada archivo descargado, cuántas veces y desde qué países.</p><input class="q" id="qd" placeholder="Buscar archivo…"><div class="sc"><table><thead><tr><th>Archivo</th><th>Veces</th><th></th><th>Países</th></tr></thead><tbody id="td"></tbody></table></div></div>
+<div class="bx"><h3>Páginas más vistas</h3><div class="sc"><table><tbody id="tg"></tbody></table></div></div>
+<div class="bx"><h3>Secciones más vistas</h3><p class="sb">Partes de las páginas que la gente vio en pantalla.</p><div class="sc"><table><tbody id="ts"></tbody></table></div></div>
+<div class="bx"><h3>App instalable</h3><div id="ap"></div></div>
+<div class="bx"><h3>Contador del mapa (histórico)</h3><p class="sb">Todas las solicitudes por país desde el inicio: incluye imágenes, archivos y robots.</p><div class="sc" style="max-height:320px"><table><tbody id="tm"></tbody></table></div></div>
+</div>
+<p class="nt">Los datos son anónimos: se guardan solo totales por día, país, idioma y archivo. No se guarda ningún nombre, correo ni dirección IP de los visitantes. Las visitas detalladas se registran desde <b id="ds">—</b>.</p>
+</div>
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)}, D=30, data=null, timer=null;
+  var nom; try{nom=new Intl.DisplayNames(['es'],{type:'region'})}catch(e){nom=null}
+  function pn(c){c=String(c||'').toUpperCase(); if(c==='XX'||!c)return 'Desconocido'; try{return (nom&&nom.of(c))||c}catch(e){return c}}
+  function fl(c){c=String(c||'').toUpperCase(); if(!/^[A-Z]{2}$/.test(c)||c==='XX')return '🌐'; return String.fromCodePoint(127397+c.charCodeAt(0),127397+c.charCodeAt(1))}
+  function f(n){return Number(n||0).toLocaleString('es')}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function sum(a){return a.reduce(function(s,r){return s+Number(r.n||0)},0)}
+  function show(id){['lgn','dash','cfg'].forEach(function(k){$(k).hidden=k!==id}); $('out').hidden=id!=='dash'}
+  function nombreArchivo(v){
+    if(/^[0-9a-f]{8}-[0-9a-f]{4}-/.test(v))return {g:'Imagen creada en un editor (tarjeta o volante)',t:'editor'};
+    var t=/\.pptx$/.test(v)?'PPT':/\.zip$|zip/.test(v)?'ZIP':/\.pdf/.test(v)?'PDF':'';
+    var en=/-en\.(pdf|pptx)$/.test(v);
+    return {g:v.replace(/\.pdfpage\d+$/,'.pdf'),t:t+(en?' · EN':'')};
+  }
+  function load(){
+    fetch('/api/admin/stats?dias='+D,{credentials:'same-origin',cache:'no-store'}).then(function(r){
+      if(r.status===401){show('lgn');stop();return null} if(r.status===503){show('cfg');stop();return null} return r.json();
+    }).then(function(d){ if(!d)return; data=d; show('dash'); render(); $('upd').textContent='En vivo · '+new Date().toLocaleTimeString('es'); })
+      .catch(function(){$('upd').textContent='Sin conexión, reintentando…'});
+  }
+  function start(){stop();load();timer=setInterval(function(){if(!document.hidden)load()},20000)}
+  function stop(){if(timer)clearInterval(timer);timer=null}
+  function render(){
+    var d=data, vis=sum(d.visitas_por_pais), hoyv=sum(d.visitas_hoy_por_pais), des=sum(d.descargas);
+    var lg={}; d.idioma.forEach(function(r){lg[r.valor]=r.n}); var es=lg.es||0, en=lg.en||0, tl=es+en||1;
+    var ap={}; d.app.forEach(function(r){ap[r.valor]=r.n});
+    $('ds').textContent=d.datos_desde||'—';
+    $('kp').innerHTML=[
+      ['gd',f(vis),'Visitas en el período'],['',f(hoyv),'Visitas hoy'],['',f(d.visitas_por_pais.length),'Países que visitaron'],
+      ['',f(des),'Descargas'],['',Math.round(es/tl*100)+'%','Usan español'],['',Math.round(en/tl*100)+'%','Usan inglés'],
+      ['',f(ap.instalada||0),'Apps instaladas'],['',f(sum(d.solicitudes_por_pais)),'Contador histórico']
+    ].map(function(k){return '<div class="'+k[0]+'"><b>'+k[1]+'</b><span>'+k[2]+'</span></div>'}).join('');
+    // chart: fill missing days
+    var m={}; d.visitas_por_dia.forEach(function(r){m[r.dia]=r.n}); var days=[], t=new Date(d.desde+'T00:00:00Z');
+    for(var i=0;i<d.dias;i++){var k=new Date(t.getTime()+i*864e5).toISOString().slice(0,10); days.push([k,m[k]||0])}
+    var mx=Math.max.apply(null,days.map(function(x){return x[1]}).concat([1]));
+    $('chv').innerHTML=days.map(function(x){return '<div style="height:'+(x[1]/mx*100)+'%" data-t="'+x[0].slice(5)+': '+f(x[1])+' visitas"></div>'}).join('');
+    $('chvx').innerHTML='<span>'+days[0][0]+'</span><span>'+days[days.length-1][0]+'</span>';
+    // countries
+    var L={},Dp={},A={}; d.idioma_por_pais.forEach(function(r){(L[r.pais]=L[r.pais]||{es:0,en:0})[r.valor]=r.n});
+    d.descargas_por_pais.forEach(function(r){Dp[r.pais]=r.n}); d.app_por_pais.forEach(function(r){A[r.pais]=r.n});
+    var pm=Math.max.apply(null,d.visitas_por_pais.map(function(r){return r.n}).concat([1])), qp=$('qp').value.trim().toLowerCase();
+    $('tp').innerHTML=d.visitas_por_pais.filter(function(r){return !qp||pn(r.pais).toLowerCase().indexOf(qp)>=0}).map(function(r){
+      var l=L[r.pais]||{es:0,en:0}, lt=(l.es||0)+(l.en||0)||1;
+      return '<tr><td><span class="fl">'+fl(r.pais)+'</span>'+esc(pn(r.pais))+'</td><td class="n">'+f(r.n)+'</td><td style="width:22%"><div class="br"><i style="width:'+(r.n/pm*100)+'%"></i></div></td>'+
+        '<td><div class="lgb" title="Español '+f(l.es)+' · Inglés '+f(l.en)+'"><span class="e" style="width:'+((l.es||0)/lt*100)+'%"></span><span class="u" style="width:'+((l.en||0)/lt*100)+'%"></span></div><span class="det">ES '+f(l.es)+' · EN '+f(l.en)+'</span></td>'+
+        '<td class="n">'+f(Dp[r.pais])+'</td><td class="n">'+f(A[r.pais])+'</td></tr>'}).join('')||'<tr><td colspan="6" class="det">Sin datos en este período.</td></tr>';
+    // language
+    $('lg').innerHTML='<div class="big"><div><div class="pc" style="color:#c8102e">🇪🇸 '+Math.round(es/tl*100)+'%</div><span class="det">'+f(es)+' visitas en español</span></div><div><div class="pc" style="color:#1f3d7a">🇺🇸 '+Math.round(en/tl*100)+'%</div><span class="det">'+f(en)+' visitas en inglés</span></div></div>'+
+      '<div class="lgb" style="height:14px;margin-top:16px"><span class="e" style="width:'+(es/tl*100)+'%"></span><span class="u" style="width:'+(en/tl*100)+'%"></span></div>'+
+      '<p class="det" style="margin-top:12px">Quienes usan inglés: '+(d.idioma_por_pais.filter(function(r){return r.valor==='en'}).slice(0,12).map(function(r){return fl(r.pais)+' '+esc(pn(r.pais))+' ('+f(r.n)+')'}).join(', ')||'nadie todavía')+'</p>';
+    $('th').innerHTML=d.visitas_hoy_por_pais.map(function(r){return '<tr><td><span class="fl">'+fl(r.pais)+'</span>'+esc(pn(r.pais))+'</td><td class="n">'+f(r.n)+'</td></tr>'}).join('')||'<tr><td class="det">Aún no hay visitas hoy.</td></tr>';
+    // downloads grouped
+    var G={}; d.descargas.forEach(function(r){var k=nombreArchivo(r.valor); (G[k.g]=G[k.g]||{n:0,t:k.t,p:{}}).n+=r.n});
+    d.descargas_detalle.forEach(function(r){var k=nombreArchivo(r.valor).g; if(G[k])G[k].p[r.pais]=(G[k].p[r.pais]||0)+r.n});
+    var gl=Object.keys(G).map(function(k){return [k,G[k]]}).sort(function(a,b){return b[1].n-a[1].n}), dm=gl.length?gl[0][1].n:1, qd=$('qd').value.trim().toLowerCase();
+    $('td').innerHTML=gl.filter(function(x){return !qd||x[0].toLowerCase().indexOf(qd)>=0}).map(function(x){
+      var ps=Object.keys(x[1].p).sort(function(a,b){return x[1].p[b]-x[1].p[a]});
+      return '<tr><td>'+esc(x[0])+(x[1].t?'<span class="tag">'+x[1].t+'</span>':'')+'</td><td class="n">'+f(x[1].n)+'</td><td style="width:16%"><div class="br"><i style="width:'+(x[1].n/dm*100)+'%"></i></div></td><td class="det">'+ps.slice(0,10).map(function(p){return fl(p)+' '+x[1].p[p]}).join('  ')+(ps.length>10?' …':'')+'</td></tr>'}).join('')||'<tr><td colspan="4" class="det">Sin descargas en este período.</td></tr>';
+    function simple(id,arr,lab){var mm=arr.length?arr[0].n:1; $(id).innerHTML=arr.map(function(r){return '<tr><td>'+esc(lab?lab(r.valor):r.valor)+'</td><td class="n">'+f(r.n)+'</td><td style="width:30%"><div class="br"><i style="width:'+(r.n/mm*100)+'%"></i></div></td></tr>'}).join('')||'<tr><td class="det">Sin datos.</td></tr>'}
+    simple('tg',d.paginas,function(v){return v==='/'?'Portada':v});
+    simple('ts',d.secciones);
+    $('ap').innerHTML='<table><tbody>'+[['instalada','Instalaciones'],['abierta','Aperturas como app'],['boton-tocado','Toques al botón de descarga'],['boton-visto','Veces que se vio el botón']].map(function(k){return '<tr><td>'+k[1]+'</td><td class="n">'+f(ap[k[0]])+'</td></tr>'}).join('')+'</tbody></table>'+
+      (d.app_por_pais.length?'<p class="det">Instalada en: '+d.app_por_pais.map(function(r){return fl(r.pais)+' '+esc(pn(r.pais))+' ('+r.n+')'}).join(', ')+'</p>':'');
+    $('tm').innerHTML=d.solicitudes_por_pais.map(function(r){return '<tr><td><span class="fl">'+fl(r.pais)+'</span>'+esc(pn(r.pais))+'</td><td class="n">'+f(r.n)+'</td></tr>'}).join('');
+  }
+  $('per').addEventListener('click',function(e){var b=e.target.closest('button'); if(!b)return; D=Number(b.dataset.d); [].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)}); load()});
+  $('qp').addEventListener('input',function(){data&&render()}); $('qd').addEventListener('input',function(){data&&render()});
+  $('lgn').addEventListener('submit',function(e){e.preventDefault(); $('er').textContent='';
+    fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({email:$('em').value,password:$('pw').value})})
+      .then(function(r){ if(r.ok){$('pw').value='';start()} else if(r.status===503){show('cfg')} else {$('er').textContent='Correo o contraseña incorrectos.'} })
+      .catch(function(){$('er').textContent='No se pudo conectar. Intenta de nuevo.'})});
+  $('out').addEventListener('click',function(){fetch('/api/admin/logout',{method:'POST',credentials:'same-origin'}).then(function(){stop();show('lgn')})});
+  start();
+})();
+</script>
+</body>
+</html>
