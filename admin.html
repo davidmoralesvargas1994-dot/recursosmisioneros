@@ -91,14 +91,15 @@ td.n{text-align:right;font-weight:700;white-space:nowrap}
 <div class="bx"><h3>Páginas más vistas</h3><div class="sc"><table><tbody id="tg"></tbody></table></div></div>
 <div class="bx"><h3>Secciones más vistas</h3><p class="sb">Partes de las páginas que la gente vio en pantalla.</p><div class="sc"><table><tbody id="ts"></tbody></table></div></div>
 <div class="bx"><h3>App instalable</h3><div id="ap"></div></div>
-<div class="bx"><h3>Contador del mapa (histórico)</h3><p class="sb">Todas las solicitudes por país desde el inicio: incluye imágenes, archivos y robots.</p><div class="sc" style="max-height:320px"><table><tbody id="tm"></tbody></table></div></div>
+<div class="bx"><h3>Contador público por país</h3><p class="sb">Las mismas cifras de la portada (“Usuarios de la plataforma”): historial acumulado más lo contado en tiempo real.</p><div class="sc" style="max-height:420px"><table><tbody id="tm"></tbody></table></div></div>
 </div>
 <p class="nt">Los datos son anónimos: se guardan solo totales por día, país, idioma y archivo. No se guarda ningún nombre, correo ni dirección IP de los visitantes. Las visitas detalladas se registran desde <b id="ds">—</b>.</p>
 </div>
 </main>
 <script>
 (function(){
-  var $=function(i){return document.getElementById(i)}, D=30, data=null, timer=null;
+  var $=function(i){return document.getElementById(i)}, D=30, data=null, timer=null, mapa=null;
+  var GEO='nz,us,co,ve,pe,es,mx,gb,fr,ar,kr,ro,de,cu,pl,ni,nl,bz,ca,ec,cl,bo,py,uy,br,gy,sr,pa,cr,hn,sv,gt,do,ht,pr,jm,tt,pt,it,ch,at,be,ie,dk,se,no,fi,cz,hu,gr,bg,rs,ua,md,ru,tr,ng,gh,ke,uz,za,eg,et,tz,ug,cd,ao,mz,zw,zm,mw,cm,ci,sn,rw,mg,ma,in,pk,bd,lk,np,cn,jp,ph,id,my,th,vn,kh,mm,sg,tw,hk,mn,kz,il,jo,lb,ae,sa,ir,iq,au,pg,fj,ws,to,dm,by,ee,lv,cv,sc,bq,cw,ge,al'.split(',');
   var nom; try{nom=new Intl.DisplayNames(['es'],{type:'region'})}catch(e){nom=null}
   function pn(c){c=String(c||'').toUpperCase(); if(c==='XX'||!c)return 'Desconocido'; try{return (nom&&nom.of(c))||c}catch(e){return c}}
   function fl(c){c=String(c||'').toUpperCase(); if(!/^[A-Z]{2}$/.test(c)||c==='XX')return '🌐'; return String.fromCodePoint(127397+c.charCodeAt(0),127397+c.charCodeAt(1))}
@@ -113,6 +114,7 @@ td.n{text-align:right;font-weight:700;white-space:nowrap}
     return {g:v.replace(/\.pdfpage\d+$/,'.pdf'),t:t+(en?' · EN':'')};
   }
   function load(){
+    fetch('/data/estadisticas.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(m){if(m){mapa=m; if(data)render()}}).catch(function(){});
     fetch('/api/admin/stats?dias='+D,{credentials:'same-origin',cache:'no-store'}).then(function(r){
       if(r.status===401){show('lgn');stop();return null} if(r.status===503){show('cfg');stop();return null} return r.json();
     }).then(function(d){ if(!d)return; data=d; show('dash'); render(); $('upd').textContent='En vivo · '+new Date().toLocaleTimeString('es'); })
@@ -120,6 +122,7 @@ td.n{text-align:right;font-weight:700;white-space:nowrap}
   }
   function start(){stop();load();timer=setInterval(function(){if(!document.hidden)load()},20000)}
   function stop(){if(timer)clearInterval(timer);timer=null}
+  function mapaPaises(){return (mapa.paises||[]).filter(function(p){return GEO.indexOf(p[0])>=0&&p[1]>0}).sort(function(a,b){return b[1]-a[1]})}
   function render(){
     var d=data, vis=sum(d.visitas_por_pais), hoyv=sum(d.visitas_hoy_por_pais), des=sum(d.descargas);
     var lg={}; d.idioma.forEach(function(r){lg[r.valor]=r.n}); var es=lg.es||0, en=lg.en||0, tl=es+en||1;
@@ -128,7 +131,7 @@ td.n{text-align:right;font-weight:700;white-space:nowrap}
     $('kp').innerHTML=[
       ['gd',f(vis),'Visitas en el período'],['',f(hoyv),'Visitas hoy'],['',f(d.visitas_por_pais.length),'Países que visitaron'],
       ['',f(des),'Descargas'],['',Math.round(es/tl*100)+'%','Usan español'],['',Math.round(en/tl*100)+'%','Usan inglés'],
-      ['',f(ap.instalada||0),'Apps instaladas'],['',f(sum(d.solicitudes_por_pais)),'Contador histórico']
+      ['',f(ap.instalada||0),'Apps instaladas'],['gd',mapa?f(mapa.total):'…','Usuarios de la plataforma (contador público)'],['gd',mapa?f(mapaPaises().length):'…','Países que usan la plataforma']
     ].map(function(k){return '<div class="'+k[0]+'"><b>'+k[1]+'</b><span>'+k[2]+'</span></div>'}).join('');
     // chart: fill missing days
     var m={}; d.visitas_por_dia.forEach(function(r){m[r.dia]=r.n}); var days=[], t=new Date(d.desde+'T00:00:00Z');
@@ -162,7 +165,7 @@ td.n{text-align:right;font-weight:700;white-space:nowrap}
     simple('ts',d.secciones);
     $('ap').innerHTML='<table><tbody>'+[['instalada','Instalaciones'],['abierta','Aperturas como app'],['boton-tocado','Toques al botón de descarga'],['boton-visto','Veces que se vio el botón']].map(function(k){return '<tr><td>'+k[1]+'</td><td class="n">'+f(ap[k[0]])+'</td></tr>'}).join('')+'</tbody></table>'+
       (d.app_por_pais.length?'<p class="det">Instalada en: '+d.app_por_pais.map(function(r){return fl(r.pais)+' '+esc(pn(r.pais))+' ('+r.n+')'}).join(', ')+'</p>':'');
-    $('tm').innerHTML=d.solicitudes_por_pais.map(function(r){return '<tr><td><span class="fl">'+fl(r.pais)+'</span>'+esc(pn(r.pais))+'</td><td class="n">'+f(r.n)+'</td></tr>'}).join('');
+    $('tm').innerHTML=(mapa?mapaPaises():[]).map(function(r,i){return '<tr><td class="det">'+(i+1)+'</td><td><span class="fl">'+fl(r[0])+'</span>'+esc(pn(r[0]))+'</td><td class="n">'+f(r[1])+'</td></tr>'}).join('')||'<tr><td class="det">Cargando…</td></tr>';
   }
   $('per').addEventListener('click',function(e){var b=e.target.closest('button'); if(!b)return; D=Number(b.dataset.d); [].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)}); load()});
   $('qp').addEventListener('input',function(){data&&render()}); $('qd').addEventListener('input',function(){data&&render()});
