@@ -12,7 +12,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Recursos Misioneros · Cursos bíblicos, presentaciones y material de apoyo</title>
-<script src="/i18n.js?v=66"></script>
+<script src="/i18n.js?v=67"></script>
 <meta name="description" content="Cursos bíblicos, presentaciones en PowerPoint y material de apoyo para misioneros.">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="64x64" href="/img/favicon-64.png?v=2">
@@ -1366,12 +1366,13 @@ play();})();
 .cacb{position:relative;overflow:hidden;background:radial-gradient(ellipse at 22% 45%,rgba(245,197,24,.16),transparent 55%),linear-gradient(120deg,#0d1830 0%,#13234a 55%,#0d1830 100%);color:#fff;border-top:1px solid rgba(245,197,24,.35);font-family:Outfit,system-ui,sans-serif}
 .cacb .in{max-width:1240px;margin:0 auto;padding:96px 28px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:72px;align-items:center}
 .cacb .bk{position:relative;height:520px}
-.cacb .bk:before{content:"";position:absolute;width:78%;height:70%;left:11%;top:15%;border-radius:50%;background:radial-gradient(rgba(245,197,24,.35),transparent 70%);filter:blur(30px)}
-.cacb .bk .lp{position:absolute;left:50%;top:50%;width:108%;max-width:none;height:auto;transform:translate(-44%,-50%) scale(.82);opacity:.55;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55));animation:cacbLp 9s ease-in-out infinite}
-.cacb .bk .bkimg{position:absolute;left:50%;top:50%;width:min(300px,56%);height:auto;transform:translate(-50%,-50%) rotate(-3deg);filter:drop-shadow(0 40px 50px rgba(0,0,0,.6));animation:cacbBk 9s ease-in-out infinite;z-index:2}
-@keyframes cacbBk{0%,22%{transform:translate(-50%,-50%) rotate(-3deg) scale(1)}38%,74%{transform:translate(-118%,-42%) rotate(-9deg) scale(.82)}90%,100%{transform:translate(-50%,-50%) rotate(-3deg) scale(1)}}
-@keyframes cacbLp{0%,22%{transform:translate(-44%,-50%) scale(.82);opacity:.55}38%,74%{transform:translate(-40%,-50%) scale(1);opacity:1}90%,100%{transform:translate(-44%,-50%) scale(.82);opacity:.55}}
-@media(prefers-reduced-motion:reduce){.cacb .bk .lp,.cacb .bk .bkimg{animation:none}.cacb .bk .bkimg{transform:translate(-118%,-42%) rotate(-9deg) scale(.82)}.cacb .bk .lp{transform:translate(-40%,-50%);opacity:1}}
+.cacb .bk:before{content:"";position:absolute;width:110%;height:95%;left:-5%;top:2%;border-radius:50%;background:radial-gradient(closest-side,rgba(245,197,24,.38),rgba(110,150,240,.24) 55%,transparent 100%);filter:blur(34px)}
+.cacb .bk .lp{position:absolute;right:-10%;top:12%;width:96%;max-width:none;height:auto;filter:drop-shadow(0 34px 44px rgba(0,0,0,.6));animation:cacbLp 8s ease-in-out infinite}
+.cacb .bk .bkimg{position:absolute;left:0;bottom:6%;width:min(230px,40%);height:auto;transform:rotate(-6deg);filter:drop-shadow(0 40px 50px rgba(0,0,0,.65));animation:cacbBk 7s ease-in-out infinite;z-index:2}
+.cacb .bk:after{content:"";position:absolute;left:4%;right:0;bottom:3%;height:16%;border-radius:50%;background:radial-gradient(rgba(0,0,0,.45),transparent 70%);filter:blur(14px);z-index:0}
+@keyframes cacbBk{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-10px) rotate(-5deg)}}
+@keyframes cacbLp{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.cacb .bk .lp,.cacb .bk .bkimg{animation:none}}
 .cacb .k{margin:0;font-family:'Covered By Your Grace',cursive;font-size:34px;color:#F5C518;line-height:1}
 .cacb .ey{margin:14px 0 0;font-size:14px;letter-spacing:.28em;font-weight:700;color:#9fb3e0}
 .cacb h2{margin:14px 0 0;font-size:clamp(38px,5.2vw,68px);line-height:1.02;font-weight:800;letter-spacing:-1.5px}
@@ -1388,17 +1389,24 @@ play();})();
 @media(prefers-reduced-motion:reduce){.cacb .sl .tr{animation:none}.cacb .sl{overflow-x:auto}}
 .cacb a.bt{margin-top:34px;display:inline-flex;align-items:center;gap:14px;background:#F5C518;color:#0d1830;text-decoration:none;font-weight:800;font-size:17px;letter-spacing:.2em;padding:22px 44px;border-radius:999px;box-shadow:0 18px 34px -14px rgba(245,197,24,.75);transition:transform .2s}
 .cacb a.bt:hover{transform:translateY(-2px)}
-@media(max-width:860px){.cacb .in{grid-template-columns:minmax(0,1fr);gap:40px;padding:72px 22px;text-align:center}.cacb .bk{height:360px;max-width:520px;margin:0 auto;width:100%}.cacb .bk .bkimg{width:min(200px,46%)}.cacb .bk .lp{width:96%}.cacb p.d,.cacb .sl{margin-left:auto;margin-right:auto}.cacb .sl a{flex-basis:170px}.cacb a.bt{padding:18px 30px;font-size:15px}}
+@media(max-width:860px){.cacb .in{grid-template-columns:minmax(0,1fr);gap:40px;padding:72px 22px;text-align:center}.cacb .bk{height:360px;max-width:520px;margin:0 auto;width:100%}.cacb .bk .bkimg{width:min(160px,36%)}.cacb .bk .lp{width:86%;right:0;top:12%}.cacb p.d,.cacb .sl{margin-left:auto;margin-right:auto}.cacb .sl a{flex-basis:170px}.cacb a.bt{padding:18px 30px;font-size:15px}}
+.cacb .bl{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:12px;max-width:600px}
+.cacb .bl li{position:relative;padding-left:36px;color:#dbe2f0;font-size:17.5px;line-height:1.45}
+.cacb .bl li:before{content:"";position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:#F5C518 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d1830' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
+.cacb .fn{margin:14px 0 0 6px;font-size:13px;color:#8d9bb8;letter-spacing:.02em}
+.cacb h2{font-size:clamp(36px,4.6vw,60px)}
+@media(max-width:860px){.cacb .bl{text-align:left;margin-left:auto;margin-right:auto}.cacb .fn{margin-left:0}}
 </style>
 <div class="in">
 <div class="bk"><img class="lp" src="/img/camino-laptop.webp" alt="Presentación del Camino a Cristo en un computador" loading="lazy" width="900" height="611"><img class="bkimg" src="/img/camino-libro-olivo-2.webp" alt="Portada de El Camino a Cristo" loading="lazy" width="640" height="1073"></div>
 <div class="tx">
-<p class="k">Nuevo para tu iglesia</p>
-<p class="ey">9 PRESENTACIONES</p>
-<h2 id="cacb-t">Presentaciones en PPT del <em>Camino a Cristo</em></h2>
-<p class="d">Una presentación editable para cada capítulo del libro, lista para proyectar.</p>
+<p class="k">Ideal para grupos pequeños y sermones</p>
+<p class="ey">RECURSO GRATUITO PARA LÍDERES Y MAESTROS</p>
+<h2 id="cacb-t">Enseña <em>El Camino a Cristo</em> sin pasar horas diseñando</h2>
+<ul class="bl"><li>9 presentaciones editables, una por capítulo (capítulos 1 al 9).</li><li>Se abren y editan en PowerPoint, Keynote y Google Slides.</li><li>Diseño moderno con citas bíblicas y frases clave listas para proyectar.</li></ul>
 <div class="sl" aria-hidden="true"><div class="tr"><a href="presentaciones.html#camino-a-cristo-ppt" tabindex="-1"><span>CAP. 1</span><img src="/elcaminoacristo/img/portada-1.webp" alt="" width="960" height="540"></a><a href="presentaciones.html#camino-a-cristo-ppt" tabindex="-1"><span>CAP. 2</span><img src="/elcaminoacristo/img/portada-2.webp" alt="" width="960" height="540"></a><a href="presentaciones.html#camino-a-cristo-ppt" tabindex="-1"><span>CAP. 3</span><img src="/elcaminoacristo/img/portada-3.webp" alt="" width="960" height="540"></a><a href="presentaciones.html#camino-a-cristo-ppt" tabindex="-1"><span>CAP. 4</span><img src="/elcaminoacristo/img/portada-4.webp" alt="" width="960" height="540"></a><a href="presentaciones.html#camino-a-cristo-ppt" tabindex="-1"><span>CAP. 5</span><img src="/elcaminoacristo/img/portada-5.webp" alt="" width="960" height="540"></a><a href="presentaciones.html#camino-a-cristo-ppt" tabindex="-1"><span>CAP. 6</span><img src="/elcaminoacristo/img/portada-6.webp" alt="" width="960" height="540"></a><a href="presentaciones.html#camino-a-cristo-ppt" tabindex="-1"><span>CAP. 7</span><img src="/elcaminoacristo/img/portada-7.webp" alt="" width="960" height="540"></a><a href="presentaciones.html#camino-a-cristo-ppt" tabindex="-1"><span>CAP. 8</span><img src="/elcaminoacristo/img/portada-8.webp" alt="" width="960" height="540"></a><a href="presentaciones.html#camino-a-cristo-ppt" tabindex="-1"><span>CAP. 9</span><img src="/elcaminoacristo/img/portada-9.webp" alt="" width="960" height="540"></a><a href="presentaciones.html#camino-a-cristo-ppt" tabindex="-1"><span>CAP. 1</span><img src="/elcaminoacristo/img/portada-1.webp" alt="" width="960" height="540"></a><a href="presentaciones.html#camino-a-cristo-ppt" tabindex="-1"><span>CAP. 2</span><img src="/elcaminoacristo/img/portada-2.webp" alt="" width="960" height="540"></a><a href="presentaciones.html#camino-a-cristo-ppt" tabindex="-1"><span>CAP. 3</span><img src="/elcaminoacristo/img/portada-3.webp" alt="" width="960" height="540"></a><a href="presentaciones.html#camino-a-cristo-ppt" tabindex="-1"><span>CAP. 4</span><img src="/elcaminoacristo/img/portada-4.webp" alt="" width="960" height="540"></a><a href="presentaciones.html#camino-a-cristo-ppt" tabindex="-1"><span>CAP. 5</span><img src="/elcaminoacristo/img/portada-5.webp" alt="" width="960" height="540"></a><a href="presentaciones.html#camino-a-cristo-ppt" tabindex="-1"><span>CAP. 6</span><img src="/elcaminoacristo/img/portada-6.webp" alt="" width="960" height="540"></a><a href="presentaciones.html#camino-a-cristo-ppt" tabindex="-1"><span>CAP. 7</span><img src="/elcaminoacristo/img/portada-7.webp" alt="" width="960" height="540"></a><a href="presentaciones.html#camino-a-cristo-ppt" tabindex="-1"><span>CAP. 8</span><img src="/elcaminoacristo/img/portada-8.webp" alt="" width="960" height="540"></a><a href="presentaciones.html#camino-a-cristo-ppt" tabindex="-1"><span>CAP. 9</span><img src="/elcaminoacristo/img/portada-9.webp" alt="" width="960" height="540"></a></div></div>
-<a class="bt" href="presentaciones.html#camino-a-cristo-ppt">DESCARGAR <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a>
+<a class="bt" href="presentaciones.html#camino-a-cristo-ppt">DESCARGAR GRATIS <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a>
+<p class="fn">Archivos .PPTX · Descarga directa · Sin costo</p>
 </div>
 </div>
 </section>
