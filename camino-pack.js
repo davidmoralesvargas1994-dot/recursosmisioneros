@@ -1,7 +1,7 @@
 /* Download the 9 "El Camino a Cristo" presentations as one ZIP (built in the browser). */
 (function () {
-  var F = ["1-amor-supremo", "2-cristo-nuestra-unica-esperanza", "3-un-poder-misterioso-que-convence", "4-para-obtener-la-paz-interior", "5-la-consagracion", "6-maravillas-obradas-por-la-fe", "7-como-lograr-una-magnifica-renovacion", "8-el-secreto-del-crecimiento", "9-el-gozo-de-la-colaboracion", "10-los-dos-lenguajes-de-la-providencia"];
-  var NO_EN = { "10-los-dos-lenguajes-de-la-providencia": 1 };
+  var F = ["1-amor-supremo", "2-cristo-nuestra-unica-esperanza", "3-un-poder-misterioso-que-convence", "4-para-obtener-la-paz-interior", "5-la-consagracion", "6-maravillas-obradas-por-la-fe", "7-como-lograr-una-magnifica-renovacion", "8-el-secreto-del-crecimiento", "9-el-gozo-de-la-colaboracion", "10-los-dos-lenguajes-de-la-providencia", "11-puede-el-hombre-comunicarse-con-la-divinidad", "12-que-debe-hacerse-con-la-duda", "13-la-fuente-de-regocijo-y-felicidad"];
+  var NO_EN = { "10-los-dos-lenguajes-de-la-providencia": 1, "11-puede-el-hombre-comunicarse-con-la-divinidad": 1, "12-que-debe-hacerse-con-la-duda": 1, "13-la-fuente-de-regocijo-y-felicidad": 1 };
   function en() { return (document.documentElement.lang || "").indexOf("en") === 0; }
   function T(es, e) { return en() ? e : es; }
   var CRC = (function () { var t = new Uint32Array(256); for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
@@ -37,7 +37,7 @@
     }
     Promise.all([worker(), worker(), worker()]).then(function () {
       var a = document.createElement("a"); a.href = URL.createObjectURL(zip(out));
-      a.download = E ? "Steps-to-Christ-10-PowerPoint-Presentations-RecursosMisioneros.zip" : "El-Camino-a-Cristo-10-Presentaciones-PowerPoint-RecursosMisioneros.zip";
+      a.download = E ? "Steps-to-Christ-13-PowerPoint-Presentations-RecursosMisioneros.zip" : "El-Camino-a-Cristo-13-Presentaciones-PowerPoint-RecursosMisioneros.zip";
       document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
       btn.textContent = T("✓ Descarga lista", "✓ Download ready");
       try { fetch("/api/evento", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ t: "descarga", v: "camino-a-cristo-pack.zip" }) }); } catch (x) {}
