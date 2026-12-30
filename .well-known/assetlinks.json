@@ -1,8 +1,17 @@
-[{
-  "relation": ["delegate_permission/common.handle_all_urls"],
-  "target": {
-    "namespace": "android_app",
-    "package_name": "org.recursosmisioneros.app",
-    "sha256_cert_fingerprints": ["E8:B8:95:3C:1E:93:21:17:1D:33:0B:EA:9B:B8:FB:B6:71:DA:8C:C4:12:14:4D:39:F8:F3:33:33:F5:97:C1:63"]
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "org.recursosmisioneros.app",
+      "sha256_cert_fingerprints": [
+        "E8:B8:95:3C:1E:93:21:17:1D:33:0B:EA:9B:B8:FB:B6:71:DA:8C:C4:12:14:4D:39:F8:F3:33:33:F5:97:C1:63",
+        "32:CD:47:4B:60:FE:89:A0:2F:1C:7D:37:FC:35:4E:14:61:28:EA:94:BF:75:2A:D1:F0:06:83:29:79:D9:B7:D7",
+        "7A:BD:F0:94:3A:5E:48:CC:BC:BE:BD:AE:50:6B:96:8F:12:A4:2F:D3:7B:A6:AA:61:A3:F0:34:C9:94:32:60:CE",
+        "01:66:88:BE:59:12:AD:E1:CB:2B:CF:78:FE:74:74:0F:B3:96:46:EA:D2:0F:21:BC:CF:A4:B8:DB:42:8A:05:A4"
+      ]
+    }
   }
-}]
+]
