@@ -8,6 +8,17 @@
 export async function onRequest(context) {
   const { request, env } = context;
   const url = new URL(request.url);
+
+  // One single address for Google: www.recursosmisioneros.org -> recursosmisioneros.org
+  // (same page, query kept, so printed QR codes with www keep working).
+  // Before the counter, so a visit is not counted twice.
+  if (url.hostname === "www.recursosmisioneros.org" &&
+      (request.method === "GET" || request.method === "HEAD") &&
+      !url.pathname.startsWith("/.well-known/")) {
+    url.hostname = "recursosmisioneros.org";
+    return Response.redirect(url.toString(), 301);
+  }
+
   const response = await context.next();
 
   const pais = String(request.cf?.country || "").toLowerCase();

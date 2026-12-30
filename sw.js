@@ -3,11 +3,11 @@
    - Songbook (songs, chords, scripts, images): saved at install, works offline.
    - PDFs: saved the first time they are opened, then open offline.
    - PowerPoint, video, zip, stats and contact: always online (too heavy / live data). */
-var V = "rm-2026-12-30a";
+var V = "rm-2026-12-31a";
 var CORE = "rm-core-" + V, RUN = "rm-run-" + V, PDF = "rm-pdf";
 var PRE = [
-  "/", "/index.html", "/cancionero.html", "/bosquejos.html", "/articulos.html", "/cursos.html",
-  "/presentaciones.html", "/colportaje.html", "/offline.html", "/privacidad.html",
+  "/", "/cancionero", "/bosquejos", "/articulos", "/cursos",
+  "/presentaciones", "/colportaje", "/offline", "/privacidad",
   "/i18n.js", "/manifest.webmanifest",
   "/cancionero/canciones.js", "/cancionero/canciones-2.js", "/cancionero/cancionero.js", "/cancionero/jspdf.umd.min.js",
   "/img/logo-rm.webp", "/img/icon-192.png", "/img/icon-512.png",
@@ -53,8 +53,10 @@ self.addEventListener("fetch", function (e) {
       if (r.ok) { var cp = r.clone(); caches.open(RUN).then(function (c) { c.put(u.pathname === "/" ? "/" : u.pathname, cp); }); }
       return r;
     }).catch(function () {
-      return fromCache(req).then(function (hit) { return hit || caches.match(u.pathname === "/" ? "/index.html" : u.pathname + ".html") || caches.match("/offline.html"); })
-        .then(function (hit) { return hit || caches.match("/offline.html"); });
+      // Saved copies use the clean address (/cursos); old links may still say /cursos.html
+      var limpia = u.pathname.replace(/index\.html$/, "").replace(/\.html$/, "") || "/";
+      return fromCache(req).then(function (hit) { return hit || caches.match(limpia); })
+        .then(function (hit) { return hit || caches.match("/offline"); });
     }));
     return;
   }
