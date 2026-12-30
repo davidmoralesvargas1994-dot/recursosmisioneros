@@ -1508,14 +1508,29 @@ var t=0;setInterval(function(){if(!ver||document.hidden||Date.now()<espera)retur
 .lph2 .cta a:hover{background:#FFD84D;transform:translateY(-2px)}
 @media (max-width:640px){.lph2{padding:72px 0 64px}.lph2 .sl{flex-basis:300px}.lph2 .txt{font-size:16px}}
 @media (prefers-reduced-motion:reduce){.lph2 .grp{animation-duration:240s}}
+.lph2{padding:64px 0!important;transition:padding .4s}
+.lph2.op{padding:72px 0 90px!important}
+.lph2 h2{margin-bottom:0!important}
+.lph2 .lpv{margin-top:24px;display:inline-flex;align-items:center;gap:10px;background:#F5C518;color:#0b1020;border:0;border-radius:999px;padding:16px 38px;font:800 14px Montserrat,Outfit,sans-serif;letter-spacing:.2em;cursor:pointer;box-shadow:0 14px 28px -14px rgba(245,197,24,.8);transition:transform .2s}
+.lph2 .lpv:hover{transform:translateY(-2px)}
+.lph2 .lpv svg{transition:transform .35s}
+.lph2.op .lpv svg{transform:rotate(180deg)}
+.lph2 .lpx{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s ease}
+.lph2.op .lpx{grid-template-rows:1fr}
+.lph2 .lpi{overflow:hidden;min-height:0}
+.lph2 .lpi>.txt{padding:28px 28px 0;text-align:center}
+@media(prefers-reduced-motion:reduce){.lph2 .lpx,.lph2 .lpv svg{transition:none}}
 </style>
 <div class="hd">
 <p class="kick">Serie de Conferencias</p>
 <h2 id="lph2-t">LOS PROFETAS HABLAN</h2>
-<p class="txt">7 Presentaciones editables en PowerPoint, análisis de cada conferencia y el libro de lecturas completo, listos para descargar totalmente gratis.</p>
+<button type="button" class="lpv" id="lph2-ver" aria-expanded="false" aria-controls="lph2-x">VER <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
 </div>
+<div class="lpx" id="lph2-x" inert><div class="lpi">
+<p class="txt">7 Presentaciones editables en PowerPoint, análisis de cada conferencia y el libro de lecturas completo, listos para descargar totalmente gratis.</p>
 <div class="vp"><div class="tr"><div class="grp"><a class="sl" href="/losprofetashablan/#lecturas"><img src="/losprofetashablan/img/portada-1.webp" decoding="async" alt="Portada de la lectura 1: El Conflicto de los Siglos"><span class="bd"><b>Lectura 1 — El Conflicto de los Siglos</b><small>E. G. W.</small></span></a><a class="sl" href="/losprofetashablan/#lecturas"><img src="/losprofetashablan/img/portada-2.webp" decoding="async" alt="Portada de la lectura 2: Elías, el tisbita"><span class="bd"><b>Lectura 2 — Elías, el tisbita</b><small>B. Madisha, Sudáfrica</small></span></a><a class="sl" href="/losprofetashablan/#lecturas"><img src="/losprofetashablan/img/portada-3.webp" decoding="async" alt="Portada de la lectura 3: Eliseo, receptor del Espíritu Santo"><span class="bd"><b>Lectura 3 — Eliseo, receptor del Espíritu Santo</b><small>R. De La Paz, Filipinas</small></span></a><a class="sl" href="/losprofetashablan/#lecturas"><img src="/losprofetashablan/img/portada-4.webp" decoding="async" alt="Portada de la lectura 4: Dios habla en tiempos de crisis"><span class="bd"><b>Lectura 4 — Dios habla en tiempos de crisis</b><small>D. Monterroso, Guatemala</small></span></a><a class="sl" href="/losprofetashablan/#lecturas"><img src="/losprofetashablan/img/portada-5.webp" decoding="async" alt="Portada de la lectura 5: Un corazón y un espíritu nuevos"><span class="bd"><b>Lectura 5 — Un corazón y un espíritu nuevos</b><small>W. Kang, Corea del Sur</small></span></a><a class="sl" href="/losprofetashablan/#lecturas"><img src="/losprofetashablan/img/portada-6.webp" decoding="async" alt="Portada de la lectura 6: Los mensajes de Dios en el libro de Daniel"><span class="bd"><b>Lectura 6 — Los mensajes de Dios en el libro de Daniel</b><small>D. Serban, Rumania / Alemania</small></span></a><a class="sl" href="/losprofetashablan/#lecturas"><img src="/losprofetashablan/img/portada-7.webp" decoding="async" alt="Portada de la lectura 7: Juan el Bautista"><span class="bd"><b>Lectura 7 — Juan el Bautista</b><small>T. Petkov, Bulgaria / EE. UU.</small></span></a></div><div class="grp" aria-hidden="true"><a class="sl" href="/losprofetashablan/#lecturas" tabindex="-1"><img src="/losprofetashablan/img/portada-1.webp" decoding="async" alt=""><span class="bd"><b>Lectura 1 — El Conflicto de los Siglos</b><small>E. G. W.</small></span></a><a class="sl" href="/losprofetashablan/#lecturas" tabindex="-1"><img src="/losprofetashablan/img/portada-2.webp" decoding="async" alt=""><span class="bd"><b>Lectura 2 — Elías, el tisbita</b><small>B. Madisha, Sudáfrica</small></span></a><a class="sl" href="/losprofetashablan/#lecturas" tabindex="-1"><img src="/losprofetashablan/img/portada-3.webp" decoding="async" alt=""><span class="bd"><b>Lectura 3 — Eliseo, receptor del Espíritu Santo</b><small>R. De La Paz, Filipinas</small></span></a><a class="sl" href="/losprofetashablan/#lecturas" tabindex="-1"><img src="/losprofetashablan/img/portada-4.webp" decoding="async" alt=""><span class="bd"><b>Lectura 4 — Dios habla en tiempos de crisis</b><small>D. Monterroso, Guatemala</small></span></a><a class="sl" href="/losprofetashablan/#lecturas" tabindex="-1"><img src="/losprofetashablan/img/portada-5.webp" decoding="async" alt=""><span class="bd"><b>Lectura 5 — Un corazón y un espíritu nuevos</b><small>W. Kang, Corea del Sur</small></span></a><a class="sl" href="/losprofetashablan/#lecturas" tabindex="-1"><img src="/losprofetashablan/img/portada-6.webp" decoding="async" alt=""><span class="bd"><b>Lectura 6 — Los mensajes de Dios en el libro de Daniel</b><small>D. Serban, Rumania / Alemania</small></span></a><a class="sl" href="/losprofetashablan/#lecturas" tabindex="-1"><img src="/losprofetashablan/img/portada-7.webp" decoding="async" alt=""><span class="bd"><b>Lectura 7 — Juan el Bautista</b><small>T. Petkov, Bulgaria / EE. UU.</small></span></a></div></div></div>
 <div class="cta"><a href="/losprofetashablan/#lecturas">DESCARGA LAS PRESENTACIONES</a></div>
+</div></div>
 <script>
 (function(){
   var vp=document.querySelector('.lph2 .vp'); if(!vp) return;
@@ -1536,6 +1551,7 @@ var t=0;setInterval(function(){if(!ver||document.hidden||Date.now()<espera)retur
   requestAnimationFrame(step);
 })();
 </script>
+<script>(function(){var s=document.querySelector('.lph2'),b=document.getElementById('lph2-ver');if(!s||!b)return;b.addEventListener('click',function(){var o=s.classList.toggle('op');b.setAttribute('aria-expanded',o?'true':'false');document.getElementById('lph2-x').inert=!o});})();</script>
 </section>
 
 <section class="rmcurso rmc2b" aria-label="Cursos bíblicos para compartir" aria-roledescription="carrusel">
