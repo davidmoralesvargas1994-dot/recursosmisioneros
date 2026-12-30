@@ -163,6 +163,8 @@
   var T = function (es, en) { return EN ? en : es; };
   var standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   var instalar = function () {};
+  // Inside the installed app (Google Play) the admin link is hidden: visitors do not need it
+  if (standalone) { var sinAdmin = document.createElement("style"); sinAdmin.textContent = 'a[href^="/admin"] { display: none !important; }'; document.head.appendChild(sinAdmin); }
   window.RMApp = { install: function () { instalar(); }, standalone: standalone };
   function contar(v) {
     try { var b = new Blob([JSON.stringify([{ t: "app", v: v }])], { type: "application/json" });
