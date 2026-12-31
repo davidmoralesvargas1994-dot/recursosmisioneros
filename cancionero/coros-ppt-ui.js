@@ -10,6 +10,8 @@
           title: function (x) { return x.t || x.z.replace(/^\d+ - |\.pptx$/g, ""); } }
   };
   var C = COLS.v1;
+  // Raise when the PPTX files change, so browsers and the Office viewer do not show an old copy
+  var VER = "?v=2";
   var EN = function () { return !!(window.RMI18N && window.RMI18N.en); };
   var T = function (es, en) { return EN() ? en : es; };
   var $ = function (id) { return document.getElementById(id); };
@@ -53,7 +55,7 @@
   }
   function show(n) {
     var x = C.list[n - 1]; if (!x) return; cur = x;
-    var url = base() + x.f;
+    var url = base() + x.f + VER;
     $("cpv-t").textContent = x.n + ". " + C.title(x);
     $("cpv-f").src = "https://view.officeapps.live.com/op/embed.aspx?src=" + encodeURIComponent(url);
     $("cpv-d").href = url; $("cpv-d").setAttribute("download", x.z);
@@ -107,7 +109,7 @@
     function worker() {
       if (i >= L.length) return Promise.resolve();
       var k = i++, x = L[k];
-      return fetch(b0 + x.f).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); })
+      return fetch(b0 + x.f + VER).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); })
         .then(function (b) { out[k] = { name: L.length + " Coros en PowerPoint Vol " + col.vol + " - Fondo " + fondo + " - Recursos Misioneros/" + x.z, data: new Uint8Array(b) }; })
         .catch(function () { fail++; })
         .then(function () { done++; upd(); return worker(); });
