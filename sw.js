@@ -3,7 +3,7 @@
    - Songbook (songs, chords, scripts, images): saved at install, works offline.
    - PDFs: saved the first time they are opened, then open offline.
    - PowerPoint, video, zip, stats and contact: always online (too heavy / live data). */
-var V = "rm-2027-01-01j";
+var V = "rm-2027-01-01k";
 var CORE = "rm-core-" + V, RUN = "rm-run-" + V, PDF = "rm-pdf", CFG = "rm-cfg";
 var PRE = [
   "/", "/cancionero", "/bosquejos", "/articulos", "/cursos",
