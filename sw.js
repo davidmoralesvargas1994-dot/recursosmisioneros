@@ -3,13 +3,13 @@
    - Songbook (songs, chords, scripts, images): saved at install, works offline.
    - PDFs: saved the first time they are opened, then open offline.
    - PowerPoint, video, zip, stats and contact: always online (too heavy / live data). */
-var V = "rm-2026-12-31c";
+var V = "rm-2027-01-01a";
 var CORE = "rm-core-" + V, RUN = "rm-run-" + V, PDF = "rm-pdf";
 var PRE = [
   "/", "/cancionero", "/bosquejos", "/articulos", "/cursos",
   "/presentaciones", "/colportaje", "/offline", "/privacidad",
   "/i18n.js", "/manifest.webmanifest",
-  "/cancionero/canciones.js", "/cancionero/canciones-2.js", "/cancionero/cancionero.js", "/cancionero/acordes-sonido.js", "/visor/visor-pdf.js", "/cancionero/jspdf.umd.min.js",
+  "/cancionero/canciones.js", "/cancionero/canciones-2.js", "/cancionero/cancionero.js", "/cancionero/acordes-sonido.js", "/cancionero/afinador.js", "/visor/visor-pdf.js", "/cancionero/jspdf.umd.min.js",
   "/img/logo-rm.webp", "/img/icon-192.png", "/img/icon-512.png",
   "/img/guitarra-flotante.webp", "/img/cuatro-flotante.webp", "/img/ukelele-flotante.webp",
   "/img/cancionero-hero-2.webp", "/img/cancionero-hero-2-m.webp", "/img/cancionero-portada.webp?v=2"
