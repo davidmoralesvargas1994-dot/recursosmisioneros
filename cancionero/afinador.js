@@ -1,10 +1,11 @@
-/* Tuner for guitar, Venezuelan cuatro and ukulele. The microphone is only used after a tap on the button;
+/* Tuner for guitar, Venezuelan cuatro, ukulele and violin. The microphone is only used after a tap on the button;
    the sound is analysed on the device (YIN pitch detection), never recorded or sent. Needs acordes-sonido.js for the reference notes. */
 (function (root) {
   var I = {   // MIDI notes, in the order of the strings as they are named on the instrument
     g: { es: "Guitarra", en: "Guitar", m: [40, 45, 50, 55, 59, 64], num: [6, 5, 4, 3, 2, 1] },
     c: { es: "Cuatro", en: "Cuatro", m: [57, 62, 66, 59], num: [4, 3, 2, 1] },
-    u: { es: "Ukelele", en: "Ukulele", m: [67, 60, 64, 69], num: [4, 3, 2, 1] }
+    u: { es: "Ukelele", en: "Ukulele", m: [67, 60, 64, 69], num: [4, 3, 2, 1] },
+    v: { es: "Violín", en: "Violin", m: [55, 62, 69, 76], num: [4, 3, 2, 1], hz: [140, 1000] }
   };
   var N = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"], L = ["Do", "Do#", "Re", "Re#", "Mi", "Fa", "Fa#", "Sol", "Sol#", "La", "La#", "Si"];
   // YIN: returns the frequency in Hz, or 0 when there is no clear note
@@ -21,7 +22,7 @@
   if (typeof document === "undefined") return;
   var box = document.getElementById("afinador"); if (!box) return;
   var EN = function () { return !!(root.RMI18N && root.RMI18N.en); }, T = function (a, b) { return EN() ? b : a; };
-  var ins = "g", sel = -1, ctx = null, an = null, st = null, buf = null, timer = 0, hist = [], ok = 0, last = 0, mute = 0, done = {}, starting = false;
+  var R = [65, 620], ins = "g", sel = -1, ctx = null, an = null, st = null, buf = null, timer = 0, hist = [], ok = 0, last = 0, mute = 0, done = {}, starting = false;
   try { var s0 = localStorage.getItem("rm_inst"); if (I[s0]) ins = s0; } catch (e) {}
   var css = document.createElement("style");
   css.textContent = ".afi{box-sizing:border-box;max-width:820px;margin:14px auto 26px;background:#1a1c1e;border-radius:26px;padding:26px 28px 24px;box-shadow:0 24px 48px -26px rgba(0,0,0,.7);font-family:Outfit,system-ui,sans-serif;color:#fff;text-align:left}" +
@@ -36,7 +37,7 @@
     ".afi .cab{position:relative;width:100%;max-width:380px;margin:0 auto}.afi .cab svg{display:block;width:100%}.afi .cu button{position:absolute;width:16%;min-width:44px;aspect-ratio:1;transform:translateY(-50%);border-radius:50%;background:#2f3238;font-size:21px;font-weight:800;line-height:1;padding:0;transition:background .2s}.afi .cu small{display:block;margin-top:3px;font-size:12px;font-weight:600;color:#c9ced6}" +
     ".afi .cu .iz{left:0}.afi .cu .de{right:0}.afi .cu button.on{background:#fff;color:#1a1c1e}.afi .cu button.on small{color:#4a505b}.afi .cu button.ya{background:#19d695;color:#0d1f18}.afi .cu button.ya small{color:#0d1f18}.afi .cu button.ya.on{box-shadow:0 0 0 3px #fff}" +
     ".afi .cab line.st{stroke:#d9dce1;transition:stroke .15s}.afi .cab line.st.on{stroke:#ffb340;stroke-width:4}.afi .cab line.st.ya{stroke:#19d695}.afi .cab line.st.on{animation:afiv .09s linear infinite alternate}@keyframes afiv{from{transform:translateX(-.7px)}to{transform:translateX(.7px)}}" +
-    "@media(max-width:820px){.afi{padding:22px 16px 20px;border-radius:22px}.afi .gr{display:flex;flex-direction:column;align-items:stretch;gap:0;margin-top:10px}.afi .pan{display:contents}.afi .dl{order:1;max-width:340px}.afi .di{order:2;width:100%;margin-top:0;min-height:54px}.afi .cab{order:3;margin-top:14px;max-width:360px}.afi .mic{order:4;margin-top:16px}.afi .pv{order:5}.afi h3{font-size:23px}.afi .ins button{flex-direction:column;height:86px;gap:3px;font-size:15px}.afi .ins img{height:46px}}@media (prefers-reduced-motion:reduce){.afi *{animation:none!important;transition:none!important}}";
+    "@media(max-width:820px){.afi{padding:22px 16px 20px;border-radius:22px}.afi .gr{display:flex;flex-direction:column;align-items:stretch;gap:0;margin-top:10px}.afi .pan{display:contents}.afi .dl{order:1;max-width:340px}.afi .di{order:2;width:100%;margin-top:0;min-height:54px}.afi .cab{order:3;margin-top:14px;max-width:360px}.afi .mic{order:4;margin-top:16px}.afi .pv{order:5}.afi h3{font-size:23px}.afi .ins button{flex-direction:column;height:86px;gap:3px;font-size:15px}.afi .ins img{height:46px}}@media(max-width:400px){.afi .ins{gap:6px}.afi .ins button{font-size:14px}}@media (prefers-reduced-motion:reduce){.afi *{animation:none!important;transition:none!important}}";
   document.head.appendChild(css);
   function $(s) { return box.querySelector(s); }
   // Headstocks, drawn for this site. p: [string index, side, y of the tuning peg]; nut: x of each string at the nut
@@ -46,16 +47,19 @@
     c: { img: "/img/cuatro-flotante.webp", w: ["#8b4a2b", "#4d2413"], bd: "#e2b36b", nk: "#2a1a12", kn: "crema", nut: [156, 172, 188, 204],
       d: "M148 292 L148 262 Q146 240 128 226 L128 70 Q128 44 150 44 Q164 44 168 30 Q180 38 192 30 Q196 44 210 44 Q232 44 232 70 L232 226 Q214 240 212 262 L212 292 Z", p: [[1, 0, 104], [0, 0, 184], [2, 1, 104], [3, 1, 184]] },
     u: { img: "/img/ukelele-flotante.webp", w: ["#e2b578", "#b07a3c"], bd: "#6d4420", nk: "#4a2c1a", kn: "metal", nut: [157, 172, 188, 203],
-      d: "M150 292 L150 264 Q148 244 126 224 Q134 150 118 72 Q142 74 154 48 Q180 62 206 48 Q218 74 242 72 Q226 150 234 224 Q212 244 210 264 L210 292 Z", p: [[1, 0, 104], [0, 0, 184], [2, 1, 104], [3, 1, 184]] }
+      d: "M150 292 L150 264 Q148 244 126 224 Q134 150 118 72 Q142 74 154 48 Q180 62 206 48 Q218 74 242 72 Q226 150 234 224 Q212 244 210 264 L210 292 Z", p: [[1, 0, 104], [0, 0, 184], [2, 1, 104], [3, 1, 184]] },
+    v: { img: "/img/violin-flotante.svg", w: ["#c8662a", "#6f2a0c"], bd: "#e9a765", nk: "#17171a", kn: "ebano", hw: 32, sx: 13, nut: [162, 174, 186, 198],
+      d: "M156 292 L154 262 L146 92 Q146 78 138 68 Q130 48 146 32 Q160 20 180 20 Q200 20 214 32 Q230 48 222 68 Q214 78 214 92 L206 262 L204 292 Z", p: [[1, 0, 118], [0, 0, 196], [2, 1, 118], [3, 1, 196]] }
   };
   function head(k) {
     var h = H[k], o = '<svg viewBox="0 0 360 330" aria-hidden="true"><defs><linearGradient id="afw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + h.w[0] + '"/><stop offset="1" stop-color="' + h.w[1] + '"/></linearGradient><linearGradient id="afm" x1="0" y1="0" x2="0" y2="1">' +
-      (h.kn === "metal" ? '<stop offset="0" stop-color="#7d8791"/><stop offset=".45" stop-color="#f4f7f9"/><stop offset="1" stop-color="#59626c"/>' : '<stop offset="0" stop-color="#d8c7a4"/><stop offset=".45" stop-color="#fffaf0"/><stop offset="1" stop-color="#a8956f"/>') + "</linearGradient></defs>";
-    h.p.forEach(function (p) { var x = p[1] ? 236 : 124, s = p[1] ? 1 : -1; o += '<rect x="' + (s > 0 ? x - 8 : x - 16) + '" y="' + (p[2] - 4) + '" width="24" height="8" fill="url(#afm)"/><rect x="' + (s > 0 ? x + 14 : x - 38) + '" y="' + (p[2] - 16) + '" width="24" height="32" rx="' + (h.kn === "metal" ? 11 : 7) + '" fill="url(#afm)"/>'; });
-    o += '<path d="' + h.d + '" fill="url(#afw)" stroke="' + h.bd + '" stroke-width="4" stroke-linejoin="round"/><g fill="none" stroke="#000" stroke-opacity=".1" stroke-width="2"><path d="M150 70 Q146 150 154 226M168 60 Q172 150 168 240M192 60 Q188 160 194 240M212 72 Q216 150 206 226"/></g>';
+      (h.kn === "ebano" ? '<stop offset="0" stop-color="#5b5b63"/><stop offset=".4" stop-color="#8b8b95"/><stop offset="1" stop-color="#26262b"/>' : h.kn === "metal" ? '<stop offset="0" stop-color="#7d8791"/><stop offset=".45" stop-color="#f4f7f9"/><stop offset="1" stop-color="#59626c"/>' : '<stop offset="0" stop-color="#d8c7a4"/><stop offset=".45" stop-color="#fffaf0"/><stop offset="1" stop-color="#a8956f"/>') + "</linearGradient></defs>";
+    if (h.hw) h.p.forEach(function (p) { var s = p[1] ? 1 : -1, x = 180 + s * h.hw, y = p[2]; o += '<path d="M' + (x - s * 8) + " " + (y - 5) + "L" + (x + s * 26) + " " + (y - 7) + "L" + (x + s * 26) + " " + (y + 7) + "L" + (x - s * 8) + " " + (y + 5) + 'Z" fill="url(#afm)"/><ellipse cx="' + (x + s * 38) + '" cy="' + y + '" rx="15" ry="19" fill="url(#afm)"/><circle cx="' + (x + s * 54) + '" cy="' + y + '" r="3.5" fill="#e9c98f"/>'; });
+    else h.p.forEach(function (p) { var x = p[1] ? 236 : 124, s = p[1] ? 1 : -1; o += '<rect x="' + (s > 0 ? x - 8 : x - 16) + '" y="' + (p[2] - 4) + '" width="24" height="8" fill="url(#afm)"/><rect x="' + (s > 0 ? x + 14 : x - 38) + '" y="' + (p[2] - 16) + '" width="24" height="32" rx="' + (h.kn === "metal" ? 11 : 7) + '" fill="url(#afm)"/>'; });
+    o += '<path d="' + h.d + '" fill="url(#afw)" stroke="' + h.bd + '" stroke-width="4" stroke-linejoin="round"/>' + (h.hw ? '<path d="M160 88 L200 88 L196 262 L164 262 Z" fill="#2a0f04"/><g fill="none" stroke="#3d1505" stroke-opacity=".75" stroke-width="3" stroke-linecap="round"><path d="M180 66 Q158 66 158 50 Q158 36 172 36 Q184 36 184 47 Q184 55 175 55"/><path d="M180 66 Q202 66 202 50 Q202 36 190 34"/></g>' : '<g fill="none" stroke="#000" stroke-opacity=".1" stroke-width="2"><path d="M150 70 Q146 150 154 226M168 60 Q172 150 168 240M192 60 Q188 160 194 240M212 72 Q216 150 206 226"/></g>');
     var a = h.nut[0] - 8, z = h.nut[h.nut.length - 1] + 8;
     o += '<rect x="' + a + '" y="284" width="' + (z - a) + '" height="46" fill="' + h.nk + '"/><rect x="' + (a - 2) + '" y="276" width="' + (z - a + 4) + '" height="9" rx="2" fill="#f6f0e0"/>';
-    h.p.slice().sort(function (p, q) { return p[0] - q[0]; }).forEach(function (p) { var x = p[1] ? 222 : 138, n = h.nut[p[0]], w = k === "g" ? 3 - p[0] * .34 : 2.4; o += '<g><line class="st" data-t="' + p[0] + '" x1="' + x + '" y1="' + p[2] + '" x2="' + n + '" y2="278" stroke-width="' + w + '"/><line class="st" data-t="' + p[0] + '" x1="' + n + '" y1="278" x2="' + n + '" y2="330" stroke-width="' + w + '"/></g><circle cx="' + x + '" cy="' + p[2] + '" r="9.5" fill="url(#afm)" stroke="#000" stroke-opacity=".35"/><circle cx="' + x + '" cy="' + p[2] + '" r="4" fill="#000" fill-opacity=".28"/>'; });
+    h.p.slice().sort(function (p, q) { return p[0] - q[0]; }).forEach(function (p) { var x = 180 + (p[1] ? 1 : -1) * (h.sx || 42), n = h.nut[p[0]], w = k === "g" ? 3 - p[0] * .34 : 2.4; o += '<g><line class="st" data-t="' + p[0] + '" x1="' + x + '" y1="' + p[2] + '" x2="' + n + '" y2="278" stroke-width="' + w + '"/><line class="st" data-t="' + p[0] + '" x1="' + n + '" y1="278" x2="' + n + '" y2="330" stroke-width="' + w + '"/></g><circle cx="' + x + '" cy="' + p[2] + '" r="' + (h.hw ? 5 : 9.5) + '" fill="url(#afm)" stroke="#000" stroke-opacity=".35"/><circle cx="' + x + '" cy="' + p[2] + '" r="4" fill="#000" fill-opacity=".28"/>'; });
     return o + "</svg>";
   }
   function dial() {
@@ -98,7 +102,7 @@
   }
   function tick() {
     if (!an || Date.now() < mute) return;
-    an.getFloatTimeDomainData(buf); var f = detect(buf, ctx.sampleRate, 65, 620), now = Date.now();
+    an.getFloatTimeDomainData(buf); var f = detect(buf, ctx.sampleRate, (I[ins].hz || R)[0], (I[ins].hz || R)[1]), now = Date.now();
     if (!f) { if (now - last > 1500) { hist = []; ok = 0; if ($(".pan").classList.contains("oye")) idle(); } if (now - last > 120000) stop(); return; }
     last = now; hist.push(69 + 12 * Math.log(f / 440) / Math.LN2); if (hist.length > 5) hist.shift(); if (hist.length < 3) return;
     var n = hist.slice().sort(function (a, b) { return a - b; })[hist.length >> 1], M = I[ins].m, k = sel;

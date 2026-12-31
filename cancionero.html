@@ -299,7 +299,7 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 <div class="cpsel"><p class="lb"><span class="ic">🎨</span><span><b>Elige el fondo</b> de las diapositivas</span></p><div class="cpbg" role="group" aria-label="Fondo de las diapositivas"><button type="button" data-bg="oscuro"><img src="/img/coros-ppt-oscuro-1.webp" alt="" width="1200" height="675"><span>Fondo oscuro</span><i class="ck">✓</i></button><button type="button" data-bg="claro"><img src="/img/coros-ppt-claro-1.webp" alt="" width="1200" height="675"><span>Fondo claro</span><i class="ck">✓</i></button></div><button type="button" class="all" id="cpv-all">⬇ <span>Descargar los 205</span></button></div>
 <div class="bd">
 <div class="ls"><input type="search" id="cpv-q" placeholder="Busca un coro por nombre o número" autocomplete="off"><p class="c" id="cpv-c" data-no-i18n></p><div class="l" id="cpv-l" data-no-i18n></div></div>
-<div class="vw"><div class="vh"><button type="button" class="bk" id="cpv-b">← Lista</button><b id="cpv-t" data-no-i18n></b><a class="dl" id="cpv-d" href="#" download>Descargar este coro</a></div><iframe id="cpv-f" title="Vista previa del coro" src="about:blank" allowfullscreen></iframe></div>
+<div class="vw"><div class="vh"><button type="button" class="bk" id="cpv-b">← Lista</button><b id="cpv-t" data-no-i18n></b><button type="button" class="pl" id="cpv-p" data-no-i18n></button><a class="dl" id="cpv-d" href="#" download>Descargar este coro</a></div><div id="cpv-f" class="ds" tabindex="0" data-no-i18n></div></div>
 </div>
 </div>
 </div>
@@ -495,13 +495,26 @@ setInterval(function(){var n=Date.now(),a=document.activeElement;if(over||!seen|
 .cpv .vh b{flex:1;font:700 16px Outfit,system-ui,sans-serif;color:#0d1830;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cpv .vh .bk{display:none;border:0;background:#eef1f6;border-radius:999px;padding:8px 12px;font:600 14px Outfit,system-ui,sans-serif;cursor:pointer}
 .cpv .vh .dl{flex:0 0 auto;background:#4e9a58;color:#fff;text-decoration:none;font:700 14px Outfit,system-ui,sans-serif;padding:9px 14px;border-radius:10px}
-.cpv .vw iframe{flex:1;width:100%;border:0;background:#0f182e}
+.cpv .ds{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:14px;background:#e9ecf2;outline:0}
+.cpv .ds>button{display:block;width:100%;max-width:820px;margin:0 auto 14px;padding:0;border:0;border-radius:12px;overflow:hidden;cursor:pointer;box-shadow:0 10px 24px -14px rgba(13,24,48,.6);background:none}
+.cpv .ds>button:focus-visible{outline:3px solid #2b4c9b;outline-offset:2px}
+.cpv .ds svg,.cps svg{display:block;width:100%;height:auto;font-family:Arial,Helvetica,Arimo,sans-serif}
+.cpv .ds .nt{margin:0;text-align:center;color:#56607a;font:500 14px Outfit,system-ui,sans-serif}
+.cpv .vh .pl{flex:0 0 auto;border:0;background:#0f182e;color:#fff;font:700 14px Outfit,system-ui,sans-serif;padding:10px 14px;border-radius:10px;cursor:pointer}
+.cps{position:fixed;inset:0;z-index:10060;display:flex;align-items:center;justify-content:center;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.cps[hidden]{display:none}
+.cps svg{width:min(100vw,177.78vh);width:min(100vw,177.78dvh);max-height:100%}
+.cps button{position:absolute;border:0;border-radius:50%;width:48px;height:48px;background:rgba(15,24,46,.72);color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 0 1.5px rgba(255,255,255,.35);transition:opacity .3s}
+.cps .xx{top:calc(12px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right))}
+.cps .aa{left:calc(12px + env(safe-area-inset-left));bottom:calc(12px + env(safe-area-inset-bottom))}.cps .bb{left:calc(72px + env(safe-area-inset-left));bottom:calc(12px + env(safe-area-inset-bottom))}
+.cps button[disabled]{opacity:.35}.cps.quiet button{opacity:0}.cps.quiet{cursor:none}
+.cps button:focus-visible{outline:3px solid #F5C518;outline-offset:2px;opacity:1}
 .cpv:not(.sel) .vw{visibility:hidden}
 @media(max-width:899px){
 .cpv{padding:0}.cpv .bx{height:100%;border-radius:0}
 .cpv .bd{grid-template-columns:1fr}
 .cpv .vw{display:none}.cpv.sel .ls{display:none}.cpv.sel .vw{display:flex;visibility:visible}
-.cpv .vh .bk{display:inline-block}
+.cpv .vh{flex-wrap:wrap;gap:8px}.cpv .vh .bk{display:inline-block}.cpv .vh b{flex:1 1 60%}.cpv .vh .pl,.cpv .vh .dl{flex:1 1 0;text-align:center;white-space:nowrap}.cpv .ds{padding:10px}
 .cpp .in{grid-template-columns:minmax(0,1fr)}.cpp .cv{width:240px;margin:0 auto}
 }
 
@@ -634,10 +647,10 @@ setInterval(function(){var n=Date.now(),a=document.activeElement;if(over||!seen|
 <script src="/cancionero/canciones-2.js?v=1"></script>
 <script src="/cancionero/coros-ppt.js?v=1"></script>
 <script src="/cancionero/coros-ppt-2.js?v=1"></script>
-<script src="/cancionero/coros-ppt-ui.js?v=9"></script>
+<script src="/cancionero/coros-ppt-ui.js?v=20"></script>
 <script src="/visor/visor-pdf.js?v=1" defer></script>
-<script src="/cancionero/acordes-sonido.js?v=1"></script>
-<script src="/cancionero/afinador.js?v=2"></script>
+<script src="/cancionero/acordes-sonido.js?v=3"></script>
+<script src="/cancionero/afinador.js?v=3"></script>
 <script src="/cancionero/cancionero.js?v=13"></script>
 <script defer src="/rm-stats.js?v=20261225a"></script>
 </body>

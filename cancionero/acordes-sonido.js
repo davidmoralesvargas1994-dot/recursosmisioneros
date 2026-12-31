@@ -8,7 +8,8 @@
   var I = {
     g: { m: [40, 45, 50, 55, 59, 64], t: 4.2, br: 0.24, lp: 0.42, pk: 0.17, sp: 0.032, len: 3.6, body: [[105, 2.2, 5], [205, 2.5, 4], [420, 1.6, 2]] },
     c: { m: [57, 62, 66, 59], t: 3.6, br: 0.28, lp: 0.5, pk: 0.24, sp: 0.024, len: 2.8, body: [[215, 2.4, 6], [420, 2, 4], [900, 1.4, 2]] },
-    u: { m: [67, 60, 64, 69], t: 3, br: 0.3, lp: 0.55, pk: 0.28, sp: 0.026, len: 2.4, body: [[270, 2.4, 6], [540, 2, 4], [1100, 1.4, 2]] }
+    u: { m: [67, 60, 64, 69], t: 3, br: 0.3, lp: 0.55, pk: 0.28, sp: 0.026, len: 2.4, body: [[270, 2.4, 6], [540, 2, 4], [1100, 1.4, 2]] },
+    v: { m: [55, 62, 69, 76], t: 3.4, br: 0.22, lp: 0.4, pk: 0.14, sp: 0.03, len: 2.8, body: [[280, 2.6, 5], [460, 2.2, 4], [2400, 1.2, 3]] }   // open strings for the tuner
   };
   function string(out, sr, at, midi, q, seed, vol) {
     var f = 440 * Math.pow(2, (midi - 69) / 12), P = sr / f, S = q.br;
@@ -76,5 +77,5 @@
       return true;
     } catch (e) { return false; }
   }
-  root.RMSonido = { play: play, stop: stop, render: render, ok: !!(root.AudioContext || root.webkitAudioContext), cuerdas: { g: I.g.m, c: I.c.m, u: I.u.m } };
+  root.RMSonido = { play: play, stop: stop, render: render, ok: !!(root.AudioContext || root.webkitAudioContext), cuerdas: { g: I.g.m, c: I.c.m, u: I.u.m, v: I.v.m } };
 })(typeof window !== "undefined" ? window : globalThis);
