@@ -42,8 +42,8 @@
   function $(s) { return box.querySelector(s); }
   // Headstocks (photos). p: [string index, side, y of the tuning peg]; s: x,y of each string at the peg and at the nut. Units: 360 x 549
   var H = {
-    g: { img: "/img/guitarra-flotante.webp", ph: "/img/afinador-guitarra.webp?v=1", p: [[2, 0, 177], [1, 0, 273], [0, 0, 367], [3, 1, 177], [4, 1, 273], [5, 1, 367]],
-      s: [[108.8, 382.9, 112.9, 489.8], [108.8, 283.5, 139.5, 489.8], [103.9, 184.5, 166.5, 489.8], [256.5, 184.5, 193.5, 489.8], [252.0, 283.5, 220.5, 489.8], [250.9, 383.6, 246.4, 489.8]] },
+    g: { img: "/img/guitarra-flotante.webp", ph: "/img/afinador-guitarra.webp?v=2", p: [[2, 0, 177], [1, 0, 273], [0, 0, 367], [3, 1, 177], [4, 1, 273], [5, 1, 367]],
+      s: [[110.2, 384.4, 118.1, 489.8], [109.9, 284.2, 142.9, 489.8], [104.6, 184.5, 166.1, 489.8], [255.0, 184.5, 190.1, 489.8], [251.2, 283.5, 212.6, 489.8], [249.4, 384.8, 234.8, 489.8]] },
     c: { img: "/img/cuatro-flotante.webp", ph: "/img/afinador-cuatro.webp?v=1", p: [[1, 0, 178], [0, 0, 306], [2, 1, 178], [3, 1, 306]],
       s: [[138.0, 315.0, 136.9, 463.1], [138.4, 185.6, 163.5, 463.1], [217.1, 185.6, 191.6, 463.1], [216.8, 318.8, 218.2, 463.1]] },
     u: { img: "/img/ukelele-flotante.webp", ph: "/img/afinador-ukelele.webp?v=1", p: [[1, 0, 183], [0, 0, 302], [2, 1, 183], [3, 1, 302]],
