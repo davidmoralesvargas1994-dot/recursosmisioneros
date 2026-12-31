@@ -3,12 +3,12 @@
    - Songbook (songs, chords, scripts, images): saved at install, works offline.
    - PDFs: saved the first time they are opened, then open offline.
    - PowerPoint, video, zip, stats and contact: always online (too heavy / live data). */
-var V = "rm-2027-01-01p";
+var V = "rm-2027-01-01q";
 var CORE = "rm-core-" + V, RUN = "rm-run-" + V, PDF = "rm-pdf", CFG = "rm-cfg";
 var PRE = [
   "/", "/cancionero", "/bosquejos", "/articulos", "/cursos",
   "/presentaciones", "/colportaje", "/offline", "/privacidad",
-  "/i18n.js", "/avisos.js?v=3", "/img/aviso-icono.png", "/manifest.webmanifest",
+  "/i18n.js", "/avisos.js?v=4", "/img/aviso-icono.png", "/manifest.webmanifest",
   "/cancionero/canciones.js", "/cancionero/canciones-2.js", "/cancionero/cancionero.js", "/cancionero/acordes-sonido.js", "/cancionero/afinador.js", "/visor/visor-pdf.js?v=2", "/cancionero/coros-ppt.js?v=1", "/cancionero/coros-ppt-2.js?v=1", "/cancionero/coros-ppt-ui.js?v=20", "/cancionero/coros-diapos.js?v=1", "/img/coros-logo-oscuro.webp", "/img/coros-logo-claro.webp", "/cancionero/jspdf.umd.min.js",
   "/img/logo-rm.webp", "/img/icon-192.png", "/img/icon-512.png",
   "/img/guitarra-flotante.webp", "/img/cuatro-flotante.webp", "/img/ukelele-flotante.webp", "/img/violin-flotante.webp", "/img/afinador-guitarra.webp?v=2", "/img/afinador-cuatro.webp?v=1", "/img/afinador-ukelele.webp?v=1", "/img/afinador-violin.webp?v=1",
