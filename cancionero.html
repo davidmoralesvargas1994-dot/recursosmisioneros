@@ -11,7 +11,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cancionero misionero · Evangeliza con la música · Recursos Misioneros</title>
-<script src="/i18n.js?v=75"></script>
+<script src="/i18n.js?v=76"></script>
 <meta name="description" content="Más de 340 cantos cristianos con letra y acordes. Cambia el tono de cada canción y descárgala en PDF, o descarga el cancionero completo.">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="64x64" href="/img/favicon-64.png?v=2">
@@ -280,7 +280,24 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 </div>
 </div>
 
-<section id="guia-acordes" class="cng" aria-labelledby="cng-t">
+<div class="cngc" id="cngc" role="group" aria-roledescription="carrusel" aria-label="Guías visuales de acordes">
+<style>
+.cngc{position:relative;display:grid;background:#f7f6f1;overflow:hidden;overflow:clip}
+.cngc>.cng{grid-area:1/1;padding-top:28px;padding-bottom:46px;min-width:0;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateX(28px);transition:opacity .45s ease,transform .45s ease,visibility 0s .45s}
+.cngc>.cng>.in{flex:1;width:100%;box-sizing:border-box}
+.cngc>.cng.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s ease}
+.cngc>.cf{position:absolute;inset:0;pointer-events:none;z-index:4}
+.cngc .cf>div{position:relative;max-width:1144px;height:100%;margin:0 auto}
+.cngc .cf button{pointer-events:auto;cursor:pointer;border:0}
+.cngc .cf .pv,.cngc .cf .nx{position:absolute;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#0f182e;color:#fff;box-shadow:0 8px 20px -6px rgba(15,24,46,.6)}
+.cngc .cf .pv{left:0}.cngc .cf .nx{right:0}.cngc .cf .pv:hover,.cngc .cf .nx:hover{background:#24507a}
+.cngc .cf button:focus-visible{outline:3px solid #24507a;outline-offset:3px}
+.cngc .dt{position:absolute;left:0;right:0;bottom:4px;display:flex;justify-content:center;gap:2px}
+.cngc .dt button{width:34px;height:34px;background:none;padding:0}.cngc .dt button:before{content:"";display:block;width:10px;height:10px;margin:0 auto;border-radius:9px;background:#c5bda3;transition:width .25s,background .25s}.cngc .dt button[aria-current=true]:before{width:26px;background:#0f182e}
+@media(max-width:860px){.cngc .cf .pv,.cngc .cf .nx{top:150px;width:40px;height:40px;margin-top:0}.cngc .cf .pv{left:4px}.cngc .cf .nx{right:4px}}
+@media (prefers-reduced-motion:reduce){.cngc>.cng,.cngc>.cng.on{transition:none;transform:none}}
+</style>
+<section id="guia-acordes" class="cng on" aria-labelledby="cng-t">
 <div class="in">
 <div>
 <p class="m">Complemento del cancionero · PDF</p>
@@ -315,6 +332,21 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 <div class="im" aria-hidden="true"><img class="cu" src="/img/ukelele-flotante.webp" alt="" width="250" height="700"><img class="b" src="/img/guia-ukelele-pagina.webp" alt="" width="800" height="1131" loading="lazy"><img class="a" src="/img/guia-ukelele-portada.webp" alt="" width="800" height="1131" loading="lazy"></div>
 </div>
 </section>
+<div class="cf"><div><button type="button" class="pv" aria-label="Guía anterior"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="nx" aria-label="Guía siguiente"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="dt"><button type="button" aria-label="Guitarra" aria-current="true"></button><button type="button" aria-label="Cuatro venezolano"></button><button type="button" aria-label="Ukelele"></button></div></div></div>
+<script>
+/* Chord guides carousel: next every 3 s; waits while the pointer is on the buttons or the keyboard is in it, a PDF is open or it is off screen */
+(function(){var c=document.getElementById("cngc"),S=c.querySelectorAll(".cng"),D=c.querySelectorAll(".dt button"),k=0,hold=0,over=false,seen=true;
+function go(n){k=(n+S.length)%S.length;S.forEach(function(s,i){s.classList.toggle("on",i===k)});D.forEach(function(d,i){d.setAttribute("aria-current",i===k)})}
+function user(n){go(n);hold=Date.now()+8000}
+c.querySelector(".pv").onclick=function(){user(k-1)};c.querySelector(".nx").onclick=function(){user(k+1)};D.forEach(function(d,i){d.onclick=function(){user(i)}});
+c.querySelectorAll(".bt2").forEach(function(b){b.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse")over=true});b.addEventListener("pointerleave",function(){over=false})});
+var x0=null,y0;c.addEventListener("touchstart",function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});c.addEventListener("touchend",function(e){if(x0===null)return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)user(k+(dx<0?1:-1))},{passive:true});
+if("IntersectionObserver"in window)new IntersectionObserver(function(e){seen=e[0].isIntersecting}).observe(c);
+function hash(){S.forEach(function(s,i){if("#"+s.id===location.hash)user(i)})}addEventListener("hashchange",hash);hash();
+var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,last=Date.now();
+setInterval(function(){var n=Date.now(),v=document.querySelector(".vpdf:not([hidden])");if(rm||over||!seen||document.hidden||v||n<hold||c.contains(document.activeElement)&&document.activeElement.matches(":focus-visible")){last=n;return}if(n-last>=2950){last=n;go(k+1)}},100)})();
+</script>
+</div>
 
 <section id="indice" class="cni" aria-labelledby="cni-t">
 <div class="in">
@@ -578,7 +610,7 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 <script src="/cancionero/coros-ppt-ui.js?v=9"></script>
 <script src="/visor/visor-pdf.js?v=1" defer></script>
 <script src="/cancionero/acordes-sonido.js?v=1"></script>
-<script src="/cancionero/afinador.js?v=1"></script>
+<script src="/cancionero/afinador.js?v=2"></script>
 <script src="/cancionero/cancionero.js?v=12"></script>
 <script defer src="/rm-stats.js?v=20261225a"></script>
 </body>
