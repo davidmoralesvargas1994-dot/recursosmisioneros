@@ -400,12 +400,12 @@ img{max-width:100%;display:block}
     var libro = datos.b[primero.h[0]][1];
     var html = '<p class="rec">Para «' + esc(texto) + '» te recomendamos la colección <b>' + esc(mejorFam) + '</b>' + (libro !== mejorFam ? ' (' + esc(libro.split(" · ")[1]) + ')' : '') + '. La historia más cercana es <b>' + esc(primero.h[2]) + '</b>.</p><div class="grid">';
     top.forEach(function (x, i) {
-      var h = x.h, slug = datos.b[h[0]][0], pdf = RUTA + slug + ".pdf";
+      var h = x.h, slug = datos.b[h[0]][0], pdf = RUTA + slug + ".pdf?v=2";
       html += '<article class="card' + (i === 0 ? ' top' : '') + '"><img src="' + RUTA + slug + '.webp" alt="" loading="lazy"><div class="tx">' +
         '<span class="tag">' + (i === 0 ? 'Más cercana · ' : '') + esc(datos.b[h[0]][1]) + '</span>' +
         '<h3>' + esc(h[2]) + '</h3>' +
         '<span class="meta">' + (h[3] ? esc(h[3]) + ' · ' : '') + 'página ' + h[1] + '</span>' +
-        '<div class="acc"><a class="ab" href="' + pdf + '#page=' + h[1] + '" target="_blank" rel="noopener">LEER LA HISTORIA</a><a class="de" href="' + pdf + '?descargar=1" download>DESCARGAR PDF</a></div>' +
+        '<div class="acc"><a class="ab" href="' + pdf + '#page=' + h[1] + '" target="_blank" rel="noopener">LEER LA HISTORIA</a><a class="de" href="' + pdf + '&amp;descargar=1" download>DESCARGAR PDF</a></div>' +
         '</div></article>';
     });
     res.innerHTML = html + '</div>';
@@ -536,7 +536,7 @@ var lista = document.getElementById("lista");
 var grupoActual = null;
 
 LIBROS.forEach(function (l) {
-  var pdf = RUTA + l[0] + ".pdf", portada = RUTA + l[0] + ".webp";
+  var pdf = RUTA + l[0] + ".pdf?v=2", portada = RUTA + l[0] + ".webp";
   var s = document.createElement("a");
   s.className = "slide"; s.href = pdf; s.target = "_blank"; s.rel = "noopener";
   s.innerHTML = '<img alt="" decoding="async"><div class="tx"><b></b><small></small></div>';
@@ -562,7 +562,7 @@ LIBROS.forEach(function (l) {
   row.querySelector("b").textContent = l[1];
   row.querySelector("small").textContent = l[2] + " · PDF · " + l[3];
   var v = row.querySelector("a.ver"); v.href = pdf; v.setAttribute("aria-label", "Ver en línea: " + l[1]);
-  var d = row.querySelector("a.dl"); d.href = pdf + "?descargar=1"; d.setAttribute("download", l[0] + ".pdf"); d.setAttribute("aria-label", "Descargar PDF: " + l[1]);
+  var d = row.querySelector("a.dl"); d.href = pdf + "&descargar=1"; d.setAttribute("download", l[0] + ".pdf"); d.setAttribute("aria-label", "Descargar PDF: " + l[1]);
   lista.appendChild(row);
 });
 
@@ -621,5 +621,6 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-whatsapp]"), funct
 })();
 </script>
 <script defer src="/rm-stats.js?v=20261225a"></script>
+<script src="/visor/visor-pdf.js?v=2" defer></script>
 </body>
 </html>

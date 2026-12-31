@@ -23,7 +23,9 @@ export async function onRequest(context) {
 
   const pais = String(request.cf?.country || "").toLowerCase();
   // Counted before the PDF download rule so downloads add up too.
-  if (env.DB && /^[a-z]{2}$/.test(pais) && pais !== "xx") {
+  // The PDF reader asks for a file in pieces: only the first piece counts.
+  const pieza = /^bytes=[1-9]/.test(request.headers.get("range") || "");
+  if (env.DB && !pieza && /^[a-z]{2}$/.test(pais) && pais !== "xx") {
     context.waitUntil(
       env.DB.prepare("INSERT INTO visitas (pais, visitas) VALUES (?1, 1) ON CONFLICT(pais) DO UPDATE SET visitas = visitas + 1")
         .bind(pais).run().catch(() => {})
