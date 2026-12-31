@@ -3,12 +3,12 @@
    - Songbook (songs, chords, scripts, images): saved at install, works offline.
    - PDFs: saved the first time they are opened, then open offline.
    - PowerPoint, video, zip, stats and contact: always online (too heavy / live data). */
-var V = "rm-2027-01-01i";
-var CORE = "rm-core-" + V, RUN = "rm-run-" + V, PDF = "rm-pdf";
+var V = "rm-2027-01-01j";
+var CORE = "rm-core-" + V, RUN = "rm-run-" + V, PDF = "rm-pdf", CFG = "rm-cfg";
 var PRE = [
   "/", "/cancionero", "/bosquejos", "/articulos", "/cursos",
   "/presentaciones", "/colportaje", "/offline", "/privacidad",
-  "/i18n.js", "/manifest.webmanifest",
+  "/i18n.js", "/avisos.js?v=1", "/img/aviso-icono.png", "/manifest.webmanifest",
   "/cancionero/canciones.js", "/cancionero/canciones-2.js", "/cancionero/cancionero.js", "/cancionero/acordes-sonido.js", "/cancionero/afinador.js", "/visor/visor-pdf.js?v=2", "/cancionero/coros-ppt.js?v=1", "/cancionero/coros-ppt-2.js?v=1", "/cancionero/coros-ppt-ui.js?v=20", "/cancionero/coros-diapos.js?v=1", "/img/coros-logo-oscuro.webp", "/img/coros-logo-claro.webp", "/cancionero/jspdf.umd.min.js",
   "/img/logo-rm.webp", "/img/icon-192.png", "/img/icon-512.png",
   "/img/guitarra-flotante.webp", "/img/cuatro-flotante.webp", "/img/ukelele-flotante.webp", "/img/violin-flotante.webp", "/img/afinador-guitarra.webp?v=2", "/img/afinador-cuatro.webp?v=1", "/img/afinador-ukelele.webp?v=1", "/img/afinador-violin.webp?v=1",
@@ -21,7 +21,7 @@ self.addEventListener("install", function (e) {
 });
 self.addEventListener("activate", function (e) {
   e.waitUntil(caches.keys().then(function (ks) {
-    return Promise.all(ks.filter(function (k) { return k !== CORE && k !== RUN && k !== PDF; }).map(function (k) { return caches.delete(k); }));
+    return Promise.all(ks.filter(function (k) { return k !== CORE && k !== RUN && k !== PDF && k !== CFG; }).map(function (k) { return caches.delete(k); }));
   }).then(function () { return self.clients.claim(); }));
 });
 function fromCache(req) { return caches.match(req, { ignoreSearch: true }); }
@@ -68,4 +68,32 @@ self.addEventListener("fetch", function (e) {
       return r;
     }).catch(function () { return fromCache(req); });
   }));
+});
+
+/* Optional notifications: the push only says "there is something new"; the text is read from the site */
+self.addEventListener("push", function (e) {
+  e.waitUntil(Promise.all([
+    caches.open(CFG).then(function (c) { return c.match("/idioma"); }).then(function (r) { return r ? r.text() : "es"; }).catch(function () { return "es"; }),
+    fetch("/api/avisos?ultimo=1", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+  ]).then(function (x) {
+    var en = x[0] === "en", a = x[1].aviso || {};
+    return self.registration.showNotification(en ? "New missionary material" : "Nuevo material misionero", {
+      body: (en ? a.en : a.es) || (en ? "Open the app to see it." : "Abre la app para verlo."), icon: "/img/icon-192.png", badge: "/img/aviso-icono.png",
+      tag: "rm-aviso-" + (a.id || 0), lang: x[0], data: { url: a.url || "/" }
+    });
+  }));
+});
+self.addEventListener("notificationclick", function (e) {
+  e.notification.close();
+  var u = new URL((e.notification.data && e.notification.data.url) || "/", location.origin); if (u.origin !== location.origin) u = new URL("/", location.origin);
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (cs) {
+    var c = cs[0]; if (!c || !c.navigate) return self.clients.openWindow(u.href);
+    return c.navigate(u.href).then(function (n) { return (n || c).focus(); }).catch(function () { return self.clients.openWindow(u.href); });
+  }));
+});
+self.addEventListener("pushsubscriptionchange", function (e) {
+  if (!e.oldSubscription) return;   // the app signs up again by itself the next time it is opened
+  e.waitUntil(Promise.all([Promise.resolve(e.newSubscription || self.registration.pushManager.subscribe(e.oldSubscription.options)), caches.open(CFG).then(function (c) { return c.match("/idioma"); }).then(function (r) { return r ? r.text() : "es"; })]).then(function (x) {
+    return fetch("/api/avisos", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ endpoint: x[0].endpoint, anterior: e.oldSubscription.endpoint, idioma: x[1] }) });
+  }).catch(function () {}));
 });

@@ -66,6 +66,7 @@ td.n{text-align:right;font-weight:700;white-space:nowrap}
 .big .pc{font-size:44px;font-weight:800}
 .nt{background:#fff8e1;border:1px solid #ecd27f;border-radius:14px;padding:14px 16px;color:#6b5312;font-size:14px;line-height:1.5}
 .cfg{max-width:640px;margin:60px auto;background:#fff;border-radius:22px;padding:30px;line-height:1.6}
+#avx label{display:block;font-weight:600;font-size:14px;margin:8px 0 6px}#avx select{background:#fff;appearance:auto}#avx button{border:0;border-radius:999px;background:var(--g);color:var(--n);font:800 14px Outfit,sans-serif;letter-spacing:.06em;padding:14px 22px;cursor:pointer;margin:4px 0}#avx button:disabled{opacity:.5}#avx .no{background:#eef1f6}
 </style>
 </head>
 <body>
@@ -83,6 +84,12 @@ td.n{text-align:right;font-weight:700;white-space:nowrap}
 <div class="live"><i></i><span id="upd">Actualizando…</span></div></div>
 <div class="kp" id="kp"></div>
 <div class="gr">
+<div class="bx full" id="avx"><h3>🔔 Avisar de material nuevo</h3><p class="sb">Le llega una notificación a quienes la activaron en la app: <b id="avn">…</b>.</p>
+<form id="avf"><label for="ave">Mensaje en español</label><input class="q" id="ave" maxlength="160" required placeholder="Ejemplo: Ya está el Cancionero Vol. 3 con acordes">
+<label for="avi">Mensaje en inglés <span class="det">(opcional; si lo dejas vacío se usa el español)</span></label><input class="q" id="avi" maxlength="160" placeholder="Example: Songbook Vol. 3 with chords is here">
+<label for="avu">Al tocarla, abrir</label><select class="q" id="avu"><option value="/cancionero">Cancionero</option><option value="/cursos">Cursos bíblicos</option><option value="/bosquejos">Bosquejos</option><option value="/ilustraciones/">Ilustraciones</option><option value="/presentaciones">Presentaciones</option><option value="/articulos">Artículos</option><option value="/colportaje">Colportaje</option><option value="/">Página de inicio</option></select>
+<button type="submit" id="avb">REVISAR Y ENVIAR</button></form>
+<div id="avc" class="nt" hidden></div><p class="det" id="avm" role="status" style="font-size:15px;min-height:20px"></p><table><tbody id="avh"></tbody></table></div>
 <div class="bx full"><h3>Visitas por día</h3><p class="sb">Páginas vistas por personas reales (no cuenta robots ni imágenes).</p><div class="ch" id="chv"></div><div class="chx" id="chvx"></div></div>
 <div class="bx full"><h3>Países</h3><p class="sb">Lista completa del período: visitas, idioma que usan y descargas.</p><input class="q" id="qp" placeholder="Buscar país…"><div class="sc"><table><thead><tr><th>País</th><th>Visitas</th><th></th><th>Español / Inglés</th><th>Descargas</th><th>Apps</th></tr></thead><tbody id="tp"></tbody></table></div></div>
 <div class="bx"><h3>Idioma</h3><p class="sb">Visitas de página por idioma elegido.</p><div id="lg"></div></div>
@@ -117,7 +124,7 @@ td.n{text-align:right;font-weight:700;white-space:nowrap}
     fetch('/data/estadisticas.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(m){if(m){mapa=m; if(data)render()}}).catch(function(){});
     fetch('/api/admin/stats?dias='+D,{credentials:'same-origin',cache:'no-store'}).then(function(r){
       if(r.status===401){show('lgn');stop();return null} if(r.status===503){show('cfg');stop();return null} return r.json();
-    }).then(function(d){ if(!d)return; data=d; show('dash'); render(); $('upd').textContent='En vivo · '+new Date().toLocaleTimeString('es'); })
+    }).then(function(d){ if(!d)return; data=d; show('dash'); render(); if(!avisos.ya){avisos.ya=1;avisos()} $('upd').textContent='En vivo · '+new Date().toLocaleTimeString('es'); })
       .catch(function(){$('upd').textContent='Sin conexión, reintentando…'});
   }
   function start(){stop();load();timer=setInterval(function(){if(!document.hidden)load()},20000)}
@@ -167,6 +174,19 @@ td.n{text-align:right;font-weight:700;white-space:nowrap}
       (d.app_por_pais.length?'<p class="det">Instalada en: '+d.app_por_pais.map(function(r){return fl(r.pais)+' '+esc(pn(r.pais))+' ('+r.n+')'}).join(', ')+'</p>':'');
     $('tm').innerHTML=(mapa?mapaPaises():[]).map(function(r,i){return '<tr><td class="det">'+(i+1)+'</td><td><span class="fl">'+fl(r[0])+'</span>'+esc(pn(r[0]))+'</td><td class="n">'+f(r[1])+'</td></tr>'}).join('')||'<tr><td class="det">Cargando…</td></tr>';
   }
+    // Notifications for the people who turned them on in the app
+  function avisos(){fetch('/api/admin/avisos',{credentials:'same-origin',cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(a){if(!a)return; N=a.activos;
+    $('avn').textContent=f(a.activos)+(a.activos===1?' persona':' personas');
+    $('avh').innerHTML=a.avisos.map(function(x){return '<tr><td>'+esc(x.es)+'<br><span class="det">'+new Date(x.ts).toLocaleString('es')+' · '+esc(x.url)+'</span></td><td class="n">'+f(x.enviados)+' enviados</td></tr>'}).join('')}).catch(function(){})}
+  var N=0, listo=null;
+  function pide(o){return fetch('/api/admin/avisos',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify(o)}).then(function(r){return r.json().then(function(d){if(!r.ok)throw d;return d})})}
+  $('avf').addEventListener('submit',function(e){e.preventDefault(); listo={es:$('ave').value.trim(),en:$('avi').value.trim(),url:$('avu').value}; $('avm').textContent='';
+    if(!N){$('avm').textContent='Todavía nadie ha activado las notificaciones en la app.';return}
+    $('avc').hidden=false; $('avc').innerHTML='<b>Así se verá:</b><br>Nuevo material misionero<br>'+esc(listo.es)+(listo.en?'<br><span class="det">En inglés: '+esc(listo.en)+'</span>':'')+'<br><br><button type="button" id="avs">ENVIAR A '+f(N)+(N===1?' PERSONA':' PERSONAS')+'</button> <button type="button" id="avq" class="no">Cancelar</button>';
+    $('avq').onclick=function(){$('avc').hidden=true}; $('avs').onclick=function(){$('avc').hidden=true; $('avb').disabled=true; $('avm').textContent='Enviando…'; var b=0,m=0;
+      pide(listo).then(function(r){return (function sigue(d){return pide({enviar:r.id,desde:d}).then(function(x){b+=x.bien;m+=x.mal;$('avm').textContent='Enviando… '+f(b);return x.siguiente?sigue(x.siguiente):0})})(0)})
+      .then(function(){$('avm').textContent='Listo: se envió a '+f(b)+(b===1?' persona.':' personas.')+(m?' A '+f(m)+' no se pudo (quizá desinstalaron la app).':'');$('avf').reset()})
+      .catch(function(){$('avm').textContent='Algo falló después de enviar a '+f(b)+'. No lo repitas de inmediato: revisa la lista de abajo.'}).then(function(){$('avb').disabled=false;avisos()})}});
   $('per').addEventListener('click',function(e){var b=e.target.closest('button'); if(!b)return; D=Number(b.dataset.d); [].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)}); load()});
   $('qp').addEventListener('input',function(){data&&render()}); $('qd').addEventListener('input',function(){data&&render()});
   $('lgn').addEventListener('submit',function(e){e.preventDefault(); $('er').textContent='';
