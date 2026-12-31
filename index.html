@@ -1635,7 +1635,8 @@ var t=0;setInterval(function(){if(!ver||document.hidden||Date.now()<espera)retur
 @keyframes rmc2b-bar{to{width:100%}}
 @media (max-width:980px){.rmc2b .sl{grid-template-columns:1fr;min-height:0}.rmc2b .pn{height:340px;padding:30px}.rmc2b .pn img{max-height:290px}.rmc2b .info{padding:30px 26px 112px;text-align:center}.rmc2b p.tx{margin-left:auto;margin-right:auto;font-size:16px}.rmc2b .st{justify-content:center;gap:24px}.rmc2b .ctl{left:20px;right:20px;bottom:28px;justify-content:center}.rmc2b .ar.prev{margin-left:0}.rmc2b .bt{padding:0 24px;min-height:52px}.rmc2b .ar{width:48px;height:48px}}
 @media (max-width:760px){.rmc2b{padding:52px 14px 48px}.rmc2b .card{border-radius:22px}.rmc2b .kick{font-size:25px}.rmc2b .chips{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:4px 4px 8px;scrollbar-width:none}.rmc2b .chips::-webkit-scrollbar{display:none}.rmc2b .chips button{flex:none}}
-@media (max-width:480px){.rmc2b .ctl{left:14px;right:14px;gap:10px}.rmc2b .bt{flex:0 1 auto;min-width:0;padding:8px 18px;font-size:12px;letter-spacing:.08em;line-height:1.25;white-space:normal;text-align:center;justify-content:center}}
+/* Phones and tablets: small arrows on both sides of the book, download button alone below */
+@media (max-width:980px){.rmc2b .info{padding-bottom:26px}.rmc2b .ctl{position:static;padding:0 20px 30px}.rmc2b .ar{position:absolute;z-index:3;top:151px;width:38px;height:38px;box-shadow:0 6px 16px rgba(13,24,48,.22)}.rmc2b .ar:after{content:"";position:absolute;inset:-7px}.rmc2b .ar svg{width:16px;height:16px}.rmc2b .ar.prev{left:max(8px,calc(50% - 162px))}.rmc2b .ar.next{right:max(8px,calc(50% - 162px))}}
 /* Installed app: only title and text, without the pages / PDF / free row */
 @media (display-mode:standalone){.rmc2b .st{display:none}}
 @media (prefers-reduced-motion:reduce){.rmc2b *{transition:none !important;animation:none !important}}
