@@ -166,7 +166,7 @@
   // Inside the installed app (Google Play) the admin link is hidden: visitors do not need it
   if (standalone) { var sinAdmin = document.createElement("style"); sinAdmin.textContent = 'a[href^="/admin"] { display: none !important; }'; document.head.appendChild(sinAdmin); }
   // Optional notifications (switch on the home page), only inside the app
-  if (standalone && "PushManager" in window) { var av = document.createElement("script"); av.src = "/avisos.js?v=2"; av.defer = true; document.head.appendChild(av); }
+  if (standalone && "PushManager" in window) { var av = document.createElement("script"); av.src = "/avisos.js?v=3"; av.defer = true; document.head.appendChild(av); }
   window.RMApp = { install: function () { instalar(); }, standalone: standalone };
   function contar(v) {
     try { var b = new Blob([JSON.stringify([{ t: "app", v: v }])], { type: "application/json" });
