@@ -11,7 +11,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cancionero misionero · Evangeliza con la música · Recursos Misioneros</title>
-<script src="/i18n.js?v=76"></script>
+<script src="/i18n.js?v=77"></script>
 <meta name="description" content="Más de 340 cantos cristianos con letra y acordes. Cambia el tono de cada canción y descárgala en PDF, o descarga el cancionero completo.">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="64x64" href="/img/favicon-64.png?v=2">
@@ -230,19 +230,6 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 </div>
 </section>
 
-<section id="coros-ppt" class="cnd cpp" aria-labelledby="cpp-t">
-<div class="in">
-<div class="stk" role="img" aria-label="Diapositivas de un coro en PowerPoint"><img class="s2 lt" src="/img/coros-ppt-claro-1.webp" alt="" width="1200" height="675" loading="lazy"><img class="s1" src="/img/coros-ppt-oscuro-1.webp" alt="" width="1200" height="675" loading="lazy"></div>
-<div>
-<p class="m">205 coros · PowerPoint · Vol. 1</p>
-<h2 id="cpp-t">Coros en PowerPoint <span class="vol">Vol. 1</span></h2>
-<p class="s">Todas las canciones del cancionero en presentaciones listas para proyectar en la iglesia, en grupos y en campañas, con letras grandes y sin acordes.</p>
-<div class="bt2"><button type="button" class="o" id="cpp-ver">Ver canciones PPT</button><button type="button" class="d" id="cpp-dl" aria-expanded="false" aria-controls="cpp-op">Descargar todo <span class="cv2">▾</span></button><span class="dop" id="cpp-op" hidden><button type="button" data-bg="oscuro"><i class="sw k"></i>Fondo oscuro</button><button type="button" data-bg="claro"><i class="sw w"></i>Fondo claro</button></span></div>
-<p class="nt">Al tocar Descargar todo eliges fondo oscuro o claro y bajas los 205 coros en un ZIP (unos 45 MB).</p>
-</div>
-</div>
-</section>
-
 <section id="descargar-vol2" class="cnd cnv2" aria-labelledby="cnd2-t">
 <div class="in">
 <img class="cv" src="/img/cancionero-vol2-portada.webp" alt="Portada del cancionero Evangelizando con la música Vol. 2" width="900" height="1273" loading="lazy">
@@ -251,6 +238,41 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 <h2 id="cnd2-t">Evangelizando con la música <span class="vol">Vol. 2</span></h2>
 <p class="s">141 canciones nuevas con letras y acordes sencillos, con tabla de tonalidades e índice alfabético.</p>
 <div class="bt2"><a class="o" href="/cancionero/evangelizando-con-la-musica-vol-2.pdf?v=2" target="_blank" rel="noopener">Ver</a><a class="d" href="/cancionero/evangelizando-con-la-musica-vol-2.pdf?v=2" download>Descargar PDF</a></div>
+</div>
+</div>
+</section>
+
+<style>
+.cngc{position:relative;display:grid;background:#f7f6f1;overflow-x:hidden;overflow-x:clip}
+.cngc>section{grid-area:1/1;padding-top:28px;padding-bottom:46px;min-width:0;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateX(28px);transition:opacity .45s ease,transform .45s ease,visibility 0s .45s}
+.cngc>section>.in{flex:1;width:100%;box-sizing:border-box}
+.cngc>section.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s ease}
+.cngc>.cf{position:absolute;inset:0;pointer-events:none;z-index:4}
+.cngc .cf>div{position:relative;max-width:1144px;height:100%;margin:0 auto}
+.cngc .cf button{pointer-events:auto;cursor:pointer;border:0}
+.cngc .cf .pv,.cngc .cf .nx{position:absolute;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#0f182e;color:#fff;box-shadow:0 8px 20px -6px rgba(15,24,46,.6)}
+.cngc .cf .pv{left:0}.cngc .cf .nx{right:0}.cngc .cf .pv:hover,.cngc .cf .nx:hover{background:#24507a}
+.cngc .cf button:focus-visible{outline:3px solid #24507a;outline-offset:3px}
+.cngc .dt{position:absolute;left:0;right:0;bottom:4px;display:flex;justify-content:center;gap:2px}
+.cngc .dt button{width:34px;height:34px;background:none;padding:0}.cngc .dt button:before{content:"";display:block;width:10px;height:10px;margin:0 auto;border-radius:9px;background:#c5bda3;transition:width .25s,background .25s}.cngc .dt button[aria-current=true]:before{width:26px;background:#0f182e}
+@media(max-width:860px){.cngc .cf .pv,.cngc .cf .nx{top:150px;width:40px;height:40px;margin-top:0}.cngc .cf .pv{left:4px}.cngc .cf .nx{right:4px}}
+@media (prefers-reduced-motion:reduce){.cngc>section,.cngc>section.on{transition:none;transform:none}}
+.cngc>.cnd{padding-top:22px}
+.cngc>.cpp2 .in{background:radial-gradient(circle 260px at 9% 14%,rgba(245,197,24,.2),transparent 100%),linear-gradient(135deg,#fffaf0 0%,#fbf1d9 100%);border:2px solid #ecd27f;padding:34px}
+.cngc>.cpp .nt{color:#5f6a80}
+.cngc>.cpp .in{align-content:center}
+@media(max-width:640px){.cngc>.cpp .stk{width:230px;height:200px}.cngc>.cpp .stk img{width:190px}.cngc>.cpp2 .in{padding:24px}}
+</style>
+<div class="cngc" id="cppc" role="group" aria-roledescription="carrusel" aria-label="Coros en PowerPoint">
+<section id="coros-ppt" class="cnd cpp on" aria-labelledby="cpp-t">
+<div class="in">
+<div class="stk" role="img" aria-label="Diapositivas de un coro en PowerPoint"><img class="s2 lt" src="/img/coros-ppt-claro-1.webp" alt="" width="1200" height="675" loading="lazy"><img class="s1" src="/img/coros-ppt-oscuro-1.webp" alt="" width="1200" height="675" loading="lazy"></div>
+<div>
+<p class="m">205 coros · PowerPoint · Vol. 1</p>
+<h2 id="cpp-t">Coros en PowerPoint <span class="vol">Vol. 1</span></h2>
+<p class="s">Todas las canciones del cancionero en presentaciones listas para proyectar en la iglesia, en grupos y en campañas, con letras grandes y sin acordes.</p>
+<div class="bt2"><button type="button" class="o" id="cpp-ver">Ver canciones PPT</button><button type="button" class="d" id="cpp-dl" aria-expanded="false" aria-controls="cpp-op">Descargar todo <span class="cv2">▾</span></button><span class="dop" id="cpp-op" hidden><button type="button" data-bg="oscuro"><i class="sw k"></i>Fondo oscuro</button><button type="button" data-bg="claro"><i class="sw w"></i>Fondo claro</button></span></div>
+<p class="nt">Al tocar Descargar todo eliges fondo oscuro o claro y bajas los 205 coros en un ZIP (unos 45 MB).</p>
 </div>
 </div>
 </section>
@@ -267,7 +289,8 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 </div>
 </div>
 </section>
-
+<div class="cf"><div><button type="button" class="pv" aria-label="Volumen anterior"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="nx" aria-label="Volumen siguiente"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="dt"><button type="button" aria-label="Vol. 1" aria-current="true"></button><button type="button" aria-label="Vol. 2"></button></div></div></div>
+</div>
 
 <div id="cpv" class="cpv" hidden role="dialog" aria-modal="true" aria-labelledby="cpv-h">
 <div class="bx">
@@ -281,22 +304,6 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 </div>
 
 <div class="cngc" id="cngc" role="group" aria-roledescription="carrusel" aria-label="Guías visuales de acordes">
-<style>
-.cngc{position:relative;display:grid;background:#f7f6f1;overflow:hidden;overflow:clip}
-.cngc>.cng{grid-area:1/1;padding-top:28px;padding-bottom:46px;min-width:0;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateX(28px);transition:opacity .45s ease,transform .45s ease,visibility 0s .45s}
-.cngc>.cng>.in{flex:1;width:100%;box-sizing:border-box}
-.cngc>.cng.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s ease}
-.cngc>.cf{position:absolute;inset:0;pointer-events:none;z-index:4}
-.cngc .cf>div{position:relative;max-width:1144px;height:100%;margin:0 auto}
-.cngc .cf button{pointer-events:auto;cursor:pointer;border:0}
-.cngc .cf .pv,.cngc .cf .nx{position:absolute;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#0f182e;color:#fff;box-shadow:0 8px 20px -6px rgba(15,24,46,.6)}
-.cngc .cf .pv{left:0}.cngc .cf .nx{right:0}.cngc .cf .pv:hover,.cngc .cf .nx:hover{background:#24507a}
-.cngc .cf button:focus-visible{outline:3px solid #24507a;outline-offset:3px}
-.cngc .dt{position:absolute;left:0;right:0;bottom:4px;display:flex;justify-content:center;gap:2px}
-.cngc .dt button{width:34px;height:34px;background:none;padding:0}.cngc .dt button:before{content:"";display:block;width:10px;height:10px;margin:0 auto;border-radius:9px;background:#c5bda3;transition:width .25s,background .25s}.cngc .dt button[aria-current=true]:before{width:26px;background:#0f182e}
-@media(max-width:860px){.cngc .cf .pv,.cngc .cf .nx{top:150px;width:40px;height:40px;margin-top:0}.cngc .cf .pv{left:4px}.cngc .cf .nx{right:4px}}
-@media (prefers-reduced-motion:reduce){.cngc>.cng,.cngc>.cng.on{transition:none;transform:none}}
-</style>
 <section id="guia-acordes" class="cng on" aria-labelledby="cng-t">
 <div class="in">
 <div>
@@ -333,20 +340,21 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 </div>
 </section>
 <div class="cf"><div><button type="button" class="pv" aria-label="Guía anterior"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="nx" aria-label="Guía siguiente"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="dt"><button type="button" aria-label="Guitarra" aria-current="true"></button><button type="button" aria-label="Cuatro venezolano"></button><button type="button" aria-label="Ukelele"></button></div></div></div>
+</div>
+
 <script>
-/* Chord guides carousel: next every 3 s; waits while the pointer is on the buttons or the keyboard is in it, a PDF is open or it is off screen */
-(function(){var c=document.getElementById("cngc"),S=c.querySelectorAll(".cng"),D=c.querySelectorAll(".dt button"),k=0,hold=0,over=false,seen=true;
+/* Carousels: next every 3 s; wait while the pointer is on the buttons, the keyboard is inside, a menu or viewer is open, a download runs, or it is off screen */
+(function(){document.querySelectorAll(".cngc").forEach(function(c){var S=[].filter.call(c.children,function(x){return x.tagName==="SECTION"}),D=c.querySelectorAll(".dt button"),k=0,hold=0,over=false,seen=true;
 function go(n){k=(n+S.length)%S.length;S.forEach(function(s,i){s.classList.toggle("on",i===k)});D.forEach(function(d,i){d.setAttribute("aria-current",i===k)})}
 function user(n){go(n);hold=Date.now()+8000}
 c.querySelector(".pv").onclick=function(){user(k-1)};c.querySelector(".nx").onclick=function(){user(k+1)};D.forEach(function(d,i){d.onclick=function(){user(i)}});
 c.querySelectorAll(".bt2").forEach(function(b){b.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse")over=true});b.addEventListener("pointerleave",function(){over=false})});
 var x0=null,y0;c.addEventListener("touchstart",function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});c.addEventListener("touchend",function(e){if(x0===null)return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)user(k+(dx<0?1:-1))},{passive:true});
-if("IntersectionObserver"in window)new IntersectionObserver(function(e){seen=e[0].isIntersecting}).observe(c);
+if("IntersectionObserver"in window)new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting}).observe(c);
 function hash(){S.forEach(function(s,i){if("#"+s.id===location.hash)user(i)})}addEventListener("hashchange",hash);hash();
 var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,last=Date.now();
-setInterval(function(){var n=Date.now(),v=document.querySelector(".vpdf:not([hidden])");if(rm||over||!seen||document.hidden||v||n<hold||c.contains(document.activeElement)&&document.activeElement.matches(":focus-visible")){last=n;return}if(n-last>=2950){last=n;go(k+1)}},100)})();
+setInterval(function(){var n=Date.now(),a=document.activeElement;if(rm||over||!seen||document.hidden||n<hold||document.querySelector(".vpdf:not([hidden]),.cpv:not([hidden]),.cnv:not([hidden])")||c.querySelector(".dop:not([hidden]),.busy")||c.contains(a)&&a.matches(":focus-visible")){last=n;return}if(n-last>=2950){last=n;go(k+1)}},100)})})();
 </script>
-</div>
 
 <section id="indice" class="cni" aria-labelledby="cni-t">
 <div class="in">
