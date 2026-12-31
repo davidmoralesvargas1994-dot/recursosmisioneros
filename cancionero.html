@@ -11,7 +11,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cancionero misionero · Evangeliza con la música · Recursos Misioneros</title>
-<script src="/i18n.js?v=77"></script>
+<script src="/i18n.js?v=78"></script>
 <meta name="description" content="Más de 340 cantos cristianos con letra y acordes. Cambia el tono de cada canción y descárgala en PDF, o descarga el cancionero completo.">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="64x64" href="/img/favicon-64.png?v=2">
@@ -372,8 +372,12 @@ setInterval(function(){var n=Date.now(),a=document.activeElement;if(rm||over||!s
 </div>
 <p class="cnt" id="cn-c" data-no-i18n></p>
 <div class="vols">
-<div class="vb"><div class="vh"><span class="vt">Cancionero</span><span class="vol">Vol. 1</span><span class="vc" id="cn-c1" data-no-i18n></span></div><ol class="lst" id="cn-l" data-no-i18n></ol></div>
-<div class="vb"><div class="vh"><span class="vt">Cancionero</span><span class="vol">Vol. 2</span><span class="vc" id="cn-c2" data-no-i18n></span></div><ol class="lst" id="cn-l2" data-no-i18n></ol></div>
+<div class="vtb" role="tablist" aria-label="Elige el volumen">
+<button type="button" role="tab" id="vt1" class="v1 on" aria-selected="true" aria-controls="vb1"><span class="a"><span>Cancionero</span><b>Vol. 1</b></span><small id="vt-c1" data-no-i18n></small></button>
+<button type="button" role="tab" id="vt2" class="v2" aria-selected="false" aria-controls="vb2"><span class="a"><span>Cancionero</span><b>Vol. 2</b></span><small id="vt-c2" data-no-i18n></small></button>
+</div>
+<div class="vb act" id="vb1"><div class="vh"><span class="vt">Cancionero</span><span class="vol">Vol. 1</span><span class="vc" id="cn-c1" data-no-i18n></span></div><ol class="lst" id="cn-l" data-no-i18n></ol></div>
+<div class="vb" id="vb2"><div class="vh"><span class="vt">Cancionero</span><span class="vol">Vol. 2</span><span class="vc" id="cn-c2" data-no-i18n></span></div><ol class="lst" id="cn-l2" data-no-i18n></ol></div>
 </div>
 </div>
 </section>
@@ -553,6 +557,21 @@ setInterval(function(){var n=Date.now(),a=document.activeElement;if(rm||over||!s
 .cni .vb .lst .vac{grid-column:1/-1;color:#8a93a6;padding:14px 4px}
 @media(max-width:860px){.cni .vols{grid-template-columns:1fr}.cni .vb.empty{display:none}.cni .vb .vh{top:70px}}
 
+.cni .vtb{display:none}
+@media(max-width:860px){.cni .vb .vh{display:none}.cni .vb,.cni .vb.empty{display:none}.cni .vb.act{display:block}.cni .vols{gap:0;scroll-margin-top:8px}
+.cni .vtb{display:grid;grid-template-columns:1fr 1fr;position:sticky;top:0;z-index:4;padding:8px 0 12px;background:#f7f5f0}
+.cni .vtb button{position:relative;border:0;margin:0;min-height:62px;padding:9px 8px;font-family:Outfit,system-ui,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:background .2s,color .2s;-webkit-tap-highlight-color:transparent}
+.cni .vtb .a{display:flex;align-items:center;gap:7px;font-size:16px;font-weight:700;white-space:nowrap}
+.cni .vtb b{padding:3px 8px;border-radius:7px;font-size:13px;font-weight:800}
+.cni .vtb small{font-size:12px;font-weight:500}
+.cni .vtb .v1{border-radius:16px 0 0 16px;background:#dde2ec;color:#46506a}.cni .vtb .v1 b{background:#fff;color:#46506a}
+.cni .vtb .v2{border-radius:0 16px 16px 0;background:#fdf0c0;color:#77611b}.cni .vtb .v2 b{background:#fff;color:#77611b}
+.cni .vtb .v1.on{background:#0f182e;color:#fff;box-shadow:0 12px 22px -14px rgba(13,24,48,.8)}.cni .vtb .v1.on b{background:#F5C518;color:#0d1830}
+.cni .vtb .v2.on{background:#F5C518;color:#0d1830;box-shadow:0 12px 22px -14px rgba(150,110,0,.8)}.cni .vtb .v2.on b{background:#0f182e;color:#F5C518}
+.cni .vtb .on:after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-9px;border:9px solid transparent;border-bottom:0;border-top-color:#0f182e}.cni .vtb .v2.on:after{border-top-color:#F5C518}
+.cni .vtb button:focus-visible{outline:3px solid #2b4c9b;outline-offset:2px}
+.cni .vb .lst{margin-top:4px}}
+@media(max-width:360px){.cni .vtb .a{font-size:14px;gap:5px}}
 .cpp .stk img.lt{background:#fff;outline:none;box-shadow:0 0 0 2px #cdd5e2,0 26px 44px -16px rgba(13,24,48,.6),0 8px 16px -8px rgba(13,24,48,.35)}
 .cpp .stk .s2.lt{filter:none}
 .cpp .stk.claro img{outline:none}
@@ -619,7 +638,7 @@ setInterval(function(){var n=Date.now(),a=document.activeElement;if(rm||over||!s
 <script src="/visor/visor-pdf.js?v=1" defer></script>
 <script src="/cancionero/acordes-sonido.js?v=1"></script>
 <script src="/cancionero/afinador.js?v=2"></script>
-<script src="/cancionero/cancionero.js?v=12"></script>
+<script src="/cancionero/cancionero.js?v=13"></script>
 <script defer src="/rm-stats.js?v=20261225a"></script>
 </body>
 </html>

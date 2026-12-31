@@ -147,7 +147,8 @@
     ctx.font = "800 120px 'TE Sans', sans-serif"; ctx.fillText(T("BIBLIA"), W / 2, 322);
     // "— TU —"
     ctx.font = "800 38px 'TE Sans', sans-serif"; ctx.fillText(T("TU"), W / 2, 222);
-    ctx.fillRect(W / 2 - ancho / 2, 207, ancho / 2 - 42, 4); ctx.fillRect(W / 2 + 42, 207, ancho / 2 - 42, 4);
+    var hueco = Math.max(42, ctx.measureText(T("TU")).width / 2 + 16);
+    ctx.fillRect(W / 2 - ancho / 2, 207, ancho / 2 - hueco, 4); ctx.fillRect(W / 2 + hueco, 207, ancho / 2 - hueco, 4);
     // T("Contáctanos") in the chosen colour, with a brush line
     ctx.fillStyle = c.a; ctx.font = "700 80px 'TE Script', cursive"; ctx.fillText(T("Contáctanos"), 470, 408);
     ctx.strokeStyle = c.a; ctx.lineCap = "round";

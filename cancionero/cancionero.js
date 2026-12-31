@@ -15,7 +15,7 @@ function tr(c,sem,flat){if(!sem)return c;return c.replace(/([A-G][#b]?)/g,functi
 function norm(s){return(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ')}
 function mkIdx(s){var txt=s.L.map(function(l){return typeof l==='string'?l:(Array.isArray(l)?l[0]:'')}).join(' ');var first='';for(var i=0;i<s.L.length;i++){var l=s.L[i];var t=Array.isArray(l)?l[0]:'';if(t){first=t;break}}return{s:s,q:norm(s.n+' '+s.t+' '+txt),tq:norm(s.t),first:first}}
 var IDX=S.map(mkIdx),IDX2=S2.map(mkIdx);
-var list=document.getElementById('cn-l'),list2=document.getElementById('cn-l2'),q=document.getElementById('cn-q'),cnt=document.getElementById('cn-c'),cnt1=document.getElementById('cn-c1'),cnt2=document.getElementById('cn-c2'),ord='n';
+var list=document.getElementById('cn-l'),list2=document.getElementById('cn-l2'),q=document.getElementById('cn-q'),cnt=document.getElementById('cn-c'),cnt1=document.getElementById('cn-c1'),cnt2=document.getElementById('cn-c2'),ord='n',vsel=1,TB=[].slice.call(document.querySelectorAll('.cni .vtb button'));
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function filt(src,v){var a=src.slice();if(ord==='a')a.sort(function(x,y){return x.tq.localeCompare(y.tq)});
  if(v){var ws=v.split(/\s+/);a=a.filter(function(x){return ws.every(function(w){return x.q.indexOf(w)>=0})});a.sort(function(x,y){var px=x.tq.indexOf(v)>=0?0:1,py=y.tq.indexOf(v)>=0?0:1;return px-py})}return a}
@@ -23,9 +23,13 @@ function rows(a,v){if(!a.length)return '<li class="vac">'+T(v?'Sin resultados en
  return a.map(function(x){return '<li><button type="button" data-v="'+x.s.v+'" data-n="'+x.s.n+'"><span class="n">'+x.s.n+'</span><span class="t">'+esc(x.s.t)+'<small>'+esc(x.first)+'</small></span><span class="kk">'+esc(nm(x.s.k||''))+'</span></button></li>'}).join('')}
 function renderList(){var v=norm(q.value).trim();var a=filt(IDX,v),b=filt(IDX2,v),tot=a.length+b.length;
  cnt.textContent=v?(tot+' '+T(tot===1?'canción encontrada':'canciones encontradas',tot===1?'song found':'songs found')):((S.length+S2.length)+' '+T('canciones','songs'));
- if(cnt1)cnt1.textContent=a.length+' '+T('canciones','songs');if(cnt2)cnt2.textContent=b.length+' '+T('canciones','songs');
+ var pl=function(n){return n+' '+(n===1?T('canción','song'):T('canciones','songs'))};if(cnt1)cnt1.textContent=pl(a.length);if(cnt2)cnt2.textContent=pl(b.length);
  var c1=list.closest('.vb'),c2=list2&&list2.closest('.vb');if(c1&&c2){c1.classList.toggle('empty',!!v&&!a.length);c2.classList.toggle('empty',!!v&&!b.length)}
- list.innerHTML=rows(a,v);if(list2)list2.innerHTML=rows(b,v)}
+ list.innerHTML=rows(a,v);if(list2)list2.innerHTML=rows(b,v);
+ if(TB[0]){document.getElementById('vt-c1').textContent=cnt1.textContent;document.getElementById('vt-c2').textContent=cnt2.textContent;if(v&&!(vsel===1?a:b).length&&tot)selVol(vsel===1?2:1)}}
+// phones and the app: one volume at a time, chosen with the two halves of the bar
+function selVol(n){vsel=n;TB.forEach(function(t,i){var on=i+1===n;t.classList.toggle('on',on);t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;document.getElementById('vb'+(i+1)).classList.toggle('act',on)})}
+TB.forEach(function(t,i){t.addEventListener('click',function(){selVol(i+1);var w=t.closest('.vols');if(w.getBoundingClientRect().top<0)w.scrollIntoView({block:'start',behavior:'instant'})});t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();selVol(i?1:2);TB[i?0:1].focus()}})});
 q.addEventListener('input',renderList);
 document.querySelectorAll('.cni .nota button').forEach(function(b){b.classList.toggle('on',(b.getAttribute('data-l')==='lat')===LAT);b.addEventListener('click',function(){LAT=b.getAttribute('data-l')==='lat';try{localStorage.setItem('rm_nota',LAT?'lat':'am')}catch(e){}document.querySelectorAll('.cni .nota button').forEach(function(x){x.classList.toggle('on',(x.getAttribute('data-l')==='lat')===LAT)});renderList();if(cur&&!V.hidden){draw();if(CD.classList.contains('on')&&window._lastC)showChord(window._lastC)}})});
 document.querySelectorAll('.cni .ord:not(.nota) button').forEach(function(b){b.addEventListener('click',function(){ord=b.getAttribute('data-o');document.querySelectorAll('.cni .ord:not(.nota) button').forEach(function(x){x.classList.toggle('on',x===b)});renderList()})});
