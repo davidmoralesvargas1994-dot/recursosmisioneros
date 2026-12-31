@@ -259,6 +259,7 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 @media (prefers-reduced-motion:reduce){.cngc>section,.cngc>section.on{transition:none;transform:none}}
 .cngc>.cnd{padding-top:22px}
 .cngc>.cpp2 .in{background:radial-gradient(circle 260px at 9% 14%,rgba(245,197,24,.2),transparent 100%),linear-gradient(135deg,#fffaf0 0%,#fbf1d9 100%);border:2px solid #ecd27f;padding:34px}
+.cngc>#guia-cuatro .in{background:#fff;border-color:#e6e2d6;box-shadow:0 30px 60px -40px rgba(13,24,48,.45)}.cngc>#guia-cuatro .in:before{display:none}
 .cngc>.cpp .nt{color:#5f6a80}
 .cngc>.cpp .in{align-content:center}
 @media(max-width:640px){.cngc>.cpp .stk{width:230px;height:200px}.cngc>.cpp .stk img{width:190px}.cngc>.cpp2 .in{padding:24px}}
@@ -344,16 +345,15 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 
 <script>
 /* Carousels: next every 3 s; wait while the pointer is on the buttons, the keyboard is inside, a menu or viewer is open, a download runs, or it is off screen */
-(function(){document.querySelectorAll(".cngc").forEach(function(c){var S=[].filter.call(c.children,function(x){return x.tagName==="SECTION"}),D=c.querySelectorAll(".dt button"),k=0,hold=0,over=false,seen=true;
+(function(){document.querySelectorAll(".cngc").forEach(function(c){var S=[].filter.call(c.children,function(x){return x.tagName==="SECTION"}),D=c.querySelectorAll(".dt button"),k=0,over=false,seen=true,last=Date.now();
 function go(n){k=(n+S.length)%S.length;S.forEach(function(s,i){s.classList.toggle("on",i===k)});D.forEach(function(d,i){d.setAttribute("aria-current",i===k)})}
-function user(n){go(n);hold=Date.now()+8000}
+function user(n){go(n);last=Date.now()}
 c.querySelector(".pv").onclick=function(){user(k-1)};c.querySelector(".nx").onclick=function(){user(k+1)};D.forEach(function(d,i){d.onclick=function(){user(i)}});
 c.querySelectorAll(".bt2").forEach(function(b){b.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse")over=true});b.addEventListener("pointerleave",function(){over=false})});
 var x0=null,y0;c.addEventListener("touchstart",function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});c.addEventListener("touchend",function(e){if(x0===null)return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)user(k+(dx<0?1:-1))},{passive:true});
 if("IntersectionObserver"in window)new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting}).observe(c);
 function hash(){S.forEach(function(s,i){if("#"+s.id===location.hash)user(i)})}addEventListener("hashchange",hash);hash();
-var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,last=Date.now();
-setInterval(function(){var n=Date.now(),a=document.activeElement;if(rm||over||!seen||document.hidden||n<hold||document.querySelector(".vpdf:not([hidden]),.cpv:not([hidden]),.cnv:not([hidden])")||c.querySelector(".dop:not([hidden]),.busy")||c.contains(a)&&a.matches(":focus-visible")){last=n;return}if(n-last>=2950){last=n;go(k+1)}},100)})})();
+setInterval(function(){var n=Date.now(),a=document.activeElement;if(over||!seen||document.hidden||document.querySelector(".vpdf:not([hidden]),.cpv:not([hidden]),.cnv:not([hidden])")||c.querySelector(".dop:not([hidden]),.busy")||c.contains(a)&&a.matches(":focus-visible")){last=n;return}if(n-last>=2950){last=n;go(k+1)}},100)})})();
 </script>
 
 <section id="indice" class="cni" aria-labelledby="cni-t">
