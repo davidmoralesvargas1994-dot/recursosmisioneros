@@ -22,7 +22,7 @@
   if (typeof document === "undefined") return;
   var box = document.getElementById("afinador"); if (!box) return;
   var EN = function () { return !!(root.RMI18N && root.RMI18N.en); }, T = function (a, b) { return EN() ? b : a; };
-  var R = [65, 620], ins = "g", sel = -1, ctx = null, an = null, st = null, buf = null, timer = 0, hist = [], ok = 0, last = 0, mute = 0, done = {}, starting = false;
+  var R = [65, 620], ins = "g", luz = 0, sel = -1, ctx = null, an = null, st = null, buf = null, timer = 0, hist = [], ok = 0, last = 0, mute = 0, done = {}, starting = false;
   try { var s0 = localStorage.getItem("rm_inst"); if (I[s0]) ins = s0; } catch (e) {}
   var css = document.createElement("style");
   css.textContent = ".afi{box-sizing:border-box;max-width:820px;margin:14px auto 26px;background:#1a1c1e;border-radius:26px;padding:26px 28px 24px;box-shadow:0 24px 48px -26px rgba(0,0,0,.7);font-family:Outfit,system-ui,sans-serif;color:#fff;text-align:left}" +
@@ -116,13 +116,14 @@
     say(good ? T("¡Afinada! ✓", "In tune! ✓") : c < 0 ? cu + T("aprieta un poco\u00a0↑", "tighten a little\u00a0↑").replace(c < -50 ? / un poco| a little/ : "§", "") : cu + T("afloja un poco\u00a0↓", "loosen a little\u00a0↓").replace(c > 50 ? / un poco| a little/ : "§", ""));
   }
   box.addEventListener("click", function (e) {
-    var b = e.target.closest("button"); if (!b) return;
+    var b = e.target.closest("button"); if (!b) return; clearTimeout(luz);
     if (b.classList.contains("mic")) { if (st) stop(); else start(); return; }
     if (b.classList.contains("au")) { sel = sel < 0 ? 0 : -1; hist = []; ok = 0; marks(); idle(sel < 0 ? "" : T("Cuerda ", "String ") + I[ins].num[0] + ": " + N[I[ins].m[0] % 12]); return; }
-    if (b.dataset.k) { ins = b.dataset.k; sel = -1; done = {}; hist = []; ok = 0; draw(); $('[data-k="' + ins + '"]').focus(); return; }
-    var i = +b.dataset.s; sel = i; hist = []; ok = 0; marks(); if (st) idle();
+    if (b.dataset.k) { ins = b.dataset.k; sel = sel < 0 ? -1 : 0; done = {}; hist = []; ok = 0; draw(); $('[data-k="' + ins + '"]').focus(); return; }
+    var i = +b.dataset.s, auto = sel < 0; if (!auto) sel = i; hist = []; ok = 0; marks(); if (st) idle();   // only the AUTO switch changes the mode: a letter just plays its note
+    if (auto) { b.classList.add("on"); luz = setTimeout(function () { marks(); idle(); }, 2600); }
     if (root.RMSonido) { root.RMSonido.play(ins, I[ins].m.map(function (_, j) { return j === i ? 0 : -1; })); if (st) { session("play-and-record"); mute = Date.now() + 2600; } }   // do not listen to our own note
-    if (sel >= 0) say(T("Cuerda ", "String ") + I[ins].num[i] + ": " + N[I[ins].m[i] % 12] + " (" + L[I[ins].m[i] % 12] + ")");
+    say(T("Cuerda ", "String ") + I[ins].num[i] + ": " + N[I[ins].m[i] % 12] + " (" + L[I[ins].m[i] % 12] + ")");
   });
   document.addEventListener("visibilitychange", function () { if (document.hidden && st) stop(); });
   if ("IntersectionObserver" in root) new IntersectionObserver(function (x) { if (!x[0].isIntersecting && st) stop(); }).observe(box);
